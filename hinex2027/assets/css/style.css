@@ -410,3 +410,17 @@ figure.is-broken { display: none; }
 .facts__h { margin: 1.2rem 0 .4rem; font-size: 1rem; }
 ul.plain { list-style: none; padding: 0; line-height: 1.8; }
 .act__ket { display: block; margin-top: .35rem; font-weight: 400; font-size: .85rem; color: var(--muted); line-height: 1.5; }
+
+/* Sub-tab Mengenai */
+.subtabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; flex-wrap: nowrap; }
+.subtabs::-webkit-scrollbar { display: none; }
+.subtab { flex: none; white-space: nowrap; }
+.matlamat { background: linear-gradient(160deg, var(--navy), #2a14a0); color: #fff; }
+.matlamat h3 { color: var(--gold); }
+.tema__lead { margin-bottom: 1.2rem; font-size: 1.05rem; }
+.komps { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; }
+.komp { position: relative; display: grid; gap: .5rem; padding: 1.3rem 1.1rem; border-radius: 18px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .25s, box-shadow .25s; }
+.komp:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.komp__no { position: absolute; top: .8rem; right: 1rem; font: 800 1.6rem var(--head); color: var(--sky); }
+.komp__ico { font-size: 1.8rem; }
+.komp b { font-family: var(--head); color: var(--navy); }

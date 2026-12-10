@@ -205,6 +205,9 @@
   $("#tahun").textContent = new Date().getFullYear();
   show(location.hash.slice(1), { scroll: false });
   requestAnimationFrame(() => moveInk($('[role="tab"][aria-selected="true"]')));
+  /* Footer: tutup akordion pada telefon */
+  if (matchMedia("(max-width: 860px)").matches) document.querySelectorAll(".fcol").forEach((d) => d.removeAttribute("open"));
+  document.querySelectorAll(".fcol summary").forEach((sm) => sm.addEventListener("click", (e) => { if (!matchMedia("(max-width: 860px)").matches) e.preventDefault(); }));
 })();
 
 /* ===== Naik taraf v2: interaksi premium ===== */
@@ -275,6 +278,9 @@
     if (!m) return;
     lbImg.src = m[1]; lbImg.alt = b.closest("article").querySelector("h3").textContent; lb.hidden = false;
   }));
+  /* Footer: tutup akordion pada telefon */
+  if (matchMedia("(max-width: 860px)").matches) document.querySelectorAll(".fcol").forEach((d) => d.removeAttribute("open"));
+  document.querySelectorAll(".fcol summary").forEach((sm) => sm.addEventListener("click", (e) => { if (!matchMedia("(max-width: 860px)").matches) e.preventDefault(); }));
 })();
 
 /* ===== Hebahan & Galeri (dijana daripada data/site.json) ===== */
@@ -346,4 +352,7 @@
   let sx = 0;
   lb.addEventListener("touchstart", (e) => (sx = e.touches[0].clientX), { passive: true });
   lb.addEventListener("touchend", (e) => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) open(idx + (dx < 0 ? 1 : -1)); });
+  /* Footer: tutup akordion pada telefon */
+  if (matchMedia("(max-width: 860px)").matches) document.querySelectorAll(".fcol").forEach((d) => d.removeAttribute("open"));
+  document.querySelectorAll(".fcol summary").forEach((sm) => sm.addEventListener("click", (e) => { if (!matchMedia("(max-width: 860px)").matches) e.preventDefault(); }));
 })();

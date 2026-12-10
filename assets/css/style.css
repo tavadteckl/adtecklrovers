@@ -435,6 +435,25 @@ a.sfh-link { color: var(--gold) !important; font-weight: 700; }
 .brand__logo--wide { width: auto; height: 52px; }
 .header.scrolled .brand__logo--wide { width: auto; height: 42px; }
 @media (max-width: 900px) { .brand__logo--wide + .brand__txt { display: none; } }
-.footer__logos { display: flex; align-items: center; gap: .9rem; margin-bottom: 1rem; }
-.footer__logo { height: 58px; width: auto; background: #fff; border-radius: 10px; padding: 6px 10px; }
-.footer__badge { height: 70px; width: auto; border-radius: 12px; }
+.footer__logos { display: inline-flex; align-items: center; gap: .8rem; max-width: 100%; margin-bottom: 1.2rem; padding: .6rem .9rem; background: #fff; border-radius: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+.footer__logo { height: 54px; width: auto; max-width: calc(100% - 70px); object-fit: contain; }
+.footer__badge { height: 62px; width: auto; flex: none; }
+
+/* Footer: lajur pautan sebagai akordion pada telefon */
+.fcol summary { list-style: none; cursor: default; }
+.fcol summary::-webkit-details-marker { display: none; }
+.fcol summary h4 { display: flex; justify-content: space-between; align-items: center; }
+@media (max-width: 860px) {
+  .footer__grid { grid-template-columns: 1fr; gap: 0; }
+  .footer__about { padding-bottom: 1.2rem; }
+  .fcol { border-top: 1px solid rgba(255, 255, 255, .14); }
+  .fcol summary { cursor: pointer; padding: 1rem 0; }
+  .fcol summary h4 { margin: 0; }
+  .fcol summary h4::after { content: "+"; font-size: 1.2rem; color: var(--gold); transition: transform .25s; }
+  .fcol[open] summary h4::after { transform: rotate(45deg); }
+  .fcol ul { padding-bottom: 1rem; }
+}
+/* Elak limpahan mendatar pada skrin kecil */
+html, body { max-width: 100%; overflow-x: clip; }
+img, iframe, video { max-width: 100%; }
+h1, h2, h3, .card h3 { overflow-wrap: anywhere; }

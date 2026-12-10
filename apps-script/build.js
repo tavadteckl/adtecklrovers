@@ -27,7 +27,11 @@ const write = (name, content) => {
     const b64 = Buffer.from(content, "utf8").toString("base64");
     content = '<script>(0, eval)(new TextDecoder().decode(Uint8Array.from(atob("' + b64 + '"), (c) => c.charCodeAt(0))));</script>';
   }
-  if (name.startsWith("css_")) content = "<style>\n" + content + "\n</style>";
+  if (name.startsWith("css_")) {
+    /* CSS juga dihantar sebagai base64: HtmlService mengubah sesetengah peraturan CSS */
+    const b64 = Buffer.from(content, "utf8").toString("base64");
+    content = '<script>(function () { var s = document.createElement("style"); s.textContent = new TextDecoder().decode(Uint8Array.from(atob("' + b64 + '"), function (c) { return c.charCodeAt(0); })); document.head.appendChild(s); })();</script>';
+  }
   fs.writeFileSync(path.join(OUT, name + ".html"), content, "utf8");
 };
 
