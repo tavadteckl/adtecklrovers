@@ -62,7 +62,7 @@
     show(id);
     if (a.dataset.subLink) {
       const sb = document.querySelector('.subtab[data-sub="' + a.dataset.subLink + '"]');
-      if (sb) { sb.click(); setTimeout(() => sb.scrollIntoView({ behavior: "smooth", block: "start" }), 60); }
+      if (sb) { sb.click(); setTimeout(() => window.scrollTo({ top: sb.getBoundingClientRect().top + window.scrollY - 150, behavior: "smooth" }), 60); }
     }
   });
 
