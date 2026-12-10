@@ -23,8 +23,8 @@ window.HINEX = {
   tarikhTamat: "2027-04-18",  // Ahad
   tarikhTutupDaftar: null,  // format "2027-MM-DD"
   lokasi: "ADTEC JTM Kampus Kuala Lumpur",             // nama tapak perkhemahan / kawasan ekspedisi
-  negeri: null,
-  petaEmbed: null,          // URL "embed" Google Maps (pilihan)
+  negeri: "Wilayah Persekutuan Kuala Lumpur",
+  petaEmbed: "https://maps.google.com/maps?q=ADTEC%20JTM%20Kampus%20Kuala%20Lumpur&output=embed", // URL "embed" Google Maps
 
   // ---------- Peserta & yuran ----------
   sasaranPeserta: 360,       // 60 kontinjen × 6 orang (1 pemimpin + 5 kelana)
