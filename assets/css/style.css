@@ -265,7 +265,7 @@ figure.is-broken { display: none; }
 .menubtn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .menubtn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 .mega { position: absolute; left: 0; right: 0; top: 100%; background: var(--white); border-top: 3px solid var(--gold); box-shadow: 0 30px 60px rgba(24, 5, 121, .18); animation: rise .3s; }
-.mega__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; padding: 2rem 0 2.2rem; }
+.mega__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; padding: 2rem 0 2.2rem; }
 .mega h4 { margin: 0 0 .7rem; font: 700 .75rem var(--body); text-transform: uppercase; letter-spacing: .14em; color: var(--blue); }
 .mega a { display: block; padding: .4rem 0; color: var(--navy); font-weight: 600; text-decoration: none; transition: .2s; }
 .mega a:hover { color: var(--blue); transform: translateX(4px); }
@@ -359,7 +359,7 @@ figure.is-broken { display: none; }
 /* Footer v2 */
 .footer { position: relative; overflow: hidden; padding: 4rem 0 0; isolation: isolate; }
 .footer__bg { position: absolute; inset: 0; z-index: -1; background-size: cover; background-position: center; opacity: .12; filter: grayscale(1); }
-.footer__grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 2rem; padding-bottom: 2.5rem; }
+.footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; gap: 2rem; padding-bottom: 2.5rem; }
 .footer__about p { margin: .6rem 0; max-width: 360px; }
 .footer h4 { margin: 0 0 .9rem; color: #fff; font: 700 .8rem var(--body); text-transform: uppercase; letter-spacing: .14em; }
 .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
@@ -421,3 +421,12 @@ a.ncard:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
 .person--lead .avatar--img { border: 3px solid var(--gold); }
 .members li > span { display: flex; flex-direction: column; }
 .members__j { color: var(--blue); font-size: .75rem; font-weight: 600; }
+
+/* Safe from Harm: pautan yang ditonjolkan */
+.topbar a.sfh { background: var(--gold); color: var(--navy); font-weight: 700; padding: .1rem .65rem; border-radius: 999px; }
+.topbar a.sfh:hover { background: #fff; }
+@media (max-width: 760px) { .topbar__r a.sfh { display: inline-block; } }
+@media (max-width: 600px) { .topbar__in .topbar__r { display: flex; } .topbar__r a:not(.sfh) { display: none; } }
+a.sfh-link { color: var(--gold) !important; font-weight: 700; }
+.mega a.sfh-link { color: var(--navy) !important; background: #fff4cc; border-radius: 8px; padding-left: .4rem; }
+.links__sfh a { border: 2px solid var(--gold); background: #fff9e6; }
