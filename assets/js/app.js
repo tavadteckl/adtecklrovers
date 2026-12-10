@@ -356,3 +356,28 @@
   if (matchMedia("(max-width: 860px)").matches) document.querySelectorAll(".fcol").forEach((d) => d.removeAttribute("open"));
   document.querySelectorAll(".fcol summary").forEach((sm) => sm.addEventListener("click", (e) => { if (!matchMedia("(max-width: 860px)").matches) e.preventDefault(); }));
 })();
+
+/* Kesan tilt interaktif kotak lambang (tetikus & sentuhan) */
+(function () {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll("[data-tilt]").forEach(function (el) {
+    function gerak(x, y) {
+      var r = el.getBoundingClientRect();
+      var px = (x - r.left) / r.width, py = (y - r.top) / r.height;
+      el.style.setProperty("--ry", ((px - 0.5) * 16).toFixed(2) + "deg");
+      el.style.setProperty("--rx", ((0.5 - py) * 16).toFixed(2) + "deg");
+      el.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+      el.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+    }
+    function reset() {
+      el.classList.remove("is-active");
+      el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg");
+      el.style.setProperty("--mx", "50%"); el.style.setProperty("--my", "50%");
+    }
+    el.addEventListener("pointermove", function (e) { el.classList.add("is-active"); gerak(e.clientX, e.clientY); });
+    el.addEventListener("pointerleave", reset);
+    el.addEventListener("pointerdown", function (e) { el.classList.add("is-active"); gerak(e.clientX, e.clientY); });
+    el.addEventListener("pointerup", function (e) { if (e.pointerType !== "mouse") setTimeout(reset, 900); });
+    el.addEventListener("pointercancel", reset);
+  });
+})();
