@@ -15,10 +15,15 @@
   <a class="skip" href="#kandungan">Langkau ke kandungan</a>
 
   <!-- ===== Bar atas ===== -->
+  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
   <div class="topbar">
     <div class="wrap topbar__in">
-      <span>Kelanasiswa Malaysia · Persekutuan Pengakap Malaysia</span>
-      <a href="mailto:adtecklrovers@gmail.com">adtecklrovers@gmail.com</a>
+      <span class="topbar__l">Kelanasiswa Malaysia · Persekutuan Pengakap Malaysia · Reg. M-017</span>
+      <span class="topbar__r">
+        <a href="https://www.facebook.com/KelanasiswaMalaysiaOFFICIAL/" target="_blank" rel="noopener">Berita KSM</a>
+        <a href="https://bit.ly/pdpksm" target="_blank" rel="noopener">PdP KSM</a>
+        <a href="mailto:adtecklrovers@gmail.com">adtecklrovers@gmail.com</a>
+      </span>
     </div>
   </div>
 
@@ -32,6 +37,7 @@
       <div class="header__actions">
         <a class="btn btn--line header__hinex" href="hinex2027/">HINEX 2027 <span aria-hidden="true">↗</span></a>
         <a class="btn btn--gold header__cta" href="https://bit.ly/ahliADTECKLROVERS" target="_blank" rel="noopener">Jom Join</a>
+        <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mega"><span></span><span></span><span></span><b class="sr">Menu</b></button>
       </div>
     </div>
     <nav class="tabs" aria-label="Navigasi utama">
@@ -42,77 +48,148 @@
           <button role="tab" id="tab-organisasi" aria-controls="organisasi" data-tab="organisasi">Organisasi</button>
           <button role="tab" id="tab-acara" aria-controls="acara" data-tab="acara">Acara</button>
           <button role="tab" id="tab-mengenai" aria-controls="mengenai" data-tab="mengenai">Mengenai</button>
+          <button role="tab" id="tab-galeri" aria-controls="galeri" data-tab="galeri">Galeri</button>
           <button role="tab" id="tab-sertai" aria-controls="sertai" data-tab="sertai">Sertai &amp; Hubungi</button>
           <span class="tabs__ink" aria-hidden="true"></span>
         </div>
       </div>
     </nav>
+    <div class="mega" id="mega" hidden>
+      <div class="wrap mega__grid">
+        <div><h4>Unit</h4><a href="#utama" data-tab-link="utama">Utama</a><a href="#mengenai" data-tab-link="mengenai">Mengenai Kami</a><a href="#organisasi" data-tab-link="organisasi">Organisasi</a></div>
+        <div><h4>Program</h4><a href="#aktiviti" data-tab-link="aktiviti">Aktiviti</a><a href="#acara" data-tab-link="acara">Acara &amp; Takwim</a><a href="#galeri" data-tab-link="galeri">Galeri Aktiviti Lepas</a><a href="hinex2027/">HINEX 2027</a></div>
+        <div><h4>Sumber</h4><a href="https://bit.ly/pdpksm" target="_blank" rel="noopener">PdP KSM</a><a href="https://docs.google.com/presentation/d/1OydHLE79Yrri_3k3r8W_7eTvGFVe4336ot4_IvecjRg/edit?usp=sharing" target="_blank" rel="noopener">Takwim</a><a href="https://docs.google.com/presentation/d/157Bh-2QqwHgXYRrxwYDDD_zSG1ZRm2UHfWuHi2EvOoI/edit?usp=sharing" target="_blank" rel="noopener">Mesyuarat Hala Tuju</a></div>
+        <div><h4>Berita</h4><a href="https://www.facebook.com/PersekutuanPengakapMalaysia/" target="_blank" rel="noopener">Berita PPM</a><a href="https://www.facebook.com/KelanasiswaMalaysiaOFFICIAL/" target="_blank" rel="noopener">Berita KSM</a><a href="#sertai" data-tab-link="sertai">Sertai &amp; Hubungi</a></div>
+      </div>
+    </div>
   </header>
 
   <main id="kandungan">
 
     <!-- ================= UTAMA ================= -->
     <section role="tabpanel" id="utama" aria-labelledby="tab-utama" class="panel">
-      <div class="hero">
-        <div class="hero__bg" style="background-image:url('https://sites.google.com/sitesv-images-rt/APXyLQc1AUxmaqQRE3BV6Whnuw-aupbTkLHTs4BiflLi1U4uSBBxC5cS3Y9j1YMmRE_JvRmJeF4LXs1BNXYRwTVGqFN3nvn3SU4KOyyGFTWKZW2PhIiFbsVJJ8rtxWpniKzO0P-ez5EAEsZ4khOsLtG3VXQcwWr3AyI5N7k7p5cMT7PMLtEFwFQi1U0yIX00Kg3aB_qeFbqaEpwIHEGwh0cwuw4qqWyEJoNust-DIgSE0cU=w1600')"></div>
-        <div class="wrap hero__in">
-          <p class="eyebrow">Kelanasiswa Malaysia · ADTEC JTM Kampus Kuala Lumpur</p>
-          <h1>Jom Join <span>Adventure</span> &amp; <span>Volunteering!</span></h1>
-          <p class="hero__lead">Kami menawarkan aktiviti yang mencabar &amp; menyeronokkan untuk belia masa kini.</p>
-          <div class="hero__cta">
-            <a class="btn btn--gold" href="https://bit.ly/ahliADTECKLROVERS" target="_blank" rel="noopener">Daftar Ahli</a>
-            <a class="btn btn--ghost" href="#aktiviti" data-tab-link="aktiviti">Terokai Aktiviti</a>
-          </div>
-          <p class="motto">BERKHIDMAT UNTUK NEGARA MELALUI KEPENGAKAPAN <i>|</i> KELANASISWA PEMANGKIN KELESTARIAN NEGARA</p>
+      <div class="hero hero--xl" data-hero>
+        <div class="hero__slides" aria-hidden="true">
+          <div class="hero__slide is-on" style="background-image:url('https://sites.google.com/sitesv-images-rt/APXyLQc1AUxmaqQRE3BV6Whnuw-aupbTkLHTs4BiflLi1U4uSBBxC5cS3Y9j1YMmRE_JvRmJeF4LXs1BNXYRwTVGqFN3nvn3SU4KOyyGFTWKZW2PhIiFbsVJJ8rtxWpniKzO0P-ez5EAEsZ4khOsLtG3VXQcwWr3AyI5N7k7p5cMT7PMLtEFwFQi1U0yIX00Kg3aB_qeFbqaEpwIHEGwh0cwuw4qqWyEJoNust-DIgSE0cU=w1600')"></div>
+          <div class="hero__slide" style="background-image:url('https://sites.google.com/sitesv-images-rt/APXyLQc50Kd08a8cbMYkWCNodtdsqogCFg7UwsEo8XdNcwA3fPEO6sHYpMg9_Ait3zAVcifgI_xZsI827OvsDyIDW-sWVXz4TyBuIE-gN24LHeSeTZN1w_1DNLtfDsPKsKydecYsZFGGltCP3htp3z85jovYx0Z78iJr1nTrLfimT9fLHk4JI4Wlv5YKvLPdFqSKAFraCU6PHuhXPALvf4nWJ5MOg7v8lJLhXaK_aDo_=w1600')"></div>
+          <div class="hero__slide" style="background-image:url('https://sites.google.com/sitesv-images-rt/APXyLQfvWcdFeG2KMAu2LlARdNtpFWLHN3peftdi-DKfkQzfKJpv2Zq97eUDUo8kBsvVQzmgUphtv6nWuD7VjafKnk3pztzvTZbajbrju9M_szV2qIhqv9HVBV5Xs6wX4jXIeL76KU_NB44V5225gnMRfqc-h_3KypUOkgpyIuVl3VdwMmS6AyRDuBsnTynNWC0=w1600')"></div>
+          <div class="hero__slide" style="background-image:url('https://sites.google.com/sitesv-images-rt/APXyLQfSTzEqh52GMbmjWUUIegY3DfJTeqTY9QXZSyO7knBMbXTrLH3Ak3fBfjlT2tW1EVU8jIPasChGT1SH_FBsYmrfUhcZPtkKe1ny9xx0gnkXgP3deOSJjJkJqECL8rd4VAG3ApNw1N8PiwYeUnMBWbLhBuPknoW4wTPwYStFB0fTMNyaJuybk91J0FxG10j7gWLc6ehHWHC7dKycYZQm9pUUe4qI2_FHDUznBm1Mt3g=w1600')"></div>
         </div>
+        <div class="hero__shade" aria-hidden="true"></div>
+        <div class="wrap hero__grid">
+          <div class="hero__in">
+            <p class="eyebrow reveal">Kelanasiswa Malaysia · ADTEC JTM Kampus Kuala Lumpur</p>
+            <h1 class="reveal">Jom Join <span>Adventure</span><br />&amp; <span>Volunteering!</span></h1>
+            <p class="hero__lead reveal">Kami menawarkan aktiviti yang mencabar &amp; menyeronokkan untuk belia masa kini.</p>
+            <div class="hero__cta reveal">
+              <a class="btn btn--gold btn--lg" href="https://bit.ly/ahliADTECKLROVERS" target="_blank" rel="noopener">Daftar Ahli <span aria-hidden="true">→</span></a>
+              <a class="btn btn--ghost btn--lg" href="#aktiviti" data-tab-link="aktiviti">Terokai Aktiviti</a>
+            </div>
+          </div>
+          <div class="hero__dots" role="group" aria-label="Pilih gambar latar">
+            <button type="button" aria-label="Gambar 1" aria-pressed="true"></button>
+            <button type="button" aria-label="Gambar 2" aria-pressed="false"></button>
+            <button type="button" aria-label="Gambar 3" aria-pressed="false"></button>
+            <button type="button" aria-label="Gambar 4" aria-pressed="false"></button>
+          </div>
+        </div>
+        <div class="ticker" aria-hidden="true"><div class="ticker__track">
+          <span>Hiking</span><span>Camping</span><span>E-Sport</span><span>White Water Rafting</span><span>Ride</span><span>Sukan Ekstrem</span><span>Drone Piloting</span><span>Wall Climbing</span><span>Lawatan Muhibah</span><span>Volunteering</span><span>Recreation</span><span>Open Water Diving</span><span>Archery</span><span>Paintball</span><span>Jamboree On The Air</span><span>Exploration &amp; Nature</span><span>Survival</span><span>ATV</span>
+          <span>Hiking</span><span>Camping</span><span>E-Sport</span><span>White Water Rafting</span><span>Ride</span><span>Sukan Ekstrem</span><span>Drone Piloting</span><span>Wall Climbing</span><span>Lawatan Muhibah</span><span>Volunteering</span><span>Recreation</span><span>Open Water Diving</span><span>Archery</span><span>Paintball</span><span>Jamboree On The Air</span><span>Exploration &amp; Nature</span><span>Survival</span><span>ATV</span>
+        </div></div>
       </div>
 
-      <div class="wrap stats">
+      <!-- Akses pantas -->
+      <div class="wrap quick6">
+        <a class="qtile reveal" href="#aktiviti" data-tab-link="aktiviti"><small>ROVERS</small><b>Aktiviti</b><span>18 jenis aktiviti</span></a>
+        <a class="qtile reveal" href="#organisasi" data-tab-link="organisasi"><small>ROVERS</small><b>Organisasi</b><span>Majlis Pengakap Daerah</span></a>
+        <a class="qtile reveal" href="https://docs.google.com/presentation/d/1OydHLE79Yrri_3k3r8W_7eTvGFVe4336ot4_IvecjRg/edit?usp=sharing" target="_blank" rel="noopener"><small>ROVERS</small><b>Takwim</b><span>Perancangan aktiviti</span></a>
+        <a class="qtile reveal" href="https://docs.google.com/presentation/d/157Bh-2QqwHgXYRrxwYDDD_zSG1ZRm2UHfWuHi2EvOoI/edit?usp=sharing" target="_blank" rel="noopener"><small>ROVERS</small><b>Hala Tuju</b><span>Mesyuarat Hala Tuju</span></a>
+        <a class="qtile reveal" href="https://bit.ly/pdpksm" target="_blank" rel="noopener"><small>KSM</small><b>PdP KSM</b><span>Bahan pembelajaran</span></a>
+        <a class="qtile qtile--gold reveal" href="https://bit.ly/ahliADTECKLROVERS" target="_blank" rel="noopener"><small>SERTAI</small><b>Daftar Ahli</b><span>Borang keahlian</span></a>
+      </div>
+
+      <!-- Statistik -->
+      <div class="wrap stats reveal">
         <div class="stat"><b>2004</b><span>Ditubuhkan 24 Februari</span></div>
         <div class="stat"><b data-years-since="2004-02-24">–</b><span>Tahun berkhidmat</span></div>
         <div class="stat"><b data-count="18">18</b><span>Jenis aktiviti</span></div>
-        <div class="stat"><b>M-017</b><span>No. Pendaftaran</span></div>
+        <div class="stat"><b data-count-total>–</b><span>Barisan Majlis Pengakap Daerah</span></div>
       </div>
+
       <div class="wrap">
-        <a class="promo" href="hinex2027/">
+        <a class="promo reveal" href="hinex2027/">
           <span class="promo__tag">Acara Akan Datang</span>
           <span class="promo__txt"><b>HINEX 2027</b><small>Higher Institutions National Expedition and Camping. Maklumat program, pendaftaran dan soalan lazim.</small></span>
           <span class="promo__go">Lawati laman <span aria-hidden="true">→</span></span>
         </a>
       </div>
 
-      <div class="wrap grid-3 quick">
-        <a class="card card--link" href="#aktiviti" data-tab-link="aktiviti">
-          <span class="card__ico" aria-hidden="true">⛰</span>
-          <h3>Apa yang anda akan ceburi?</h3>
-          <p>Daripada hiking dan white water rafting hingga drone piloting dan Jamboree On The Air.</p>
-          <span class="card__more">Lihat aktiviti →</span>
-        </a>
-        <a class="card card--link" href="#organisasi" data-tab-link="organisasi">
-          <span class="card__ico" aria-hidden="true">✦</span>
-          <h3>Organisasi</h3>
-          <p>Majlis Pengakap Daerah yang memimpin dan menyokong unit Kelanasiswa ADTEC KL.</p>
-          <span class="card__more">Kenali kepimpinan →</span>
-        </a>
-        <a class="card card--link" href="#sertai" data-tab-link="sertai">
-          <span class="card__ico" aria-hidden="true">➜</span>
-          <h3>Get involved</h3>
-          <p>Berita PPM, Berita KSM, PdP KSM, Takwim dan Mesyuarat Hala Tuju dalam satu tempat.</p>
-          <span class="card__more">Pautan pantas →</span>
-        </a>
+      <!-- Hebahan -->
+      <div class="wrap section section--tight">
+        <div class="section__row reveal">
+          <div class="section__head">
+            <p class="eyebrow eyebrow--dark">Hebahan Terkini</p>
+            <h2>Pengumuman &amp; aktiviti</h2>
+          </div>
+          <a class="linkarrow" href="#acara" data-tab-link="acara">Semua hebahan →</a>
+        </div>
+        <div class="news" id="hebahanUtama"></div>
       </div>
 
+      <!-- Moto -->
       <div class="wrap section">
-        <div class="section__head">
-          <p class="eyebrow eyebrow--dark">Sorotan</p>
-          <h2>Kenangan &amp; Pencapaian</h2>
-          <p class="muted">Antara item yang dikongsi di laman asal: ACS EDU Tour S4, Mini Karnival Esport KSM ADTEC KL, Ucapan SHR MZB, pembentangan <em>KSM Ke Arah Pencapaian Anugerah Peringkat Dunia</em> dan <em>Anugerah Remaja Perdana Rakan Muda</em>.</p>
+        <div class="quote reveal">
+          <figure class="quote__media"><img loading="lazy" src="https://sites.google.com/sitesv-images-rt/APXyLQcPq5WS-R3rQqyHxvrvShSKN37WhkwxqaPClZeGnkKskn8xcmoYbzn4K5g27EcqJUriVKPqOvUsYkcLYJPOe2Q6qwfAMG9KeDBPPvwCD98YqSjD9leHQIEDZY27OzDCL_JlM97xXMmSpFydmYCAB9TFZbxDbkk19LpkyI7OV9p7OdEQ-F-pGfgaGfyku3arYzpklBud637gadJD9l6Y-0YP5ug_JH2avdcN7OVLm84=w1200" alt="Barisan organisasi ADTEC KL Rovers" /></figure>
+          <div class="quote__body">
+            <p class="eyebrow eyebrow--dark">Moto Kami</p>
+            <blockquote>“Berkhidmat untuk Negara melalui Kepengakapan.”</blockquote>
+            <p class="quote__sub">Kelanasiswa Pemangkin Kelestarian Negara</p>
+            <p class="muted">Kelanasiswa Malaysia ADTEC KL ditubuhkan pada 24 Februari 2004 (No. Pendaftaran M-017) dan bernaung di bawah Majlis Pengakap Daerah ADTEC JTM Kampus Kuala Lumpur.</p>
+            <a class="btn btn--navy" href="#mengenai" data-tab-link="mengenai">Mengenai Kami</a>
+          </div>
         </div>
-        <div class="gallery" data-gallery>
-          <figure><img loading="lazy" alt="Galeri aktiviti ADTEC KL Rovers 1" src="https://sites.google.com/sitesv-images-rt/APXyLQc50Kd08a8cbMYkWCNodtdsqogCFg7UwsEo8XdNcwA3fPEO6sHYpMg9_Ait3zAVcifgI_xZsI827OvsDyIDW-sWVXz4TyBuIE-gN24LHeSeTZN1w_1DNLtfDsPKsKydecYsZFGGltCP3htp3z85jovYx0Z78iJr1nTrLfimT9fLHk4JI4Wlv5YKvLPdFqSKAFraCU6PHuhXPALvf4nWJ5MOg7v8lJLhXaK_aDo_=w1280" /></figure>
-          <figure><img loading="lazy" alt="Galeri aktiviti ADTEC KL Rovers 2" src="https://sites.google.com/sitesv-images-rt/APXyLQfvWcdFeG2KMAu2LlARdNtpFWLHN3peftdi-DKfkQzfKJpv2Zq97eUDUo8kBsvVQzmgUphtv6nWuD7VjafKnk3pztzvTZbajbrju9M_szV2qIhqv9HVBV5Xs6wX4jXIeL76KU_NB44V5225gnMRfqc-h_3KypUOkgpyIuVl3VdwMmS6AyRDuBsnTynNWC0=w1280" /></figure>
-          <figure><img loading="lazy" alt="Galeri aktiviti ADTEC KL Rovers 3" src="https://sites.google.com/sitesv-images-rt/APXyLQexD69KDO6wpqj5zlr258Q7XCkzJ64uQ74q4DwX_EcjdsELJpVgOJosX7HwloNPefPbexLn1PU89FjOXPJzuWshgSJooUMgOh0sz6Y3m_3Twy90sSYwcp5N339XJF_oIgp0hgHEJexE9XBLFunj-_V7LzZHXO3J5EXE0VSdPEgp9JZdTPzAHlVYb0pa=w1280" /></figure>
-          <figure><img loading="lazy" alt="Galeri aktiviti ADTEC KL Rovers 4" src="https://sites.google.com/sitesv-images-rt/APXyLQfSTzEqh52GMbmjWUUIegY3DfJTeqTY9QXZSyO7knBMbXTrLH3Ak3fBfjlT2tW1EVU8jIPasChGT1SH_FBsYmrfUhcZPtkKe1ny9xx0gnkXgP3deOSJjJkJqECL8rd4VAG3ApNw1N8PiwYeUnMBWbLhBuPknoW4wTPwYStFB0fTMNyaJuybk91J0FxG10j7gWLc6ehHWHC7dKycYZQm9pUUe4qI2_FHDUznBm1Mt3g=w1280" /></figure>
+      </div>
+
+      <!-- Eksplorasi -->
+      <div class="band">
+        <div class="wrap section">
+          <div class="section__head section__head--c reveal">
+            <p class="eyebrow">Eksplorasi Dunia Rovers</p>
+            <h2>Apa yang anda akan ceburi?</h2>
+            <p>Pengembaraan, khidmat masyarakat dan kemahiran baharu dalam satu unit.</p>
+          </div>
+          <div class="explore">
+            <a class="xcard reveal" href="#aktiviti" data-tab-link="aktiviti">
+              <span class="xcard__img" style="background-image:url('https://sites.google.com/sitesv-images-rt/APXyLQc1AUxmaqQRE3BV6Whnuw-aupbTkLHTs4BiflLi1U4uSBBxC5cS3Y9j1YMmRE_JvRmJeF4LXs1BNXYRwTVGqFN3nvn3SU4KOyyGFTWKZW2PhIiFbsVJJ8rtxWpniKzO0P-ez5EAEsZ4khOsLtG3VXQcwWr3AyI5N7k7p5cMT7PMLtEFwFQi1U0yIX00Kg3aB_qeFbqaEpwIHEGwh0cwuw4qqWyEJoNust-DIgSE0cU=w900')"></span>
+              <span class="xcard__body"><small>Adventure</small><b>Aktiviti Lasak</b><span>Hiking, rafting, wall climbing, ATV dan banyak lagi.</span><em>Terokai →</em></span></a>
+            <a class="xcard reveal" href="#acara" data-tab-link="acara">
+              <span class="xcard__img" style="background-image:url('https://sites.google.com/sitesv-images-rt/APXyLQc50Kd08a8cbMYkWCNodtdsqogCFg7UwsEo8XdNcwA3fPEO6sHYpMg9_Ait3zAVcifgI_xZsI827OvsDyIDW-sWVXz4TyBuIE-gN24LHeSeTZN1w_1DNLtfDsPKsKydecYsZFGGltCP3htp3z85jovYx0Z78iJr1nTrLfimT9fLHk4JI4Wlv5YKvLPdFqSKAFraCU6PHuhXPALvf4nWJ5MOg7v8lJLhXaK_aDo_=w900')"></span>
+              <span class="xcard__body"><small>Events</small><b>Acara &amp; Takwim</b><span>Perkhemahan, rekreasi dan program akan datang.</span><em>Lihat acara →</em></span></a>
+            <a class="xcard reveal" href="#organisasi" data-tab-link="organisasi">
+              <span class="xcard__img" style="background-image:url('https://sites.google.com/sitesv-images-rt/APXyLQfAP94uIkjGHcOVkghx6Sa_mSW_DVmXfgEJLZlGiIWmaG4XIxMXnrTA950jdzLVo2tMbERpD40-xdcufmFD0G4BMuDg2vW71jF1jfKuvmZdbSCJOdklgwcuN5M4rMz317qC72e4VpS-wM_yNWR9OFugYzj6ZVbQq-QAYT_qzZs-QSc_En8fu7mLdiiR_buA-AdySTd2TNhIW9Ypzyq_HFsfjEtyrL6iLyNZAWS9lbA=w900')"></span>
+              <span class="xcard__body"><small>Kepimpinan</small><b>Organisasi</b><span>Barisan Majlis Pengakap Daerah ADTEC KL.</span><em>Kenali →</em></span></a>
+            <a class="xcard reveal" href="#sertai" data-tab-link="sertai">
+              <span class="xcard__img" style="background-image:url('https://sites.google.com/sitesv-images-rt/APXyLQfvWcdFeG2KMAu2LlARdNtpFWLHN3peftdi-DKfkQzfKJpv2Zq97eUDUo8kBsvVQzmgUphtv6nWuD7VjafKnk3pztzvTZbajbrju9M_szV2qIhqv9HVBV5Xs6wX4jXIeL76KU_NB44V5225gnMRfqc-h_3KypUOkgpyIuVl3VdwMmS6AyRDuBsnTynNWC0=w900')"></span>
+              <span class="xcard__body"><small>Get involved</small><b>Sertai Kami</b><span>Daftar ahli dan ikuti berita PPM serta KSM.</span><em>Sertai →</em></span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sorotan -->
+      <div class="wrap section">
+        <div class="section__row reveal">
+          <div class="section__head">
+            <p class="eyebrow eyebrow--dark">Sorotan &amp; Pencapaian</p>
+            <h2>Kenangan bersama ADTEC KL Rovers</h2>
+          </div>
+          <a class="linkarrow" href="https://sites.google.com/view/adtecklrovers" target="_blank" rel="noopener">Lihat semua di laman asal →</a>
+        </div>
+        <div class="highlights">
+          <article class="hcard reveal"><button type="button" class="hcard__img" data-zoom style="background-image:url('https://sites.google.com/sitesv-images-rt/APXyLQc50Kd08a8cbMYkWCNodtdsqogCFg7UwsEo8XdNcwA3fPEO6sHYpMg9_Ait3zAVcifgI_xZsI827OvsDyIDW-sWVXz4TyBuIE-gN24LHeSeTZN1w_1DNLtfDsPKsKydecYsZFGGltCP3htp3z85jovYx0Z78iJr1nTrLfimT9fLHk4JI4Wlv5YKvLPdFqSKAFraCU6PHuhXPALvf4nWJ5MOg7v8lJLhXaK_aDo_=w900')" aria-label="Besarkan gambar"></button><div class="hcard__body"><span class="badge">Lawatan</span><h3>ACS EDU Tour S4</h3></div></article>
+          <article class="hcard reveal"><button type="button" class="hcard__img" data-zoom style="background-image:url('https://sites.google.com/sitesv-images-rt/APXyLQfvWcdFeG2KMAu2LlARdNtpFWLHN3peftdi-DKfkQzfKJpv2Zq97eUDUo8kBsvVQzmgUphtv6nWuD7VjafKnk3pztzvTZbajbrju9M_szV2qIhqv9HVBV5Xs6wX4jXIeL76KU_NB44V5225gnMRfqc-h_3KypUOkgpyIuVl3VdwMmS6AyRDuBsnTynNWC0=w900')" aria-label="Besarkan gambar"></button><div class="hcard__body"><span class="badge">E-Sport</span><h3>Mini Karnival Esport KSM ADTEC KL</h3></div></article>
+          <article class="hcard reveal"><button type="button" class="hcard__img" data-zoom style="background-image:url('https://sites.google.com/sitesv-images-rt/APXyLQexD69KDO6wpqj5zlr258Q7XCkzJ64uQ74q4DwX_EcjdsELJpVgOJosX7HwloNPefPbexLn1PU89FjOXPJzuWshgSJooUMgOh0sz6Y3m_3Twy90sSYwcp5N339XJF_oIgp0hgHEJexE9XBLFunj-_V7LzZHXO3J5EXE0VSdPEgp9JZdTPzAHlVYb0pa=w900')" aria-label="Besarkan gambar"></button><div class="hcard__body"><span class="badge">Pencapaian</span><h3>KSM Ke Arah Pencapaian Anugerah Peringkat Dunia</h3></div></article>
+          <article class="hcard reveal"><button type="button" class="hcard__img" data-zoom style="background-image:url('https://sites.google.com/sitesv-images-rt/APXyLQfSTzEqh52GMbmjWUUIegY3DfJTeqTY9QXZSyO7knBMbXTrLH3Ak3fBfjlT2tW1EVU8jIPasChGT1SH_FBsYmrfUhcZPtkKe1ny9xx0gnkXgP3deOSJjJkJqECL8rd4VAG3ApNw1N8PiwYeUnMBWbLhBuPknoW4wTPwYStFB0fTMNyaJuybk91J0FxG10j7gWLc6ehHWHC7dKycYZQm9pUUe4qI2_FHDUznBm1Mt3g=w900')" aria-label="Besarkan gambar"></button><div class="hcard__body"><span class="badge">Anugerah</span><h3>Anugerah Remaja Perdana Rakan Muda</h3></div></article>
         </div>
       </div>
     </section>
@@ -197,18 +274,14 @@
         </div>
 
         <div class="subpanel" data-subpanel="akan">
-          <div class="grid-3">
-            <a class="card card--link event event--hinex" href="hinex2027/"><span class="badge">2027</span><h3>HINEX 2027</h3><p class="muted">Ekspedisi &amp; perkhemahan peringkat institusi pengajian tinggi. Tarikh dan lokasi akan diumumkan.</p><span class="card__more">Laman HINEX 2027 →</span></a>
-            <article class="card event"><span class="badge">Coming Soon!</span><h3>Camping</h3><p class="muted">Butiran akan diumumkan.</p></article>
-            <article class="card event"><span class="badge">Coming Soon!</span><h3>Recreation</h3><p class="muted">Butiran akan diumumkan.</p></article>
-            <article class="card event"><span class="badge">Coming Soon</span><h3>Kalendar Unit</h3><p class="muted">Kalendar Google unit sedang dikemas kini.</p></article>
-          </div>
+          <div class="news" id="hebahanAcara"></div>
         </div>
         <div class="subpanel" data-subpanel="lepas" hidden>
           <div class="grid-2">
             <article class="card event"><span class="badge badge--muted">2025</span><h3>Aktiviti Lepas</h3><p class="muted">Rekod aktiviti tahun 2025.</p></article>
             <article class="card event"><span class="badge badge--muted">2025</span><h3>Aktiviti Lepas</h3><p class="muted">Rekod aktiviti tahun 2025.</p></article>
           </div>
+          <p class="center"><a class="btn btn--navy" href="#galeri" data-tab-link="galeri">Lihat Galeri Aktiviti Lepas →</a></p>
         </div>
         <div class="subpanel" data-subpanel="takwim" hidden>
           <div class="grid-2">
@@ -273,6 +346,21 @@
       </div>
     </section>
 
+    <!-- ================= GALERI ================= -->
+    <section role="tabpanel" id="galeri" aria-labelledby="tab-galeri" class="panel" hidden>
+      <div class="pagehead">
+        <div class="wrap">
+          <p class="eyebrow">Galeri</p>
+          <h2>Galeri Aktiviti Lepas</h2>
+          <p class="pagehead__lead" id="galeriInfo">Semua gambar aktiviti lepas unit.</p>
+        </div>
+      </div>
+      <div class="wrap section">
+        <div class="chips" id="galeriFilter" role="group" aria-label="Tapis album"></div>
+        <div class="ggrid" id="galeriGrid"></div>
+      </div>
+    </section>
+
     <!-- ================= SERTAI ================= -->
     <section role="tabpanel" id="sertai" aria-labelledby="tab-sertai" class="panel" hidden>
       <div class="pagehead">
@@ -307,23 +395,65 @@
   </main>
 
   <footer class="footer">
-    <div class="wrap footer__in">
-      <div>
+    <div class="footer__bg" aria-hidden="true" style="background-image:url('https://sites.google.com/sitesv-images-rt/APXyLQc1AUxmaqQRE3BV6Whnuw-aupbTkLHTs4BiflLi1U4uSBBxC5cS3Y9j1YMmRE_JvRmJeF4LXs1BNXYRwTVGqFN3nvn3SU4KOyyGFTWKZW2PhIiFbsVJJ8rtxWpniKzO0P-ez5EAEsZ4khOsLtG3VXQcwWr3AyI5N7k7p5cMT7PMLtEFwFQi1U0yIX00Kg3aB_qeFbqaEpwIHEGwh0cwuw4qqWyEJoNust-DIgSE0cU=w1600')"></div>
+    <div class="wrap footer__grid">
+      <div class="footer__about">
         <strong>ADTEC KL ROVERS</strong>
-        <p>Kelanasiswa Malaysia ADTEC KL · No. Pendaftaran M-017 · Sejak 2004</p>
+        <p>Kelanasiswa Malaysia ADTEC KL. Ditubuhkan 24 Februari 2004, No. Pendaftaran M-017.</p>
+        <p class="footer__motto">Berkhidmat untuk Negara melalui Kepengakapan</p>
+        <div class="social">
+          <a href="https://www.facebook.com/PersekutuanPengakapMalaysia/" target="_blank" rel="noopener" aria-label="Facebook PPM">PPM</a>
+          <a href="https://www.facebook.com/KelanasiswaMalaysiaOFFICIAL/" target="_blank" rel="noopener" aria-label="Facebook KSM">KSM</a>
+          <a href="mailto:adtecklrovers@gmail.com" aria-label="Emel">@</a>
+        </div>
       </div>
-      <p class="footer__motto">Berkhidmat untuk Negara melalui Kepengakapan</p>
-      <p class="footer__small">© <span id="tahun"></span> ADTEC KL Rovers · <a href="mailto:adtecklrovers@gmail.com">adtecklrovers@gmail.com</a></p>
+      <div>
+        <h4>Pautan Pantas</h4>
+        <ul>
+          <li><a href="#aktiviti" data-tab-link="aktiviti">Aktiviti</a></li>
+          <li><a href="#organisasi" data-tab-link="organisasi">Organisasi</a></li>
+          <li><a href="#acara" data-tab-link="acara">Acara</a></li>
+          <li><a href="#galeri" data-tab-link="galeri">Galeri</a></li>
+          <li><a href="hinex2027/">HINEX 2027</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get Involved</h4>
+        <ul>
+          <li><a href="https://bit.ly/ahliADTECKLROVERS" target="_blank" rel="noopener">Daftar Ahli</a></li>
+          <li><a href="https://bit.ly/pdpksm" target="_blank" rel="noopener">PdP KSM</a></li>
+          <li><a href="https://docs.google.com/presentation/d/1OydHLE79Yrri_3k3r8W_7eTvGFVe4336ot4_IvecjRg/edit?usp=sharing" target="_blank" rel="noopener">Takwim</a></li>
+          <li><a href="https://docs.google.com/presentation/d/157Bh-2QqwHgXYRrxwYDDD_zSG1ZRm2UHfWuHi2EvOoI/edit?usp=sharing" target="_blank" rel="noopener">Mesyuarat Hala Tuju</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hubungi</h4>
+        <ul>
+          <li>ADTEC JTM Kampus Kuala Lumpur</li>
+          <li><a href="mailto:adtecklrovers@gmail.com">adtecklrovers@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer__bottom">
+      <span>Bernaung di bawah: Persekutuan Pengakap Malaysia • Kelanasiswa Malaysia</span>
+      <span>© <span id="tahun"></span> ADTEC KL Rovers</span>
     </div>
   </footer>
+  <button class="totop" id="totop" type="button" aria-label="Kembali ke atas">↑</button>
 
+  <div class="gbox" id="gbox" hidden role="dialog" aria-modal="true" aria-label="Galeri">
+    <button class="gbox__x" type="button" aria-label="Tutup">×</button>
+    <button class="gbox__prev" type="button" aria-label="Sebelum">‹</button>
+    <figure><img alt="" /><figcaption class="gbox__cap"></figcaption></figure>
+    <button class="gbox__next" type="button" aria-label="Seterusnya">›</button>
+  </div>
   <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Paparan gambar">
     <button class="lightbox__close" type="button" aria-label="Tutup">×</button>
     <img alt="" />
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/app.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/boot.js"></script>
 </body>
 </html>

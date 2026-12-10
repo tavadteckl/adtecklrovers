@@ -1,0 +1,17 @@
+{
+  "name": "adtecklrovers-admin-backend",
+  "private": true,
+  "description": "Backend Google Apps Script untuk admin laman ADTEC KL Rovers",
+  "scripts": {
+    "login": "clasp login",
+    "create": "clasp create-script --type sheets --title \"ADTEC KL Rovers Admin\" --parentId 1PQQPw1LbeH2HZ1WhieRkvCaqqtvLbyna62gBXraZix0 --rootDir .",
+    "push": "clasp push -f",
+    "deploy": "clasp create-deployment -d \"Admin ADTEC KL Rovers\"",
+    "redeploy": "clasp update-deployment $DEPLOYMENT_ID -d \"Kemas kini admin\"",
+    "open": "clasp open-script",
+    "logs": "clasp tail-logs"
+  },
+  "devDependencies": {
+    "@google/clasp": "^3.4.1"
+  }
+}

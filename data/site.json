@@ -1,0 +1,409 @@
+{
+  "kemaskini": "2026-12-10T10:29:56.026Z",
+  "hebahan": [
+    {
+      "id": "hinex2027",
+      "tajuk": "HINEX 2027",
+      "kategori": "Acara",
+      "tarikh": "",
+      "ringkasan": "Higher Institutions National Expedition and Camping. Maklumat program, pendaftaran dan soalan lazim.",
+      "pautan": "hinex2027/",
+      "gambar": "",
+      "sematkan": true,
+      "papar": true
+    },
+    {
+      "id": "camping",
+      "tajuk": "Camping",
+      "kategori": "Aktiviti",
+      "tarikh": "",
+      "ringkasan": "Coming Soon! Butiran akan diumumkan.",
+      "pautan": "",
+      "gambar": "",
+      "sematkan": false,
+      "papar": true
+    },
+    {
+      "id": "recreation",
+      "tajuk": "Recreation",
+      "kategori": "Aktiviti",
+      "tarikh": "",
+      "ringkasan": "Coming Soon! Butiran akan diumumkan.",
+      "pautan": "",
+      "gambar": "",
+      "sematkan": false,
+      "papar": true
+    }
+  ],
+  "aktiviti": [
+    {
+      "nama": "Hiking",
+      "ikon": "🥾"
+    },
+    {
+      "nama": "Camping",
+      "ikon": "⛺"
+    },
+    {
+      "nama": "E-Sport",
+      "ikon": "🎮"
+    },
+    {
+      "nama": "White Water Rafting",
+      "ikon": "🛶"
+    },
+    {
+      "nama": "Ride",
+      "ikon": "🏍️"
+    },
+    {
+      "nama": "Sukan Ekstrem",
+      "ikon": "🪂"
+    },
+    {
+      "nama": "Drone Piloting",
+      "ikon": "🛸"
+    },
+    {
+      "nama": "Wall Climbing",
+      "ikon": "🧗"
+    },
+    {
+      "nama": "Lawatan Muhibah",
+      "ikon": "🤝"
+    },
+    {
+      "nama": "Volunteering",
+      "ikon": "💚"
+    },
+    {
+      "nama": "Recreation",
+      "ikon": "🎯"
+    },
+    {
+      "nama": "Open Water Diving",
+      "ikon": "🤿"
+    },
+    {
+      "nama": "Archery",
+      "ikon": "🏹"
+    },
+    {
+      "nama": "Paintball",
+      "ikon": "🎨"
+    },
+    {
+      "nama": "Jamboree On The Air",
+      "ikon": "📻"
+    },
+    {
+      "nama": "Exploration & Nature",
+      "ikon": "🌿"
+    },
+    {
+      "nama": "Survival",
+      "ikon": "🔥"
+    },
+    {
+      "nama": "ATV",
+      "ikon": "🚙"
+    }
+  ],
+  "pimpinan": [
+    {
+      "jawatan": "Yang Dipertua",
+      "nama": "Ts. Hj. Mohd Raris bin Mohamed Yusof",
+      "nota": "Pengarah ADTEC JTM Kampus KL",
+      "gambar": "",
+      "utama": true
+    },
+    {
+      "jawatan": "Pengerusi",
+      "nama": "Ts. Dr. Mohamad Asrofi bin Muslim",
+      "nota": "Timbalan Pengarah Latihan",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Timbalan Pengerusi",
+      "nama": "Ts. Wan Saiful Hasrizam bin Wan Muda",
+      "nota": "Timbalan Pengarah Operasi",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Naib Pengerusi",
+      "nama": "Ts. Abdul Shokor bin Abd Talib",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Naib Pengerusi",
+      "nama": "Puan Nur Adlina binti Saary",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Setiausaha Kehormat",
+      "nama": "Encik Shamsiemon bin Mukhtar",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Bendahari Kehormat",
+      "nama": "Puan Umi Selamah Binti Abd Rashid",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    }
+  ],
+  "ppd": [
+    {
+      "jawatan": "Pesuruhjaya Pengakap Daerah",
+      "nama": "Ts. Dr. Affendy Zabkha bin Mohamad Zain",
+      "nota": "",
+      "gambar": "",
+      "utama": true
+    },
+    {
+      "jawatan": "Penolong Pesuruhjaya Pengakap Daerah",
+      "nama": "Puan Juselin Anak Barit",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Penolong Pesuruhjaya Pengakap Daerah",
+      "nama": "Puan Suzilawati binti Mohamad Nadzir",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Penolong Pesuruhjaya Pengakap Daerah",
+      "nama": "Encik Ahmad Syamim bin Mohamad Rozali",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Penolong Pesuruhjaya Pengakap Daerah",
+      "nama": "Encik Mohd Sufian bin Ngah Mat Noh",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Penolong Pesuruhjaya Pengakap Daerah",
+      "nama": "Encik Wan Andro Faizan bin Wan Mahmood",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    }
+  ],
+  "ahliMajlis": [
+    {
+      "jawatan": "Ahli Majlis Pengakap Daerah",
+      "nama": "Encik Muhammad Sayuti bin Mat Salleh",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Ahli Majlis Pengakap Daerah",
+      "nama": "Puan Rohani binti Shafehee",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Ahli Majlis Pengakap Daerah",
+      "nama": "Puan Siti Hadijah binti Mohammad",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Ahli Majlis Pengakap Daerah",
+      "nama": "Encik Hasnul Azrain bin Ariffin",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Ahli Majlis Pengakap Daerah",
+      "nama": "Encik Muhamad Jasni Bin Aziz",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Ahli Majlis Pengakap Daerah",
+      "nama": "Encik Iskandar Zulkanain Senin",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Ahli Majlis Pengakap Daerah",
+      "nama": "Puan Siti Wan Zunita binti Wan Mohd",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Ahli Majlis Pengakap Daerah",
+      "nama": "Puan Nor Rasyidah binti Md Saleh@Abu Bakar",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Ahli Majlis Pengakap Daerah",
+      "nama": "Encik Mohd Noor bin Pun",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Ahli Majlis Pengakap Daerah",
+      "nama": "Encik Muhammad Yazli bin Yaakub",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Ahli Majlis Pengakap Daerah",
+      "nama": "Encik Kamal Hisham bin Idris",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Ahli Majlis Pengakap Daerah",
+      "nama": "Encik Fauzi Naim bin Keria",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Ahli Majlis Pengakap Daerah",
+      "nama": "Encik Mohd Fadli bin Mohd Tahir",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Ahli Majlis Pengakap Daerah",
+      "nama": "Encik Mohd Amirul Tahfiz bin Mohd Abdul Aziz",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Ahli Majlis Pengakap Daerah",
+      "nama": "Puan Hairunisak binti Mohamaed",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Ahli Majlis Pengakap Daerah",
+      "nama": "Encik Harisfadzilah bin Hashim",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Ahli Majlis Pengakap Daerah",
+      "nama": "Encik Nur Syahrunniza bin Nurdzainuddin",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Ahli Majlis Pengakap Daerah",
+      "nama": "Mohd Afandi bin Kadir @ Abdul Kadir",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Ahli Majlis Pengakap Daerah",
+      "nama": "Puan Salamiyah binti Ismail",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Ahli Majlis Pengakap Daerah",
+      "nama": "Puan Norishdah binti Dahlan",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Ahli Majlis Pengakap Daerah",
+      "nama": "Puan Ainon binti Musa",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    },
+    {
+      "jawatan": "Ahli Majlis Pengakap Daerah",
+      "nama": "Puan Noorazlinah binti Abu Bakar",
+      "nota": "",
+      "gambar": "",
+      "utama": false
+    }
+  ],
+  "galeri": [
+    {
+      "id": "kenangan-unit",
+      "tajuk": "Kenangan Unit",
+      "tarikh": "2025",
+      "keterangan": "Gambar aktiviti daripada laman Google Sites asal.",
+      "gambar": [
+        {
+          "src": "https://sites.google.com/sitesv-images-rt/APXyLQc50Kd08a8cbMYkWCNodtdsqogCFg7UwsEo8XdNcwA3fPEO6sHYpMg9_Ait3zAVcifgI_xZsI827OvsDyIDW-sWVXz4TyBuIE-gN24LHeSeTZN1w_1DNLtfDsPKsKydecYsZFGGltCP3htp3z85jovYx0Z78iJr1nTrLfimT9fLHk4JI4Wlv5YKvLPdFqSKAFraCU6PHuhXPALvf4nWJ5MOg7v8lJLhXaK_aDo_=w1600",
+          "kapsyen": ""
+        },
+        {
+          "src": "https://sites.google.com/sitesv-images-rt/APXyLQfvWcdFeG2KMAu2LlARdNtpFWLHN3peftdi-DKfkQzfKJpv2Zq97eUDUo8kBsvVQzmgUphtv6nWuD7VjafKnk3pztzvTZbajbrju9M_szV2qIhqv9HVBV5Xs6wX4jXIeL76KU_NB44V5225gnMRfqc-h_3KypUOkgpyIuVl3VdwMmS6AyRDuBsnTynNWC0=w1600",
+          "kapsyen": ""
+        },
+        {
+          "src": "https://sites.google.com/sitesv-images-rt/APXyLQexD69KDO6wpqj5zlr258Q7XCkzJ64uQ74q4DwX_EcjdsELJpVgOJosX7HwloNPefPbexLn1PU89FjOXPJzuWshgSJooUMgOh0sz6Y3m_3Twy90sSYwcp5N339XJF_oIgp0hgHEJexE9XBLFunj-_V7LzZHXO3J5EXE0VSdPEgp9JZdTPzAHlVYb0pa=w900",
+          "kapsyen": ""
+        },
+        {
+          "src": "https://sites.google.com/sitesv-images-rt/APXyLQc1AUxmaqQRE3BV6Whnuw-aupbTkLHTs4BiflLi1U4uSBBxC5cS3Y9j1YMmRE_JvRmJeF4LXs1BNXYRwTVGqFN3nvn3SU4KOyyGFTWKZW2PhIiFbsVJJ8rtxWpniKzO0P-ez5EAEsZ4khOsLtG3VXQcwWr3AyI5N7k7p5cMT7PMLtEFwFQi1U0yIX00Kg3aB_qeFbqaEpwIHEGwh0cwuw4qqWyEJoNust-DIgSE0cU=w1600",
+          "kapsyen": ""
+        },
+        {
+          "src": "https://sites.google.com/sitesv-images-rt/APXyLQfSTzEqh52GMbmjWUUIegY3DfJTeqTY9QXZSyO7knBMbXTrLH3Ak3fBfjlT2tW1EVU8jIPasChGT1SH_FBsYmrfUhcZPtkKe1ny9xx0gnkXgP3deOSJjJkJqECL8rd4VAG3ApNw1N8PiwYeUnMBWbLhBuPknoW4wTPwYStFB0fTMNyaJuybk91J0FxG10j7gWLc6ehHWHC7dKycYZQm9pUUe4qI2_FHDUznBm1Mt3g=w1600",
+          "kapsyen": ""
+        }
+      ]
+    },
+    {
+      "id": "organisasi",
+      "tajuk": "Organisasi",
+      "tarikh": "",
+      "keterangan": "Barisan organisasi Kelanasiswa Malaysia ADTEC KL.",
+      "gambar": [
+        {
+          "src": "https://sites.google.com/sitesv-images-rt/APXyLQcPq5WS-R3rQqyHxvrvShSKN37WhkwxqaPClZeGnkKskn8xcmoYbzn4K5g27EcqJUriVKPqOvUsYkcLYJPOe2Q6qwfAMG9KeDBPPvwCD98YqSjD9leHQIEDZY27OzDCL_JlM97xXMmSpFydmYCAB9TFZbxDbkk19LpkyI7OV9p7OdEQ-F-pGfgaGfyku3arYzpklBud637gadJD9l6Y-0YP5ug_JH2avdcN7OVLm84=w1200",
+          "kapsyen": ""
+        },
+        {
+          "src": "https://sites.google.com/sitesv-images-rt/APXyLQfAP94uIkjGHcOVkghx6Sa_mSW_DVmXfgEJLZlGiIWmaG4XIxMXnrTA950jdzLVo2tMbERpD40-xdcufmFD0G4BMuDg2vW71jF1jfKuvmZdbSCJOdklgwcuN5M4rMz317qC72e4VpS-wM_yNWR9OFugYzj6ZVbQq-QAYT_qzZs-QSc_En8fu7mLdiiR_buA-AdySTd2TNhIW9Ypzyq_HFsfjEtyrL6iLyNZAWS9lbA=w900",
+          "kapsyen": ""
+        }
+      ]
+    }
+  ]
+}

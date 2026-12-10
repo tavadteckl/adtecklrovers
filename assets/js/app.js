@@ -125,16 +125,22 @@
 
   /* ---------- Organisasi ---------- */
   const initials = (nama) => nama.replace(/^(Ts\.|Dr\.|Hj\.|Encik|Puan|\s)+/g, "").split(/\s+/).filter((w) => !/^(bin|binti|anak|@)$/i.test(w)).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+  const safeUrl = (u) => (/^(https?:|\/|assets\/|data\/|\.\/)/i.test(u || "") ? u : "");
+  const avatar = (p, cls = "avatar") => safeUrl(p.gambar)
+    ? `<img class="${cls} avatar--img" src="${esc(safeUrl(p.gambar))}" alt="" loading="lazy" />`
+    : `<span class="${cls}" aria-hidden="true">${esc(initials(p.nama))}</span>`;
+  window.__rovers = { esc, safeUrl, norm };
   const person = (p) => `
     <article class="person${p.utama ? " person--lead" : ""}">
-      <span class="avatar" aria-hidden="true">${esc(initials(p.nama))}</span>
+      ${avatar(p)}
       <div><p class="person__role">${esc(p.jawatan)}</p><h3>${esc(p.nama)}</h3>${p.nota ? `<p class="muted">${esc(p.nota)}</p>` : ""}</div>
     </article>`;
   $("#orgPimpinan").innerHTML = D.pimpinan.map(person).join("");
   $("#orgPpd").innerHTML = D.ppd.map(person).join("");
 
   const ol = $("#senaraiAhli");
-  ol.innerHTML = D.ahliMajlis.map((n) => `<li><span class="avatar avatar--sm" aria-hidden="true">${esc(initials(n))}</span>${esc(n)}</li>`).join("");
+  const asP = (n) => (typeof n === "string" ? { nama: n, jawatan: "" } : n);
+  ol.innerHTML = D.ahliMajlis.map(asP).map((n) => `<li>${avatar(n, "avatar avatar--sm")}<span><span class="members__n">${esc(n.nama)}</span>${n.jawatan && n.jawatan !== "Ahli Majlis Pengakap Daerah" ? `<small class="members__j">${esc(n.jawatan)}</small>` : ""}</span></li>`).join("");
   $("#ahliCount").textContent = D.ahliMajlis.length;
   $("#cariAhli").addEventListener("input", (e) => {
     const q = norm(e.target.value.trim());
@@ -199,4 +205,145 @@
   $("#tahun").textContent = new Date().getFullYear();
   show(location.hash.slice(1), { scroll: false });
   requestAnimationFrame(() => moveInk($('[role="tab"][aria-selected="true"]')));
+})();
+
+/* ===== Naik taraf v2: interaksi premium ===== */
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const D = window.ROVERS;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.documentElement.classList.add("js");
+
+  /* Jumlah barisan Majlis (dikira daripada data) */
+  const tot = $("[data-count-total]");
+  if (tot) tot.dataset.count = D.pimpinan.length + D.ppd.length + D.ahliMajlis.length, tot.textContent = tot.dataset.count;
+
+  /* Pendedahan semasa skrol */
+  const groups = new Map();
+  $$(".reveal").forEach((el) => {
+    const p = el.parentElement, i = groups.get(p) || 0;
+    el.style.setProperty("--rd", Math.min(i, 6) * 80 + "ms");
+    groups.set(p, i + 1);
+  });
+  const ro = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); ro.unobserve(e.target); } }), { threshold: 0.12, rootMargin: "0px 0px -40px" });
+  const watch = () => $$(".panel:not([hidden]) .reveal:not(.is-in)").forEach((el) => ro.observe(el));
+  watch();
+  new MutationObserver(watch).observe($("main"), { attributes: true, subtree: true, attributeFilter: ["hidden"] });
+
+  /* Carousel hero */
+  const hero = $("[data-hero]");
+  if (hero) {
+    const slides = $$(".hero__slide", hero), dots = $$(".hero__dots button", hero);
+    let i = 0, timer;
+    const go = (n) => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => s.classList.toggle("is-on", k === i));
+      dots.forEach((d, k) => d.setAttribute("aria-pressed", k === i));
+    };
+    const play = () => { if (!reduce) { clearInterval(timer); timer = setInterval(() => go(i + 1), 6000); } };
+    dots.forEach((d, k) => d.addEventListener("click", () => { go(k); play(); }));
+    hero.addEventListener("mouseenter", () => clearInterval(timer));
+    hero.addEventListener("mouseleave", play);
+    play();
+  }
+
+  /* Mega menu */
+  const btn = $("#menuBtn"), mega = $("#mega");
+  const setMega = (open) => { mega.hidden = !open; btn.setAttribute("aria-expanded", open); };
+  btn.addEventListener("click", () => setMega(mega.hidden));
+  mega.addEventListener("click", (e) => { if (e.target.closest("a")) setMega(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !mega.hidden) { setMega(false); btn.focus(); } });
+  document.addEventListener("click", (e) => { if (!mega.hidden && !e.target.closest("#mega, #menuBtn")) setMega(false); });
+
+  /* Bar kemajuan skrol + butang ke atas */
+  const bar = $("#progress"), top = $("#totop");
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + "%";
+    top.classList.toggle("on", scrollY > 600);
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  top.addEventListener("click", () => scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }));
+
+  /* Zum gambar kad sorotan */
+  const lb = $("#lightbox"), lbImg = $("img", lb);
+  $$("[data-zoom]").forEach((b) => b.addEventListener("click", () => {
+    const m = b.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/);
+    if (!m) return;
+    lbImg.src = m[1]; lbImg.alt = b.closest("article").querySelector("h3").textContent; lb.hidden = false;
+  }));
+})();
+
+/* ===== Hebahan & Galeri (dijana daripada data/site.json) ===== */
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const D = window.ROVERS, { esc, safeUrl } = window.__rovers;
+  const fmt = (d) => { if (!d) return ""; if (/^\d{4}$/.test(d)) return d; const t = new Date(d); return isNaN(t) ? d : t.toLocaleDateString("ms-MY", { day: "numeric", month: "long", year: "numeric" }); };
+  const isExt = (u) => /^https?:/i.test(u);
+  const hebahan = (D.hebahan || []).filter((h) => h.papar !== false)
+    .sort((a, b) => (b.sematkan === true) - (a.sematkan === true) || String(b.tarikh || "").localeCompare(String(a.tarikh || "")));
+
+  const card = (h) => {
+    const url = safeUrl(h.pautan), img = safeUrl(h.gambar);
+    const tag = url ? "a" : "article", attrs = url ? ` href="${esc(url)}"${isExt(url) ? ' target="_blank" rel="noopener"' : ""}` : "";
+    return `<${tag} class="ncard${h.sematkan ? " ncard--pin" : ""}"${attrs}>
+      ${img ? `<span class="ncard__img" style="background-image:url('${esc(img)}')"></span>` : ""}
+      <span class="ncard__body">
+        <span class="ncard__meta"><span class="badge">${esc(h.kategori || "Hebahan")}</span>${h.sematkan ? '<span class="badge badge--pin">Disematkan</span>' : ""}${h.tarikh ? `<time>${esc(fmt(h.tarikh))}</time>` : ""}</span>
+        <b>${esc(h.tajuk)}</b>
+        ${h.ringkasan ? `<span class="ncard__txt">${esc(h.ringkasan)}</span>` : ""}
+        ${url ? "<em>Baca lanjut →</em>" : ""}
+      </span></${tag}>`;
+  };
+  const none = '<p class="muted">Tiada hebahan buat masa ini.</p>';
+  const home = $("#hebahanUtama"), acara = $("#hebahanAcara");
+  if (home) home.innerHTML = hebahan.slice(0, 3).map(card).join("") || none;
+  if (acara) acara.innerHTML = hebahan.map(card).join("") || none;
+
+  /* Galeri */
+  const albums = (D.galeri || []).filter((a) => (a.gambar || []).length);
+  const filt = $("#galeriFilter"), grid = $("#galeriGrid");
+  if (!grid) return;
+  filt.innerHTML = [`<button type="button" class="chip" aria-pressed="true" data-al="*">Semua <span>${albums.reduce((n, a) => n + a.gambar.length, 0)}</span></button>`]
+    .concat(albums.map((a) => `<button type="button" class="chip" aria-pressed="false" data-al="${esc(a.id)}">${esc(a.tajuk)} <span>${a.gambar.length}</span></button>`)).join("");
+  const items = albums.flatMap((a) => a.gambar.map((g) => ({ ...g, al: a })));
+  let list = items, idx = 0;
+  const draw = (id) => {
+    list = id === "*" ? items : items.filter((x) => x.al.id === id);
+    grid.innerHTML = list.map((g, i) => `<figure class="gitem" style="--d:${(i % 12) * 40}ms">
+      <button type="button" data-i="${i}" aria-label="Buka gambar ${i + 1}: ${esc(g.kapsyen || g.al.tajuk)}"><img loading="lazy" src="${esc(safeUrl(g.src))}" alt="${esc(g.kapsyen || g.al.tajuk)}" /></button>
+      <figcaption><b>${esc(g.al.tajuk)}</b>${g.kapsyen ? `<span>${esc(g.kapsyen)}</span>` : g.al.tarikh ? `<span>${esc(fmt(g.al.tarikh))}</span>` : ""}</figcaption></figure>`).join("");
+    const al = albums.find((a) => a.id === id);
+    $("#galeriInfo").textContent = al ? al.keterangan || "" : "Semua gambar aktiviti lepas unit.";
+  };
+  filt.addEventListener("click", (e) => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    $$(".chip", filt).forEach((c) => c.setAttribute("aria-pressed", c === b));
+    draw(b.dataset.al);
+  });
+  draw("*");
+
+  /* Lightbox galeri dengan navigasi */
+  const lb = $("#gbox"), im = $("img", lb), cap = $(".gbox__cap", lb);
+  const open = (i) => { idx = (i + list.length) % list.length; const g = list[idx]; im.src = safeUrl(g.src); im.alt = g.kapsyen || g.al.tajuk; cap.textContent = `${g.al.tajuk}${g.kapsyen ? " · " + g.kapsyen : ""} (${idx + 1}/${list.length})`; lb.hidden = false; };
+  grid.addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (b) { open(+b.dataset.i); $(".gbox__x", lb).focus(); } });
+  lb.addEventListener("click", (e) => {
+    if (e.target.closest(".gbox__prev")) open(idx - 1);
+    else if (e.target.closest(".gbox__next")) open(idx + 1);
+    else if (e.target === lb || e.target.closest(".gbox__x")) lb.hidden = true;
+  });
+  document.addEventListener("keydown", (e) => {
+    if (lb.hidden) return;
+    if (e.key === "Escape") lb.hidden = true;
+    if (e.key === "ArrowRight") open(idx + 1);
+    if (e.key === "ArrowLeft") open(idx - 1);
+  });
+  let sx = 0;
+  lb.addEventListener("touchstart", (e) => (sx = e.touches[0].clientX), { passive: true });
+  lb.addEventListener("touchend", (e) => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) open(idx + (dx < 0 ? 1 : -1)); });
 })();

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin · ADTEC KL Rovers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/admin.css" />
+</head>
+<body>
+  <!-- Log masuk -->
+  <main class="login" id="login">
+    <form class="login__card" id="loginForm">
+      <div class="login__brand"><span>AR</span><div><b>Admin ADTEC KL Rovers</b><small>Urus hebahan, organisasi &amp; galeri</small></div></div>
+      <label>URL Web App Apps Script
+        <input type="url" id="urlInput" placeholder="https://script.google.com/macros/s/…/exec" required />
+      </label>
+      <label>Kata laluan admin
+        <input type="password" id="pwInput" autocomplete="current-password" required />
+      </label>
+      <button class="btn btn--gold" type="submit" id="loginBtn">Log masuk</button>
+      <p class="login__err" id="loginErr" role="alert"></p>
+      <p class="hint">Belum pasang backend? Rujuk <a href="https://github.com/tavadteckl/adtecklrovers/blob/main/apps-script/PANDUAN-ADMIN.md" target="_blank" rel="noopener">panduan admin</a>.</p>
+      <a class="hint" href="./">← Kembali ke laman utama</a>
+    </form>
+  </main>
+
+  <!-- Panel admin -->
+  <div class="app" id="app" hidden>
+    <header class="bar">
+      <div class="bar__l"><span class="logo">AR</span><b>Admin</b><span class="status" id="status">Tiada perubahan</span></div>
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-t="hebahan" aria-selected="true">Hebahan</button>
+        <button role="tab" data-t="organisasi" aria-selected="false">Organisasi</button>
+        <button role="tab" data-t="galeri" aria-selected="false">Galeri</button>
+      </nav>
+      <div class="bar__r">
+        <a class="btn btn--line" href="./" target="_blank" rel="noopener">Lihat laman ↗</a>
+        <button class="btn btn--gold" id="saveBtn" type="button" disabled>Simpan &amp; Terbit</button>
+        <button class="btn btn--line" id="logoutBtn" type="button">Log keluar</button>
+      </div>
+    </header>
+
+    <div class="notice" id="importNotice" hidden>
+      <p>Google Sheet anda masih kosong. Mahu mulakan dengan kandungan laman semasa?</p>
+      <button class="btn btn--navy" id="importBtn" type="button">Import kandungan semasa</button>
+    </div>
+
+    <section class="pane" data-pane="hebahan">
+      <div class="pane__head"><div><h1>Hebahan &amp; Pengumuman</h1><p>Dipaparkan di laman Utama (3 teratas) dan tab Acara. Hebahan disematkan dipaparkan dahulu.</p></div>
+        <button class="btn btn--navy" type="button" data-add="hebahan">+ Hebahan baharu</button></div>
+      <div class="list" id="list-hebahan"></div>
+    </section>
+
+    <section class="pane" data-pane="organisasi" hidden>
+      <div class="pane__head"><div><h1>Carta Organisasi</h1><p>Tukar nama, jawatan dan gambar. Gunakan ↑ ↓ untuk menyusun.</p></div></div>
+      <div class="group"><div class="group__head"><h2>Kepimpinan Utama</h2><button class="btn btn--navy" type="button" data-add="pimpinan">+ Tambah</button></div><div class="list list--people" id="list-pimpinan"></div></div>
+      <div class="group"><div class="group__head"><h2>Pesuruhjaya &amp; Penolong</h2><button class="btn btn--navy" type="button" data-add="ppd">+ Tambah</button></div><div class="list list--people" id="list-ppd"></div></div>
+      <div class="group"><div class="group__head"><h2>Ahli Majlis</h2><button class="btn btn--navy" type="button" data-add="ahliMajlis">+ Tambah</button></div><div class="list list--people" id="list-ahliMajlis"></div></div>
+    </section>
+
+    <section class="pane" data-pane="galeri" hidden>
+      <div class="pane__head"><div><h1>Galeri Aktiviti Lepas</h1><p>Satu album untuk setiap aktiviti. Muat naik beberapa gambar sekali gus.</p></div>
+        <button class="btn btn--navy" type="button" data-add="galeri">+ Album baharu</button></div>
+      <div class="list" id="list-galeri"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>
