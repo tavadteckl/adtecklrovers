@@ -9,13 +9,21 @@
   const KUMP = { pimpinan: "Kepimpinan Utama", ppd: "Pesuruhjaya & Penolong", ahliMajlis: "Ahli Majlis" };
 
   /* ---------------- API ---------------- */
+  /* Dalam Apps Script (HtmlService) guna google.script.run; di luar guna fetch ke URL Web App */
+  const GAS = !!window.ROVERS_ENV; // ditetapkan hanya oleh halaman Apps Script
   async function api(tindakan, extra = {}) {
-    const r = await fetch(S.url, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" }, // elak preflight CORS
-      body: JSON.stringify({ tindakan, kataLaluan: S.pw, ...extra })
-    });
-    const j = await r.json();
+    const req = { tindakan, kataLaluan: S.pw, ...extra };
+    let j;
+    if (GAS) {
+      j = await new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(no).adminApi(req));
+    } else {
+      const r = await fetch(S.url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" }, // elak preflight CORS
+        body: JSON.stringify(req)
+      });
+      j = await r.json();
+    }
     if (!j.ok) throw new Error(j.ralat || "Ralat pelayan");
     return j;
   }
@@ -32,12 +40,13 @@
 
   /* ---------------- Log masuk ---------------- */
   const cfgUrl = (window.ROVERS_CONFIG || {}).APPS_SCRIPT_URL || "";
-  $("#urlInput").value = localStorage.getItem("rovers.admin.url") || cfgUrl;
+  $("#urlInput").value = GAS ? "apps-script" : localStorage.getItem("rovers.admin.url") || cfgUrl;
+  if (GAS) { $("#urlInput").required = false; $("#urlInput").type = "text"; $("#urlInput").closest("label").style.display = "none"; }
   $("#loginForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     S.url = $("#urlInput").value.trim();
     S.pw = $("#pwInput").value;
-    if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(S.url)) { $("#loginErr").textContent = "URL mesti URL Web App Google Apps Script (berakhir /exec)."; return; }
+    if (!GAS && !/^https:[/][/]script\.google(usercontent)?\.com[/]/.test(S.url)) { $("#loginErr").textContent = "URL mesti URL Web App Google Apps Script (berakhir /exec)."; return; }
     $("#loginBtn").disabled = true; $("#loginBtn").textContent = "Menyemak…"; $("#loginErr").textContent = "";
     try {
       const j = await api("log_masuk");
@@ -76,8 +85,8 @@
 
   $("#importBtn").addEventListener("click", async () => {
     try {
-      const r = await fetch("data/site.json?v=" + Date.now(), { cache: "no-store" });
-      S.data = normalise(await r.json());
+      const asas = window.ROVERS_SITE || await (await fetch("data/site.json?v=" + Date.now(), { cache: "no-store" })).json();
+      S.data = normalise(JSON.parse(JSON.stringify(asas)));
       $("#importNotice").hidden = true; renderAll(); setDirty(true);
       toast("Kandungan diimport. Tekan Simpan & Terbit untuk simpan ke Google Sheet.");
     } catch { toast("Gagal import data/site.json", true); }
@@ -211,7 +220,7 @@
     else if (act === "down" && i < arr.length - 1) [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]];
     else if (act === "clearimg") obj.gambar = "";
     else if (act === "gdel") obj.gambar.splice(+btn.closest("figure").dataset.g, 1);
-    else if (act === "gurl") { const u = prompt("URL gambar (https://…)"); if (!u || !/^https:\/\//.test(u)) return; obj.gambar.push({ src: u.trim(), kapsyen: "" }); }
+    else if (act === "gurl") { const u = prompt("URL gambar (https://…)"); if (!u || !/^https:[/][/]/.test(u)) return; obj.gambar.push({ src: u.trim(), kapsyen: "" }); }
     else if (act === "upload" || act === "gadd") {
       const files = await pickFiles(act === "gadd"); if (!files.length) return;
       btn.disabled = true;

@@ -2,8 +2,9 @@
  * ADTEC KL Rovers – backend admin (Google Sheets + Apps Script)
  *
  * Fungsi:
- *  - doGet  : pulangkan data laman (hebahan, organisasi, galeri) dalam JSON. Awam.
- *  - doPost : tindakan admin (semak kata laluan, simpan data, muat naik gambar ke Drive).
+ *  - doGet    : hidangkan laman utama, admin (?page=admin) dan HINEX (?page=hinex), atau JSON (?format=json).
+ *  - adminApi : tindakan admin melalui google.script.run (dari ?page=admin).
+ *  - doPost   : tindakan admin yang sama untuk salinan GitHub Pages (fetch).
  *
  * Pemasangan: lihat apps-script/PANDUAN-ADMIN.md
  */
@@ -44,8 +45,63 @@ function pasang() {
 }
 
 /* ------------------------------------------------------------------ */
-function doGet() {
-  return json_({ ok: true, data: baca_() });
+/* Laman awam, admin dan HINEX dihidangkan terus oleh Web App ini (HtmlService).
+   ?format=json  -> data laman dalam JSON (untuk salinan GitHub Pages)
+   ?page=admin   -> panel admin
+   ?page=hinex   -> laman HINEX 2027
+   (tiada)       -> laman utama */
+const TAJUK = { index: "ADTEC KL Rovers", admin: "Admin · ADTEC KL Rovers", hinex: "HINEX 2027" };
+
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  if (p.format === "json") return json_({ ok: true, data: baca_() });
+  const page = { admin: "admin", hinex: "hinex", hinex2027: "hinex" }[p.page] || "index";
+  return halaman_(page);
+}
+
+function include(name) {
+  return HtmlService.createHtmlOutputFromFile(name).getContent();
+}
+
+/* JSON selamat untuk diletak dalam <script> */
+function selamat_(obj) {
+  return JSON.stringify(obj).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+}
+
+function siteAsas_() {
+  return JSON.parse(JSON.stringify(SITE_DATA));
+}
+
+/* Data asas (data/site.json) + data Google Sheet; bahagian Sheet yang tidak kosong menggantikan data asas */
+function dataLaman_() {
+  const data = siteAsas_();
+  let live = null;
+  try { live = baca_(); } catch (err) { console.warn("Sheet tidak dapat dibaca: " + err); }
+  if (live) {
+    ["hebahan", "pimpinan", "ppd", "ahliMajlis", "galeri"].forEach((k) => {
+      if (Array.isArray(live[k]) && live[k].length) data[k] = live[k];
+    });
+  }
+  data.aktiviti = data.aktiviti || [];
+  return data;
+}
+
+function halaman_(page) {
+  const t = HtmlService.createTemplateFromFile("web/page_" + page);
+  /* URL awam tanpa /a/<domain>/ supaya pelawat luar organisasi tidak diminta log masuk */
+  const base = ScriptApp.getService().getUrl().replace(/\/a\/(macros\/)?[^/]+\/macros\//, "/macros/");
+  t.env = selamat_({ base: base, page: page });
+  t.data = page === "index" ? selamat_(dataLaman_()) : "null";
+  t.site = page === "admin" ? selamat_(siteAsas_()) : "null";
+  return t.evaluate()
+    .setTitle(TAJUK[page])
+    .addMetaTag("viewport", "width=device-width, initial-scale=1")
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
+/* Dipanggil oleh admin melalui google.script.run */
+function adminApi(req) {
+  return proses_(req || {});
 }
 
 function doPost(e) {
@@ -55,26 +111,30 @@ function doPost(e) {
   } catch (err) {
     return json_({ ok: false, ralat: "Permintaan tidak sah." });
   }
+  return json_(proses_(req));
+}
+
+function proses_(req) {
   if (!sahkan_(req.kataLaluan)) {
     Utilities.sleep(800);
-    return json_({ ok: false, ralat: "Kata laluan salah." });
+    return { ok: false, ralat: "Kata laluan salah." };
   }
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
     switch (req.tindakan) {
       case "log_masuk":
-        return json_({ ok: true, data: baca_() });
+        return { ok: true, data: baca_() };
       case "simpan":
         tulis_(req.data || {});
-        return json_({ ok: true, data: baca_() });
+        return { ok: true, data: baca_() };
       case "muat_naik":
-        return json_({ ok: true, url: muatNaik_(req.nama, req.jenis, req.base64) });
+        return { ok: true, url: muatNaik_(req.nama, req.jenis, req.base64) };
       default:
-        return json_({ ok: false, ralat: "Tindakan tidak dikenali." });
+        return { ok: false, ralat: "Tindakan tidak dikenali." };
     }
   } catch (err) {
-    return json_({ ok: false, ralat: String(err && err.message || err) });
+    return { ok: false, ralat: String(err && err.message || err) };
   } finally {
     lock.releaseLock();
   }

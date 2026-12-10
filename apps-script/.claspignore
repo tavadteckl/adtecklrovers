@@ -1,3 +1,5 @@
 **/**
 !Code.gs
+!SiteData.gs
 !appsscript.json
+!web/*.html

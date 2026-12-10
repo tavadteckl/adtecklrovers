@@ -1,0 +1,69 @@
+/* Jana fail HtmlService (apps-script/web/*.html) daripada sumber laman dalam repo.
+   Sumber asal (index.html, admin.html, hinex2027/, assets/, data/site.json) kekal satu-satunya
+   tempat untuk disunting. Jalankan: npm run build  (npm run push menjalankannya secara automatik). */
+const fs = require("fs");
+const path = require("path");
+
+const ROOT = path.resolve(__dirname, "..");
+const OUT = path.join(__dirname, "web");
+const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
+
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(OUT, { recursive: true });
+
+const write = (name, content) => {
+  if (name.startsWith("js_")) {
+    /* HtmlService memproses (dan kadang-kadang merosakkan) JS sebaris, contohnya teks selepas "//".
+       Oleh itu kod dihantar sebagai base64 dan dijalankan tanpa diubah di pelayar. */
+    const b64 = Buffer.from(content, "utf8").toString("base64");
+    content = '<script>(0, eval)(new TextDecoder().decode(Uint8Array.from(atob("' + b64 + '"), (c) => c.charCodeAt(0))));</script>';
+  }
+  if (name.startsWith("css_")) content = "<style>\n" + content + "\n</style>";
+  fs.writeFileSync(path.join(OUT, name + ".html"), content, "utf8");
+};
+
+/* Bahagian kongsi (dimuatkan melalui include() dalam Code.gs) */
+write("css_style", read("assets/css/style.css"));
+write("css_admin", read("assets/css/admin.css"));
+write("css_hinex", read("hinex2027/assets/css/style.css"));
+write("js_app", read("assets/js/app.js"));
+write("js_admin", read("assets/js/admin.js"));
+write("js_hinex_data", read("hinex2027/assets/js/data.js"));
+write("js_hinex_app", read("hinex2027/assets/js/app.js"));
+write("js_shim", fs.readFileSync(path.join(__dirname, "shim.js"), "utf8"));
+/* Data asas laman sebagai fail .gs (dibaca oleh Code.gs) */
+fs.writeFileSync(path.join(__dirname, "SiteData.gs"),
+  "/* DIJANA oleh build.js daripada data/site.json. Jangan sunting di sini. */\nconst SITE_DATA = " +
+  JSON.stringify(JSON.parse(read("data/site.json"))) + ";\n", "utf8");
+
+const env = `<script>window.ROVERS_ENV = <?!= env ?>;</script>\n  <?!= include("web/js_shim") ?>`;
+
+function page(name, src, swaps) {
+  let html = read(src);
+  swaps.forEach(([from, to]) => {
+    if (!html.includes(from)) throw new Error(`${src}: tidak jumpa "${from}"`);
+    html = html.replace(from, to);
+  });
+  if (html.includes("<?") && !/<\?!?=/.test(html)) throw new Error(src + " mengandungi <?");
+  write("page_" + name, html);
+}
+
+page("index", "index.html", [
+  ['<link rel="stylesheet" href="assets/css/style.css" />', '<?!= include("web/css_style") ?>'],
+  ['<script src="assets/js/config.js"></script>\n  <script src="assets/js/boot.js"></script>',
+    `<script>window.ROVERS = <?!= data ?>;</script>\n  ${env}\n  <?!= include("web/js_app") ?>`]
+]);
+
+page("admin", "admin.html", [
+  ['<link rel="stylesheet" href="assets/css/admin.css" />', '<?!= include("web/css_admin") ?>'],
+  ['<script src="assets/js/config.js"></script>\n  <script src="assets/js/admin.js"></script>',
+    `<script>window.ROVERS_SITE = <?!= site ?>;</script>\n  ${env}\n  <?!= include("web/js_admin") ?>`]
+]);
+
+page("hinex", "hinex2027/index.html", [
+  ['<link rel="stylesheet" href="assets/css/style.css" />', '<?!= include("web/css_hinex") ?>'],
+  ['<script src="assets/js/data.js"></script>\n  <script src="assets/js/app.js"></script>',
+    `${env}\n  <?!= include("web/js_hinex_data") ?>\n  <?!= include("web/js_hinex_app") ?>`]
+]);
+
+console.log("Siap: " + fs.readdirSync(OUT).length + " fail dalam apps-script/web/");

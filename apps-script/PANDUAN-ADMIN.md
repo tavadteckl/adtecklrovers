@@ -1,5 +1,30 @@
 # Panduan Admin ADTEC KL Rovers (Google Sheets + Apps Script + clasp)
 
+## Laman utama kini dihidangkan oleh Apps Script
+
+Seluruh laman dihidangkan terus oleh Web App Apps Script yang sama (HtmlService):
+
+| Halaman | URL |
+|---|---|
+| Laman utama | `https://script.google.com/macros/s/<DEPLOYMENT_ID>/exec` |
+| Admin | `…/exec?page=admin` |
+| HINEX 2027 | `…/exec?page=hinex` |
+| Data JSON (untuk salinan GitHub Pages) | `…/exec?format=json` |
+
+Sumber laman masih disunting di repo (`index.html`, `admin.html`, `hinex2027/`, `assets/`, `data/site.json`).
+`npm run push` menjalankan `build.js`, yang menjana `apps-script/web/*.html` dan `SiteData.gs`, kemudian menghantarnya dengan clasp.
+Selepas itu jalankan `npm run redeploy` supaya URL kekal sama. Fail yang dijana tidak di-commit.
+
+Nota teknikal:
+- JS dihantar dalam bentuk base64 dan dijalankan di pelayar, kerana HtmlService merosakkan sesetengah JS sebaris (contohnya regex yang mengandungi `//`).
+- Admin dalam Apps Script menggunakan `google.script.run` (fungsi `adminApi`), jadi URL Web App tidak perlu dimasukkan.
+- Pautan dalaman (`hinex2027/`, `admin.html`, `./`) ditukar oleh `shim.js` kepada `?page=…` dan dibuka di tetingkap atas.
+
+### Benam dalam Google Sites
+1. Buka Google Sites, klik **Insert → Embed → By URL**, tampal URL `/exec`, pilih **Whole page**.
+2. Regangkan kotak benam supaya penuh lebar dan cukup tinggi, kemudian **Publish**.
+Kekangan: laman berada dalam iframe (skrol dalam kotak), dan Google memaparkan sepanduk "This application was created by a Google Apps Script user" di atas laman.
+
 Laman awam (GitHub Pages) membaca kandungan daripada Google Sheet:
 <https://docs.google.com/spreadsheets/d/1PQQPw1LbeH2HZ1WhieRkvCaqqtvLbyna62gBXraZix0/edit>
 
@@ -58,7 +83,7 @@ Keperluan: Node.js 20 ke atas dan akaun Google yang memiliki Sheet di atas.
 ```bash
 cd apps-script
 npm run push
-DEPLOYMENT_ID=<id-anda> npm run redeploy
+npm run redeploy
 ```
 Gunakan `redeploy` supaya URL Web App kekal sama.
 

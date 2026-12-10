@@ -1,3 +1,5 @@
 node_modules/
 apps-script/.clasp.json
 .clasprc.json
+apps-script/web/
+apps-script/SiteData.gs

@@ -273,7 +273,7 @@
     ? D.telefon.map((t) => `<li><a href="tel:${esc(t.no.replace(/[^\d+]/g, ""))}"><b>${esc(t.nama)}</b><span>${esc(t.no)}</span></a></li>`).join("")
     : `<li class="muted">Nombor perhubungan urus setia ${TBA("Telefon")}</li>`;
   $("#sosial").innerHTML = has(D.mediaSosial)
-    ? D.mediaSosial.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener"><b>${esc(s.nama)}</b><span>${esc(s.url.replace(/^https?:\/\//, ""))}</span></a></li>`).join("")
+    ? D.mediaSosial.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener"><b>${esc(s.nama)}</b><span>${esc(s.url.replace(/^https?:[/][/]/, ""))}</span></a></li>`).join("")
     : `<li><div class="placeholder placeholder--sm"><p>Akaun media sosial rasmi akan diumumkan.</p></div></li>`;
 
   /* ---------- Toast ---------- */

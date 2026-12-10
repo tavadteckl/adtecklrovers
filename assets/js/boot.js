@@ -19,7 +19,7 @@
   const url = (window.ROVERS_CONFIG || {}).APPS_SCRIPT_URL;
   if (url) {
     try {
-      const res = await getJSON(url, 8000);
+      const res = await getJSON(url + (url.indexOf("?") > -1 ? "&" : "?") + "format=json", 8000);
       const live = res && res.ok && res.data;
       if (live) {
         data = data || {};
