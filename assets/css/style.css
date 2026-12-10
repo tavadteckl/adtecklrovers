@@ -495,3 +495,26 @@ h1, h2, h3, .card h3 { overflow-wrap: anywhere; }
 .act--img .act__tick { border-color: rgba(255, 255, 255, .7); background: rgba(16, 3, 79, .35); }
 .act--img:hover::before { background: linear-gradient(180deg, rgba(16, 3, 79, 0) 0%, rgba(16, 3, 79, .75) 100%); }
 .act--img[aria-pressed="true"]::before { background: linear-gradient(135deg, rgba(24, 5, 121, .85), rgba(52, 32, 184, .7)); }
+
+/* Video & pembentangan */
+.medias { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+@media (max-width: 980px) { .medias { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .medias { grid-template-columns: 1fr; } }
+.media { margin: 0; background: var(--white); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
+.media__frame { position: relative; aspect-ratio: 16 / 9; background: var(--navy); }
+.media__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.media figcaption { display: grid; gap: .35rem; padding: 1rem 1.1rem 1.2rem; }
+.media figcaption .badge { justify-self: start; }
+.media figcaption b { color: var(--navy); font: 700 1.02rem/1.3 var(--head); }
+.media figcaption small { color: var(--muted); }
+.media--cal { margin-top: 1.4rem; padding: 1.2rem; display: grid; gap: .8rem; }
+.media__title { margin: 0; color: var(--navy); }
+.media__frame--cal { aspect-ratio: auto; height: 520px; border-radius: 12px; overflow: hidden; background: #fff; }
+.hcard--emblem a.hcard__img { cursor: pointer; }
+
+/* Kod QR */
+.qrs { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: 1.1rem; }
+.qr { display: grid; justify-items: center; gap: .45rem; padding: .8rem; border: 1px solid var(--line); border-radius: 14px; background: #fff; text-decoration: none; color: var(--muted); font-size: .82rem; text-align: center; transition: transform .2s, border-color .2s; }
+.qr:hover { transform: translateY(-2px); border-color: var(--blue); }
+.qr img { width: 100%; max-width: 150px; height: auto; }
+.qr b { color: var(--navy); }
