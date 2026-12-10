@@ -19,7 +19,7 @@
       "tarikh": "",
       "ringkasan": "Coming Soon! Butiran akan diumumkan.",
       "pautan": "",
-      "gambar": "",
+      "gambar": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/camping-unggun.jpg",
       "sematkan": false,
       "papar": true
     },
@@ -30,7 +30,7 @@
       "tarikh": "",
       "ringkasan": "Coming Soon! Butiran akan diumumkan.",
       "pautan": "",
-      "gambar": "",
+      "gambar": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/jambatan-gantung.jpg",
       "sematkan": false,
       "papar": true
     }
@@ -38,19 +38,23 @@
   "aktiviti": [
     {
       "nama": "Hiking",
-      "ikon": "🥾"
+      "ikon": "🥾",
+      "gambar": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/hiking.jpg"
     },
     {
       "nama": "Camping",
-      "ikon": "⛺"
+      "ikon": "⛺",
+      "gambar": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/camping-unggun.jpg"
     },
     {
       "nama": "E-Sport",
-      "ikon": "🎮"
+      "ikon": "🎮",
+      "gambar": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/e-sport.jpg"
     },
     {
       "nama": "White Water Rafting",
-      "ikon": "🛶"
+      "ikon": "🛶",
+      "gambar": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/water-rafting.jpg"
     },
     {
       "nama": "Ride",
@@ -58,55 +62,68 @@
     },
     {
       "nama": "Sukan Ekstrem",
-      "ikon": "🪂"
+      "ikon": "🪂",
+      "gambar": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/paragliding.jpg"
     },
     {
       "nama": "Drone Piloting",
-      "ikon": "🛸"
+      "ikon": "🛸",
+      "gambar": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/poster-asas-pengendalian-dron.jpg"
     },
     {
       "nama": "Wall Climbing",
-      "ikon": "🧗"
+      "ikon": "🧗",
+      "gambar": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/wall-climbing.jpg"
     },
     {
       "nama": "Lawatan Muhibah",
-      "ikon": "🤝"
+      "ikon": "🤝",
+      "gambar": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/lawatan-hangar.jpg"
     },
     {
       "nama": "Volunteering",
-      "ikon": "💚"
+      "ikon": "💚",
+      "gambar": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/tanam-pokok.jpg"
     },
     {
       "nama": "Recreation",
-      "ikon": "🎯"
+      "ikon": "🎯",
+      "gambar": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/jambatan-gantung.jpg"
     },
     {
       "nama": "Open Water Diving",
-      "ikon": "🤿"
+      "ikon": "🤿",
+      "gambar": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/scuba-diving.jpg"
     },
     {
       "nama": "Archery",
-      "ikon": "🏹"
+      "ikon": "🏹",
+      "gambar": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/memanah.jpg"
     },
     {
       "nama": "Paintball",
-      "ikon": "🎨"
+      "ikon": "🎨",
+      "gambar": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/paintball.jpg"
     },
     {
       "nama": "Jamboree On The Air",
-      "ikon": "📻"
+      "ikon": "📻",
+      "gambar": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/poster-psas-jota-joti.jpg"
     },
     {
       "nama": "Exploration & Nature",
-      "ikon": "🌿"
+      "ikon": "🌿",
+      "gambar": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/eksplorasi-sungai.jpg"
     },
     {
       "nama": "Survival",
-      "ikon": "🔥"
+      "ikon": "🔥",
+      "gambar": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/hutan-survival.jpg"
     },
     {
       "nama": "ATV",
-      "ikon": "🚙"
+      "ikon": "🚙",
+      "gambar": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/atv.jpg"
     }
   ],
   "pimpinan": [
@@ -362,46 +379,170 @@
   ],
   "galeri": [
     {
-      "id": "kenangan-unit",
-      "tajuk": "Kenangan Unit",
+      "id": "aktiviti-unit",
+      "tajuk": "Aktiviti",
       "tarikh": "2025",
-      "keterangan": "Gambar aktiviti daripada laman Google Sites asal.",
+      "keterangan": "Gambar aktiviti daripada laman asal ADTEC KL Rovers.",
       "gambar": [
         {
-          "src": "https://sites.google.com/sitesv-images-rt/APXyLQc50Kd08a8cbMYkWCNodtdsqogCFg7UwsEo8XdNcwA3fPEO6sHYpMg9_Ait3zAVcifgI_xZsI827OvsDyIDW-sWVXz4TyBuIE-gN24LHeSeTZN1w_1DNLtfDsPKsKydecYsZFGGltCP3htp3z85jovYx0Z78iJr1nTrLfimT9fLHk4JI4Wlv5YKvLPdFqSKAFraCU6PHuhXPALvf4nWJ5MOg7v8lJLhXaK_aDo_=w1600",
-          "kapsyen": ""
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/lawatan-hangar.jpg",
+          "kapsyen": "Lawatan"
         },
         {
-          "src": "https://sites.google.com/sitesv-images-rt/APXyLQfvWcdFeG2KMAu2LlARdNtpFWLHN3peftdi-DKfkQzfKJpv2Zq97eUDUo8kBsvVQzmgUphtv6nWuD7VjafKnk3pztzvTZbajbrju9M_szV2qIhqv9HVBV5Xs6wX4jXIeL76KU_NB44V5225gnMRfqc-h_3KypUOkgpyIuVl3VdwMmS6AyRDuBsnTynNWC0=w1600",
-          "kapsyen": ""
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/hiking.jpg",
+          "kapsyen": "Hiking"
         },
         {
-          "src": "https://sites.google.com/sitesv-images-rt/APXyLQexD69KDO6wpqj5zlr258Q7XCkzJ64uQ74q4DwX_EcjdsELJpVgOJosX7HwloNPefPbexLn1PU89FjOXPJzuWshgSJooUMgOh0sz6Y3m_3Twy90sSYwcp5N339XJF_oIgp0hgHEJexE9XBLFunj-_V7LzZHXO3J5EXE0VSdPEgp9JZdTPzAHlVYb0pa=w900",
-          "kapsyen": ""
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/hiking-puncak.jpg",
+          "kapsyen": "Hiking"
         },
         {
-          "src": "https://sites.google.com/sitesv-images-rt/APXyLQc1AUxmaqQRE3BV6Whnuw-aupbTkLHTs4BiflLi1U4uSBBxC5cS3Y9j1YMmRE_JvRmJeF4LXs1BNXYRwTVGqFN3nvn3SU4KOyyGFTWKZW2PhIiFbsVJJ8rtxWpniKzO0P-ez5EAEsZ4khOsLtG3VXQcwWr3AyI5N7k7p5cMT7PMLtEFwFQi1U0yIX00Kg3aB_qeFbqaEpwIHEGwh0cwuw4qqWyEJoNust-DIgSE0cU=w1600",
-          "kapsyen": ""
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/snorkeling-kumpulan.jpg",
+          "kapsyen": "Snorkeling"
         },
         {
-          "src": "https://sites.google.com/sitesv-images-rt/APXyLQfSTzEqh52GMbmjWUUIegY3DfJTeqTY9QXZSyO7knBMbXTrLH3Ak3fBfjlT2tW1EVU8jIPasChGT1SH_FBsYmrfUhcZPtkKe1ny9xx0gnkXgP3deOSJjJkJqECL8rd4VAG3ApNw1N8PiwYeUnMBWbLhBuPknoW4wTPwYStFB0fTMNyaJuybk91J0FxG10j7gWLc6ehHWHC7dKycYZQm9pUUe4qI2_FHDUznBm1Mt3g=w1600",
-          "kapsyen": ""
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/water-rafting.jpg",
+          "kapsyen": "Water Rafting"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/volunteering.jpg",
+          "kapsyen": "Volunteering"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/tanam-pokok.jpg",
+          "kapsyen": "Volunteering"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/paintball-kumpulan.jpg",
+          "kapsyen": "Paintball"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/paintball.jpg",
+          "kapsyen": "Paintball"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/atv.jpg",
+          "kapsyen": "ATV"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/eksplorasi-sungai.jpg",
+          "kapsyen": "River Crossing"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/jambatan-gantung.jpg",
+          "kapsyen": "High Rope"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/paragliding.jpg",
+          "kapsyen": "Paragliding"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/caving.jpg",
+          "kapsyen": "Caving"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/wall-climbing.jpg",
+          "kapsyen": "Wall Climbing"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/wall-climbing-2.jpg",
+          "kapsyen": "Wall Climbing"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/memanah.jpg",
+          "kapsyen": "Memanah"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/e-sport.jpg",
+          "kapsyen": "E-Sport"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/scuba-diving.jpg",
+          "kapsyen": "Scuba Diving"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/snorkeling.jpg",
+          "kapsyen": "Snorkeling"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/camping-unggun.jpg",
+          "kapsyen": "Camping"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/hutan-survival.jpg",
+          "kapsyen": "Survival"
         }
       ]
     },
     {
-      "id": "organisasi",
-      "tajuk": "Organisasi",
-      "tarikh": "",
-      "keterangan": "Barisan organisasi Kelanasiswa Malaysia ADTEC KL.",
+      "id": "poster-program",
+      "tajuk": "Poster Program",
+      "tarikh": "2025–2026",
+      "keterangan": "Poster program dan hebahan unit.",
       "gambar": [
         {
-          "src": "https://sites.google.com/sitesv-images-rt/APXyLQcPq5WS-R3rQqyHxvrvShSKN37WhkwxqaPClZeGnkKskn8xcmoYbzn4K5g27EcqJUriVKPqOvUsYkcLYJPOe2Q6qwfAMG9KeDBPPvwCD98YqSjD9leHQIEDZY27OzDCL_JlM97xXMmSpFydmYCAB9TFZbxDbkk19LpkyI7OV9p7OdEQ-F-pGfgaGfyku3arYzpklBud637gadJD9l6Y-0YP5ug_JH2avdcN7OVLm84=w1200",
-          "kapsyen": ""
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/poster-water-rafting-2026.jpg",
+          "kapsyen": "Water Rafting 2026"
         },
         {
-          "src": "https://sites.google.com/sitesv-images-rt/APXyLQfAP94uIkjGHcOVkghx6Sa_mSW_DVmXfgEJLZlGiIWmaG4XIxMXnrTA950jdzLVo2tMbERpD40-xdcufmFD0G4BMuDg2vW71jF1jfKuvmZdbSCJOdklgwcuN5M4rMz317qC72e4VpS-wM_yNWR9OFugYzj6ZVbQq-QAYT_qzZs-QSc_En8fu7mLdiiR_buA-AdySTd2TNhIW9Ypzyq_HFsfjEtyrL6iLyNZAWS9lbA=w900",
-          "kapsyen": ""
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/poster-tahun-baharu-2026.jpg",
+          "kapsyen": "Selamat Menyambut Tahun Baharu 2026"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/poster-kursus-manikayu.jpg",
+          "kapsyen": "Kursus Kepimpinan Manikayu Peringkat Pengenalan"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/poster-discovery-scuba-diving-2.jpg",
+          "kapsyen": "Discovery Scuba Diving · 23 November 2025"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/poster-hiking-eksplorasi.jpg",
+          "kapsyen": "Program Eksplorasi Alam & Penjelajahan Lasak · 15 Nov 2025"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/poster-dialogue-for-peace.jpg",
+          "kapsyen": "Dialogue for Peace: Rover's Peace Builders Programme"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/poster-psas-jota-joti.jpg",
+          "kapsyen": "JOTA-JOTI · 17–19 Oktober 2025"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/poster-discovery-scuba-diving.jpg",
+          "kapsyen": "Discovery Scuba Diving · 27 September 2025"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/poster-asas-pengendalian-dron.jpg",
+          "kapsyen": "Asas Pengendalian Dron"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/poster-bengkel-pengurusan-acara.jpg",
+          "kapsyen": "Bengkel Pengurusan Acara"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/poster-mini-karnival-esports.jpg",
+          "kapsyen": "Mini Karnival Esports · 14 Ogos 2025"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/poster-bubur-lambuk.jpg",
+          "kapsyen": "Program Memasak & Agihan Bubur Lambuk 1447H/2026"
+        }
+      ]
+    },
+    {
+      "id": "lencana",
+      "tajuk": "Lencana",
+      "tarikh": "",
+      "keterangan": "Lencana daripada laman asal ADTEC KL Rovers.",
+      "gambar": [
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/lencana-nakhoda-kelas-1.png",
+          "kapsyen": "Lencana Nakhoda Kelas I"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/lencana-nakhoda-kelas-2.png",
+          "kapsyen": "Lencana Nakhoda Kelas II"
         }
       ]
     }

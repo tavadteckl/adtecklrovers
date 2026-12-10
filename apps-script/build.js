@@ -12,7 +12,10 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
 /* Gambar dalam assets/img dibenam sebagai data URI (Apps Script tidak menghidangkan fail statik) */
-const inlineImg = (text) => text.replace(/(?:\.\.\/)?assets\/img\/([\w.-]+\.(jpe?g|png|svg))/g, (m, f, ext) => {
+/* Gambar besar (assets/img/site) dihidang dari salinan GitHub Pages repo ini, bukan dibenam */
+const PAGES = "https://tavadteckl.github.io/adtecklrovers/";
+const siteImg = (text) => text.replace(/(?:\.\.\/)?(assets\/img\/site\/[\w.-]+)/g, PAGES + "$1");
+const inlineImg = (text) => siteImg(text).replace(/(?:\.\.\/)?assets\/img\/([\w.-]+\.(jpe?g|png|svg))/g, (m, f, ext) => {
   const p = path.join(ROOT, "assets/img", f);
   if (!fs.existsSync(p)) return m;
   const mime = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", svg: "image/svg+xml" }[ext];

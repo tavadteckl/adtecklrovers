@@ -89,8 +89,9 @@
   const KEY = "adtecklrovers.minat";
   let minat = new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
   const ul = $("#senaraiAktiviti");
+  const imgOk = (u) => /^(https:\/\/|assets\/)[^'"()\s]+$/.test(u || "");
   ul.innerHTML = D.aktiviti.map((a, i) => `
-    <li><button type="button" class="act" data-nama="${esc(a.nama)}" aria-pressed="false" style="--d:${i * 30}ms">
+    <li><button type="button" class="act${imgOk(a.gambar) ? " act--img" : ""}" data-nama="${esc(a.nama)}" aria-pressed="false" style="--d:${i * 30}ms${imgOk(a.gambar) ? `;background-image:url('${esc(a.gambar)}')` : ""}">
       <span class="act__ico" aria-hidden="true">${a.ikon}</span>
       <span class="act__name">${esc(a.nama)}</span>
       <span class="act__tick" aria-hidden="true">✓</span>
