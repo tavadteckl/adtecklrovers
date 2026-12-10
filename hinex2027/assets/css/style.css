@@ -424,3 +424,9 @@ ul.plain { list-style: none; padding: 0; line-height: 1.8; }
 .komp__no { position: absolute; top: .8rem; right: 1rem; font: 800 1.6rem var(--head); color: var(--sky); }
 .komp__ico { font-size: 1.8rem; }
 .komp b { font-family: var(--head); color: var(--navy); }
+
+/* Tapak: kemudahan kampus */
+.tapak__sub { margin: 1.2rem 0 .6rem; font-size: .95rem; color: var(--navy, #180579); }
+.chips-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+.chips-list li { padding: .35rem .75rem; border-radius: 999px; background: rgba(52, 32, 184, .08); color: var(--navy, #180579); font-size: .85rem; font-weight: 600; }
+.tapak__src { margin-top: 1rem; font-size: .85rem; }
