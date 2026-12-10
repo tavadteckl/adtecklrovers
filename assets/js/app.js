@@ -60,6 +60,10 @@
     const id = a.dataset.tabLink;
     history.pushState(null, "", "#" + id);
     show(id);
+    if (a.dataset.subLink) {
+      const sb = document.querySelector('.subtab[data-sub="' + a.dataset.subLink + '"]');
+      if (sb) { sb.click(); setTimeout(() => sb.scrollIntoView({ behavior: "smooth", block: "start" }), 60); }
+    }
   });
 
   window.addEventListener("popstate", () => show(location.hash.slice(1), { scroll: false }));
