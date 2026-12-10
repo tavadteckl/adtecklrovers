@@ -233,3 +233,17 @@ figure.is-broken { display: none; }
   .brand__txt small { display: none; }
   .facts dl div { grid-template-columns: 1fr; gap: .1rem; }
 }
+
+/* ---------- Pautan HINEX 2027 ---------- */
+.header__actions { display: flex; align-items: center; gap: .6rem; }
+.btn--line { color: var(--navy); border-color: var(--line); background: var(--white); }
+.btn--line:hover { border-color: var(--navy); }
+.promo { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.2rem; margin-top: 1.5rem; padding: 1.2rem 1.5rem; border-radius: var(--r); text-decoration: none; color: #fff; background: radial-gradient(500px 160px at 90% 0, rgba(242, 183, 5, .35), transparent 70%), linear-gradient(120deg, var(--navy), var(--blue)); box-shadow: var(--shadow-lg); transition: transform .25s; }
+.promo:hover { transform: translateY(-3px); }
+.promo__tag { padding: .3rem .8rem; border-radius: 999px; background: var(--gold); color: var(--navy); font-size: .75rem; font-weight: 700; }
+.promo__txt b { display: block; font: 800 1.4rem var(--head); }
+.promo__txt small { color: #cdd8ea; font-size: .9rem; }
+.promo__go { font-weight: 700; color: var(--gold); white-space: nowrap; }
+.event--hinex { border: 2px solid var(--gold); }
+@media (max-width: 720px) { .promo { grid-template-columns: 1fr; gap: .6rem; } }
+@media (max-width: 600px) { .header__hinex { display: none; } }
