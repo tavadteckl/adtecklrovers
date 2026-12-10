@@ -463,3 +463,23 @@
   box.querySelector("input").addEventListener("input", function (ev) { tapis = ev.target.value.trim(); render(); });
   render();
 })();
+
+/* ---------- PdP KSM: pemapar slaid ---------- */
+(function () {
+  var v = document.getElementById("pdpViewer");
+  if (!v) return;
+  var f = document.getElementById("pdpVFrame"), t = document.getElementById("pdpVTitle"), o = document.getElementById("pdpVOpen");
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-slide]");
+    if (b) {
+      var base = "https://docs.google.com/presentation/d/" + b.dataset.slide;
+      f.src = base + "/embed?start=false&loop=false";
+      o.href = base + "/present";
+      t.textContent = b.dataset.title;
+      document.querySelectorAll("[data-slide]").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+      v.hidden = false;
+      v.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    if (ev.target.closest("#pdpVClose")) { v.hidden = true; f.src = "about:blank"; document.querySelectorAll("[data-slide]").forEach(function (x) { x.classList.remove("is-on"); }); }
+  });
+})();
