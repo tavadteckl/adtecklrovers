@@ -33,7 +33,7 @@ function pasang() {
     if (sh.getLastRow() === 0) {
       sh.appendRow(SHEETS[name]);
       sh.setFrozenRows(1);
-      sh.getRange(1, 1, 1, SHEETS[name].length).setFontWeight("bold").setBackground("#0b1f3a").setFontColor("#ffffff");
+      sh.getRange(1, 1, 1, SHEETS[name].length).setFontWeight("bold").setBackground("#180579").setFontColor("#ffffff");
     }
   });
   const props = PropertiesService.getScriptProperties();
