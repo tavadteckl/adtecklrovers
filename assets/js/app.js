@@ -382,3 +382,84 @@
     el.addEventListener("pointercancel", reset);
   });
 })();
+
+/* ---------- Takwim KSM ADTEC KL (daripada Google Slides "Takwim KSM ADTEC KL") ---------- */
+(function () {
+  var box = document.getElementById("takwimKad");
+  if (!box) return;
+  /* s: 1 = ditanda √ dalam slaid, 0 = ditanda ? dalam slaid, tiada = belum bertanda */
+  var T = {
+    2026: [
+      [[["Promosi & Pendaftaran 2.0", 1], ["Bengkel Pengurusan Acara & ARPRM 2.0", 1]], ["Promosi & Pendaftaran Keahlian Pelajar Sem 1", "Bengkel untuk Kelana K01 & K02"]],
+      [[["PERKASA 1.0", 1, "Uu Yam, Sg Tua"], ["White Water Rafting 1.0", 1, "Gopeng"]], ["Perkhemahan untuk Kelana & Pemimpin", "Penjelajahan Lasak ARPRM Gangsa", "Rafting @Perak"]],
+      [[["Mesy Agung Majlis Pengakap Daerah 1.0", 1], ["CSR: Prihatin 1.0", 1], ["Program Bubur Lambuk", 1]], ["Mesyuarat Agung Pemimpin", "Berbuka puasa bersama anak-anak yatim/asnaf", "Edaran bubur lambuk"]],
+      [[["CSR: Kempen Alam Sekitar 1.0", 1, "PRIMA"]], ["Kem Rakan Muda Prihatin & Rakan Mahir"]],
+      [[["Hiking 2.0", 1, "Kota Damansara"], ["Hiking 3.0", 1, "Sg. Pisang"]], ["Flora/Fauna"]],
+      [[["Mesy EXCO Majlis Pengakap Daerah 1.0", 1], ["Majlis Makan Malam Amal Negeri KSM", 0]], ["Mesyuarat Pemimpin", "Untuk dana HINEX CAMP PPM Negeri KSM Ke-XV 2027"]],
+      [[["Promosi & Pendaftaran 3.0", 1], ["Mesy EXCO Majlis Pengakap Daerah 2.0", 0], ["Bengkel Pengurusan Acara & ARPRM 3.0", 1]], ["Promosi & Pendaftaran Keahlian Pelajar Sem 1", "Mesyuarat Pemimpin", "Bengkel untuk Kelana K02 & K03"]],
+      [[["PERKASA 2.0", 0], ["Retreat 1.0 & Scuba: Open Water Diving", 1, "Tioman"]], ["Perkhemahan untuk Kelana & Pemimpin", "Penjelajahan Lasak ARPRM Gangsa & Perak", "Lesen & Leisure @Pulau Tioman/Pulau Redang"]],
+      [[["Jambori Pengakap Malaysia Ke-XV Pulau Pinang"]], ["Petugas", "Penjaja - Lencana Keusahawanan bagi dana HINEX CAMP Ke-XV 2027"]],
+      [[["Aeroboree Pertama Malaysia (A1M)"], ["World Jota Joti (WJJ)"]], ["Petugas"]],
+      [[["Lawatan Sambil Belajar 2.0"], ["Discovery Scuba Diving 3.0"]], ["Hangar @PGU Subang & TUDM Subang", "Kursus DSD terbuka"]],
+      [[["Terengganu International Jamboree (TIJ 100)"]], ["Petugas", "Penjaja - Lencana Keusahawanan bagi dana HINEX CAMP Ke-XV 2027"]]
+    ],
+    2027: [
+      [[["Promosi & Pendaftaran 3.0"], ["Mesyuarat Majlis Pengakap Daerah 3.0"], ["PERKASA 3.0"]], ["Promosi & Pendaftaran Keahlian Pelajar Sem 1", "Mesyuarat Pemimpin", "Perkhemahan untuk Kelana & Pemimpin", "Penjelajahan Lasak ARPRM Gangsa & Perak"]],
+      [[["CSR: Prihatin 2.0"]], ["Edaran bubur lambuk", "Berbuka puasa bersama anak-anak yatim/asnaf"]],
+      [[["Bengkel Pengurusan Acara & ARPRM 4.0"]], ["Bengkel untuk semua Pemimpin & Kelana K02, K03 & K04", "Simulasi HINEX CAMP"]],
+      [[["Higher Institution Expedition & Camping (HINEX CAMP) Ke-XV Peringkat PPM Negeri Kelanasiswa Malaysia @ADTEC JTM Kampus Kuala Lumpur"]], ["Perhimpunan Kelanasiswa Peringkat Negeri", "International Youth Forum", "CSR", "Kemahiran Berani Mencuba", "Silang Budaya", "Ekspedisi"], "hinex"],
+      [[["TBA"]], ["TBA"]],
+      [[["Scuba: Advanced Open Water Diving"]], ["Lesen & Leisure @Pulau Mabul"]],
+      [[["Promosi & Pendaftaran 4.0"], ["Mesyuarat Majlis Pengakap Daerah 4.0"], ["Bengkel Pengurusan Acara & ARPRM 5.0"], ["White Water Rafting 2.0"]], ["Promosi & Pendaftaran Keahlian Pelajar Sem 1", "Mesyuarat Pemimpin", "Bengkel untuk Kelana K04 & K05", "Rafting"]],
+      [[["PERKASA 4.0"]], ["Perkhemahan untuk Kelana & Pemimpin", "Penjelajahan Lasak ARPRM Gangsa & Perak"]],
+      [[["Retreat 2.0"]], ["TBA"]],
+      [[["TBA"]], ["TBA"]],
+      [[["TBA"]], ["TBA"]],
+      [[["TBA"]], ["TBA"]]
+    ]
+  };
+  var BULAN = ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos", "September", "Oktober", "November", "Disember"];
+  var now = new Date(), thisY = now.getFullYear(), thisM = now.getMonth();
+  var tahun = T[thisY] ? thisY : 2026, tapis = "";
+  var e = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+
+  box.innerHTML =
+    '<div class="tk__bar">' +
+    '<div class="tk__years" role="tablist" aria-label="Tahun takwim">' + Object.keys(T).map(function (y) { return '<button type="button" role="tab" class="chip" data-y="' + y + '">' + y + "</button>"; }).join("") + "</div>" +
+    '<label class="search search--sm tk__search"><span class="sr">Cari program dalam takwim</span><input type="search" placeholder="Cari program… (cth. PERKASA, Scuba)" autocomplete="off" /></label>' +
+    "</div>" +
+    '<p class="tk__legend"><span class="tk__st tk__st--ok">✓ Selesai</span><span class="tk__st tk__st--q">? Belum pasti</span><span class="muted">*Tertakluk kepada pindaan dari semasa ke semasa.</span></p>' +
+    '<div class="tk__grid"></div>' +
+    '<p class="tk__empty muted" hidden>Tiada program sepadan dengan carian.</p>';
+
+  var grid = box.querySelector(".tk__grid"), empty = box.querySelector(".tk__empty");
+
+  function render() {
+    box.querySelectorAll("[data-y]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.y === tahun)); b.setAttribute("aria-selected", String(+b.dataset.y === tahun)); });
+    var q = tapis.toLowerCase(), shown = 0;
+    grid.innerHTML = T[tahun].map(function (m, i) {
+      var prog = m[0], ket = m[1], tba = prog.length === 1 && prog[0][0] === "TBA";
+      var hay = (prog.map(function (p) { return p.join(" "); }).join(" ") + " " + ket.join(" ")).toLowerCase();
+      if (q && hay.indexOf(q) < 0) return "";
+      shown++;
+      var semasa = tahun === thisY && i === thisM, lepas = tahun < thisY || (tahun === thisY && i < thisM);
+      var cls = "tk__card tk__card--q" + Math.floor(i / 4) + (semasa ? " is-now" : "") + (lepas ? " is-past" : "") + (tba ? " is-tba" : "") + (m[2] ? " is-hinex" : "");
+      return '<article class="' + cls + '" style="--d:' + i * 40 + 'ms">' +
+        '<header class="tk__head"><span class="tk__num">' + String(i + 1).padStart(2, "0") + "</span><span class=\"tk__mon\">" + BULAN[i] + " " + tahun + "</span>" + (semasa ? '<span class="tk__now">Bulan ini</span>' : "") + "</header>" +
+        '<ul class="tk__progs">' + prog.map(function (p) {
+          var st = p[1] === 1 ? '<span class="tk__st tk__st--ok" title="Selesai">✓</span>' : p[1] === 0 ? '<span class="tk__st tk__st--q" title="Belum pasti">?</span>' : "";
+          return "<li><b>" + e(p[0]) + "</b>" + st + (p[2] ? '<span class="tk__loc">📍 ' + e(p[2]) + "</span>" : "") + "</li>";
+        }).join("") + "</ul>" +
+        (tba ? "" : '<details class="tk__more"' + (semasa || q ? " open" : "") + "><summary>Butiran</summary><ul>" + ket.map(function (k) { return "<li>" + e(k) + "</li>"; }).join("") + "</ul></details>") +
+        (m[2] ? '<a class="tk__link" href="hinex2027/">Laman HINEX 2027 →</a>' : "") +
+        "</article>";
+    }).join("");
+    empty.hidden = shown > 0;
+  }
+  box.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-y]");
+    if (b) { tahun = +b.dataset.y; render(); }
+  });
+  box.querySelector("input").addEventListener("input", function (ev) { tapis = ev.target.value.trim(); render(); });
+  render();
+})();
