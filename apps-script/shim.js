@@ -24,7 +24,11 @@
     if (!a) return;
     var u = map(a.getAttribute("href"));
     if (u) a.setAttribute("href", u);
-    if (/^https?:/i.test(a.getAttribute("href")) && !a.getAttribute("target")) a.setAttribute("target", "_top");
+    /* Berdiri sendiri: buka di tetingkap atas. Dibenam (cth. Google Sites): buka tab baharu,
+       kerana iframe Apps Script tidak boleh menukar halaman Google Sites. */
+    var dibenam = false;
+    try { dibenam = window.parent !== window.top; } catch (err) { dibenam = true; }
+    if (/^https?:/i.test(a.getAttribute("href")) && !a.getAttribute("target")) a.setAttribute("target", dibenam ? "_blank" : "_top");
   }, true);
 
   var push = history.pushState;
