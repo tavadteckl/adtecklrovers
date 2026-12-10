@@ -17,9 +17,9 @@
       "tajuk": "Program Derma Darah Sesi 2/2026",
       "kategori": "Aktiviti",
       "tarikh": "2026-11-27",
-      "ringkasan": "Anjuran Kelanasiswa ADTEC JTM Kampus Kuala Lumpur. Jumaat, 27 November 2026, 10.00 pagi hingga 4.00 petang di Dewan Jubli Dato' Wan Seman, ADTEC JTM Kampus Kuala Lumpur.",
+      "ringkasan": "Anjuran Kelanasiswa ADTEC JTM Kampus Kuala Lumpur dengan kerjasama Pusat Darah Negara, untuk menggalakkan budaya menderma darah serta menyemai semangat keprihatinan dan tanggungjawab sosial dalam kalangan warga ADTEC JTM. Jumaat, 27 November 2026, 10.00 pagi hingga 4.00 petang di Dewan Jubli Dato' Wan Seman, ADTEC JTM Kampus Kuala Lumpur. Sumber: Portal & Laman Rasmi ADTEC JTM Kampus Kuala Lumpur.",
       "pautan": "https://www.ilpkl.gov.my/index.php?option=com_content&view=article&id=205:program-derma-darah-sesi-2-2026-anjuran-kelanasiswa-adtec-jtm-kampus-kuala-lumpur-2&catid=39&Itemid=101&lang=ms",
-      "gambar": "",
+      "gambar": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/derma-darah-2026-1.jpg",
       "sematkan": false,
       "papar": true
     },
@@ -389,6 +389,34 @@
     }
   ],
   "galeri": [
+    {
+      "id": "derma-darah-2-2026",
+      "tajuk": "Derma Darah 2/2026",
+      "tarikh": "2026-11-27",
+      "keterangan": "Program Derma Darah Sesi 2/2026 anjuran Kelanasiswa ADTEC JTM Kampus Kuala Lumpur dengan kerjasama Pusat Darah Negara. Gambar: Laman Rasmi ADTEC JTM Kuala Lumpur (ilpkl.gov.my / Facebook).",
+      "gambar": [
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/derma-darah-2026-1.jpg",
+          "kapsyen": "Program Derma Darah Sesi 2/2026 (Sumber: Laman Rasmi ADTEC JTM Kuala Lumpur)"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/derma-darah-2026-2.jpg",
+          "kapsyen": "Program Derma Darah Sesi 2/2026 (Sumber: Laman Rasmi ADTEC JTM Kuala Lumpur)"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/derma-darah-2026-3.jpg",
+          "kapsyen": "Program Derma Darah Sesi 2/2026 (Sumber: Laman Rasmi ADTEC JTM Kuala Lumpur)"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/derma-darah-2026-4.jpg",
+          "kapsyen": "Program Derma Darah Sesi 2/2026 (Sumber: Laman Rasmi ADTEC JTM Kuala Lumpur)"
+        },
+        {
+          "src": "https://tavadteckl.github.io/adtecklrovers/assets/img/site/derma-darah-2026-5.jpg",
+          "kapsyen": "Program Derma Darah Sesi 2/2026 (Sumber: Laman Rasmi ADTEC JTM Kuala Lumpur)"
+        }
+      ]
+    },
     {
       "id": "aktiviti-unit",
       "tajuk": "Aktiviti",
