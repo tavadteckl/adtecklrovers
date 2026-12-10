@@ -430,3 +430,11 @@ a.ncard:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
 a.sfh-link { color: var(--gold) !important; font-weight: 700; }
 .mega a.sfh-link { color: var(--navy) !important; background: #fff4cc; border-radius: 8px; padding-left: .4rem; }
 .links__sfh a { border: 2px solid var(--gold); background: #fff9e6; }
+
+/* Logo rasmi */
+.brand__logo--wide { width: auto; height: 52px; }
+.header.scrolled .brand__logo--wide { width: auto; height: 42px; }
+@media (max-width: 900px) { .brand__logo--wide + .brand__txt { display: none; } }
+.footer__logos { display: flex; align-items: center; gap: .9rem; margin-bottom: 1rem; }
+.footer__logo { height: 58px; width: auto; background: #fff; border-radius: 10px; padding: 6px 10px; }
+.footer__badge { height: 70px; width: auto; border-radius: 12px; }

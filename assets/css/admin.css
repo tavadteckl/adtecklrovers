@@ -74,3 +74,5 @@ input:focus, textarea:focus, select:focus { border-color: var(--blue); outline: 
 .toast { position: fixed; left: 50%; bottom: 1.4rem; transform: translate(-50%, 200%); opacity: 0; background: var(--navy); color: #fff; padding: .75rem 1.2rem; border-radius: 999px; transition: .3s; z-index: 50; max-width: calc(100% - 2rem); }
 .toast.on { transform: translate(-50%, 0); opacity: 1; }
 .toast.bad { background: var(--red); }
+
+.login__logo { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto 1rem; }

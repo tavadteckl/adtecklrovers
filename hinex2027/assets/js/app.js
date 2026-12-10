@@ -182,7 +182,7 @@
 
   /* ---------- Modul ---------- */
   $("#modul").innerHTML = D.modul.map((m, i) => `
-    <li><div class="act" style="--d:${i * 40}ms"><span class="act__ico">${m.ico}</span><span class="act__name">${esc(m.nama)}</span>
+    <li><div class="act" style="--d:${i * 40}ms"><span class="act__ico">${m.ico}</span><span class="act__name">${esc(m.nama)}${(m.ket || []).length ? `<small class="act__ket">${m.ket.map(esc).join("<br>")}</small>` : ""}</span>
     <span class="badge ${m.sah ? "" : "badge--muted"}">${m.sah ? "Disahkan" : "Cadangan"}</span></div></li>`).join("");
   if (!D.modul.some((m) => m.sah)) missing.push("Pengesahan modul aktiviti");
 

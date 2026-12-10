@@ -11,7 +11,16 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8").replace(/^\uFEFF
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
+/* Gambar dalam assets/img dibenam sebagai data URI (Apps Script tidak menghidangkan fail statik) */
+const inlineImg = (text) => text.replace(/(?:\.\.\/)?assets\/img\/([\w.-]+\.(jpe?g|png|svg))/g, (m, f, ext) => {
+  const p = path.join(ROOT, "assets/img", f);
+  if (!fs.existsSync(p)) return m;
+  const mime = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", svg: "image/svg+xml" }[ext];
+  return "data:" + mime + ";base64," + fs.readFileSync(p).toString("base64");
+});
+
 const write = (name, content) => {
+  content = inlineImg(content);
   if (name.startsWith("js_")) {
     /* HtmlService memproses (dan kadang-kadang merosakkan) JS sebaris, contohnya teks selepas "//".
        Oleh itu kod dihantar sebagai base64 dan dijalankan tanpa diubah di pelayar. */

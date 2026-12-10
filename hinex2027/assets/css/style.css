@@ -385,3 +385,28 @@ figure.is-broken { display: none; }
   .slots li { grid-template-columns: 1fr; gap: .2rem; }
   .audit ul { columns: 1; }
 }
+
+/* Logo HINEX CAMP XV */
+.brand__badge { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: none; }
+.hero__logo { position: absolute; z-index: 1; right: max(1.25rem, (100% - 1180px) / 2); top: 50%; transform: translateY(-50%); width: clamp(220px, 30vw, 380px); height: auto; border-radius: 50%; box-shadow: 0 20px 60px rgba(0, 0, 0, .35); }
+@media (max-width: 1200px) { .hero__logo { position: relative; display: block; right: auto; top: auto; transform: none; width: 200px; margin: 2rem auto 0; } }
+#logoSlot img { border-radius: 50%; }
+/* Lagu tema */
+.lagu__grid { display: grid; grid-template-columns: minmax(240px, 340px) 1fr; gap: 1.5rem; align-items: start; }
+@media (max-width: 760px) { .lagu__grid { grid-template-columns: 1fr; } }
+.lagu__video iframe { width: 100%; aspect-ratio: 9 / 16; border: 0; border-radius: 18px; background: #000; display: block; margin-bottom: .6rem; }
+.lirik__cols { columns: 2 220px; column-gap: 2rem; }
+.lirik__bait { break-inside: avoid; margin-bottom: 1.1rem; }
+.lirik__bait h4 { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--blue); margin-bottom: .25rem; }
+.lirik__bait p { line-height: 1.65; }
+.lirik__kredit { margin-top: .5rem; padding-top: .8rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+
+/* Butiran program */
+.prose h3 { margin: 1.4rem 0 .5rem; }
+.prose h3:first-child { margin-top: 0; }
+.prose p { margin-bottom: .8rem; line-height: 1.7; }
+.prose ol { padding-left: 1.3rem; line-height: 1.7; }
+.prose ol li { margin-bottom: .35rem; }
+.facts__h { margin: 1.2rem 0 .4rem; font-size: 1rem; }
+ul.plain { list-style: none; padding: 0; line-height: 1.8; }
+.act__ket { display: block; margin-top: .35rem; font-weight: 400; font-size: .85rem; color: var(--muted); line-height: 1.5; }
