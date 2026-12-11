@@ -714,8 +714,8 @@
     res = !words.length ? idx.filter((o) => o.k === "Bahagian") : idx.filter((o) => words.every((w) => o.n.includes(w)))
       .sort((a, b) => (norm(b.t).startsWith(words[0]) - norm(a.t).startsWith(words[0])) || (b.k === "Bahagian") - (a.k === "Bahagian")).slice(0, 12);
     sel = 0;
-    list.innerHTML = res.length ? res.map((o, i) => `<li role="option" id="sr${i}" aria-selected="${i === sel}" data-i="${i}"><span class="search__k">${esc(o.k)}</span><b>${esc(o.t)}</b><small>${esc(o.d)}</small>${o.ext ? '<em aria-hidden="true">↗</em>' : ""}</li>`).join("")
-      : `<li class="search__none">Tiada hasil untuk “${esc(input.value)}”. Cuba kata kunci lain.</li>`;
+    list.innerHTML = res.length ? res.map((o, i) => `<li role="option" id="sr${i}" aria-selected="${i === sel}" data-i="${i}"><span class="ssearch__k">${esc(o.k)}</span><b>${esc(o.t)}</b><small>${esc(o.d)}</small>${o.ext ? '<em aria-hidden="true">↗</em>' : ""}</li>`).join("")
+      : `<li class="ssearch__none">Tiada hasil untuk “${esc(input.value)}”. Cuba kata kunci lain.</li>`;
     input.setAttribute("aria-activedescendant", res.length ? "sr0" : "");
   };
   const mark = () => $$("li[role=option]", list).forEach((li, i) => { li.setAttribute("aria-selected", i === sel); if (i === sel) { li.scrollIntoView({ block: "nearest" }); input.setAttribute("aria-activedescendant", li.id); } });
@@ -738,7 +738,7 @@
   });
   list.addEventListener("click", (e) => { const li = e.target.closest("li[data-i]"); if (li) go(res[+li.dataset.i]); });
   box.addEventListener("click", (e) => {
-    if (e.target === box || e.target.closest(".search__close")) close();
+    if (e.target === box || e.target.closest(".ssearch__close")) close();
     const q = e.target.closest("[data-q]"); if (q) { input.value = q.dataset.q; draw(); input.focus(); }
   });
   document.addEventListener("keydown", (e) => {
