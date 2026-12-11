@@ -91,7 +91,10 @@
 
   /* ---------- Aktiviti ---------- */
   const KEY = "adtecklrovers.minat";
-  let minat = new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
+  /* localStorage boleh disekat (cth. iframe Apps Script dalam Google Sites): jangan biar ralat menghentikan laman */
+  const simpan = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* abaikan */ } } };
+  let minat = new Set();
+  try { minat = new Set(JSON.parse(simpan.get(KEY) || "[]")); } catch (e) { /* abaikan */ }
   const ul = $("#senaraiAktiviti");
   const imgOk = (u) => /^(https:\/\/|assets\/)[^'"()\s]+$/.test(u || "");
   ul.innerHTML = D.aktiviti.map((a, i) => `
@@ -106,7 +109,7 @@
     $("#minatCount").textContent = minat.size;
     $("#minatCta").hidden = minat.size === 0;
     $("#minatList").textContent = [...minat].join(", ");
-    localStorage.setItem(KEY, JSON.stringify([...minat]));
+    simpan.set(KEY, JSON.stringify([...minat]));
   }
   ul.addEventListener("click", (e) => {
     const b = e.target.closest(".act");

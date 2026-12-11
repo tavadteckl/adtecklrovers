@@ -40,7 +40,7 @@
 
   /* ---------------- Log masuk ---------------- */
   const cfgUrl = (window.ROVERS_CONFIG || {}).APPS_SCRIPT_URL || "";
-  $("#urlInput").value = GAS ? "apps-script" : localStorage.getItem("rovers.admin.url") || cfgUrl;
+  $("#urlInput").value = GAS ? "apps-script" : (() => { try { return localStorage.getItem("rovers.admin.url"); } catch (e) { return null; } })() || cfgUrl;
   if (GAS) { $("#urlInput").required = false; $("#urlInput").type = "text"; $("#urlInput").closest("label").style.display = "none"; }
   $("#loginForm").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -50,7 +50,7 @@
     $("#loginBtn").disabled = true; $("#loginBtn").textContent = "Menyemak…"; $("#loginErr").textContent = "";
     try {
       const j = await api("log_masuk");
-      localStorage.setItem("rovers.admin.url", S.url);
+      try { localStorage.setItem("rovers.admin.url", S.url); } catch (e) { /* abaikan */ }
       sessionStorage.setItem("rovers.admin.pw", S.pw);
       start(j.data);
     } catch (err) {
