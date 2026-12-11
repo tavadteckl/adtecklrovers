@@ -245,12 +245,17 @@
 
   /* ---------- Penaja ---------- */
   need("Senarai penaja", D.penaja);
-  const tiers = ["Platinum", "Emas", "Perak", "Rakan"];
-  $("#penajaList").innerHTML = has(D.penaja)
+  /* Medal peringkat tajaan berasaskan logo HINEX: Platinum, Emas, Perak, Gangsa, Rakan */
+  const tiers = ["Platinum", "Emas", "Perak", "Gangsa", "Rakan"];
+  const LOGO = "../assets/img/logo-hinex-camp-xv-2027.jpg";
+  const medal = (t, sm) => `<span class="medal medal--${t.toLowerCase()}${sm ? " medal--sm" : ""}" aria-hidden="true">
+      <span class="medal__ribbon"></span><span class="medal__disc"><span class="medal__ring"></span><img src="${LOGO}" alt="" loading="lazy" /><span class="medal__shine"></span></span>
+    </span>`;
+  $("#penajaList").innerHTML = `<div class="medals" role="list" aria-label="Peringkat tajaan">${tiers.map((t) => `<div class="medals__item" role="listitem">${medal(t)}<b>${t}</b></div>`).join("")}</div>` + (has(D.penaja)
     ? tiers.filter((t) => D.penaja.some((p) => p.peringkat === t)).map((t) => `
-      <h3 class="tier">${t}</h3><div class="sponsors sponsors--${t.toLowerCase()}">
-      ${D.penaja.filter((p) => p.peringkat === t).map((p) => `<a class="sponsor card" ${p.url ? `href="${esc(p.url)}" target="_blank" rel="noopener"` : ""}>${p.logo ? `<img src="${esc(p.logo)}" alt="${esc(p.nama)}" />` : `<b>${esc(p.nama)}</b>`}</a>`).join("")}</div>`).join("")
-    : `<div class="sponsors">${tiers.map((t) => `<div class="sponsor sponsor--empty card"><small>${t}</small><span>Slot penaja</span></div>`).join("")}</div>`;
+      <h3 class="tier tier--${t.toLowerCase()}">${medal(t, true)}<span>${t}</span></h3><div class="sponsors sponsors--${t.toLowerCase()}">
+      ${D.penaja.filter((p) => p.peringkat === t).map((p) => `<a class="sponsor sponsor--${t.toLowerCase()} card" ${p.url ? `href="${esc(p.url)}" target="_blank" rel="noopener"` : ""}>${p.logo ? `<img src="${esc(p.logo)}" alt="${esc(p.nama)}" />` : `<b>${esc(p.nama)}</b>`}</a>`).join("")}</div>`).join("")
+    : `<div class="sponsors">${tiers.map((t) => `<div class="sponsor sponsor--empty sponsor--${t.toLowerCase()} card">${medal(t, true)}<small>${t}</small><span>Slot penaja</span></div>`).join("")}</div>`);
 
   /* ---------- FAQ ---------- */
   const faqList = $("#faqList");

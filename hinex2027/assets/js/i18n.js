@@ -209,6 +209,8 @@
 "Emas": "Gold",
 "Perak": "Silver",
 "Rakan": "Partner",
+"Gangsa": "Bronze",
+"Peringkat tajaan": "Sponsorship tiers",
 "Berminat menaja?": "Interested in sponsoring?",
 "Hubungi urus setia untuk pakej penajaan.": "Contact the secretariat for sponsorship packages.",
 "Hubungi Kami": "Contact Us",
