@@ -861,3 +861,11 @@ button.btn--ghost:hover { background: rgba(255, 255, 255, .12); }
 .search__bar input { box-shadow: none !important; border: 0 !important; border-radius: 0; padding: .45rem 0; background: none !important; }
 @media (max-width: 560px) { .brand { min-width: 0; flex: 1 1 auto; } .brand__logo--wide, .header.scrolled .brand__logo--wide { height: auto; max-height: 44px; width: 100%; max-width: 150px; object-fit: contain; object-position: left; } .header__in { gap: .5rem; } .header__cta { padding: .5rem .85rem; font-size: .9rem; } }
 @media (max-width: 360px) { .brand__logo--wide, .header.scrolled .brand__logo--wide { max-width: 118px; } }
+
+/* Pilihan bahasa (bar atas) */
+.topbar__r { align-items: center; }
+.langsw { display: inline-flex !important; padding: 2px; border-radius: 999px; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .22); }
+.langsw button { border: 0; background: none; color: #c4bde6; font: 800 .7rem var(--body); letter-spacing: .08em; padding: .22rem .6rem; border-radius: 999px; cursor: pointer; transition: .2s; }
+.langsw button[aria-pressed="true"] { background: var(--gold); color: var(--navy); }
+.langsw button:hover:not([aria-pressed="true"]) { color: #fff; }
+@media (max-width: 600px) { .topbar__in { justify-content: flex-end; } .topbar__r { width: 100%; justify-content: space-between; } }

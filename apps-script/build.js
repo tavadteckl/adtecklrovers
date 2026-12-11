@@ -43,6 +43,7 @@ write("css_style", read("assets/css/style.css"));
 write("css_admin", read("assets/css/admin.css"));
 write("css_hinex", read("hinex2027/assets/css/style.css"));
 write("js_app", read("assets/js/app.js"));
+write("js_i18n", read("assets/js/i18n.js"));
 write("js_admin", read("assets/js/admin.js"));
 write("js_hinex_data", read("hinex2027/assets/js/data.js"));
 write("js_hinex_app", read("hinex2027/assets/js/app.js"));
@@ -66,8 +67,8 @@ function page(name, src, swaps) {
 
 page("index", "index.html", [
   ['<link rel="stylesheet" href="assets/css/style.css" />', '<?!= include("web/css_style") ?>'],
-  ['<script src="assets/js/config.js"></script>\n  <script src="assets/js/boot.js"></script>',
-    `<script>window.ROVERS = <?!= data ?>;</script>\n  ${env}\n  <?!= include("web/js_app") ?>`]
+  ['<script src="assets/js/i18n.js"></script>\n  <script src="assets/js/config.js"></script>\n  <script src="assets/js/boot.js"></script>',
+    `<?!= include("web/js_i18n") ?>\n  <script>window.ROVERS = <?!= data ?>;</script>\n  ${env}\n  <?!= include("web/js_app") ?>`]
 ]);
 
 page("admin", "admin.html", [

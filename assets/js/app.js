@@ -701,7 +701,8 @@
       add({ k: "Pautan", t: (b ? b.textContent : a.textContent).trim().replace(/\s+/g, " "), d: sp && b ? sp.textContent.trim() : href.replace(/^https?:\/\//, "").slice(0, 60), href, ext: /^https?:/.test(href) });
     }
   });
-  idx.forEach((o) => (o.n = norm(o.t + " " + o.d + " " + o.k)));
+  const alt = (s) => (window.I18N ? window.I18N.alt(s) : "");
+  idx.forEach((o) => (o.n = norm([o.t, o.d, o.k, alt(o.t), alt(o.d), alt(o.k)].join(" "))));
 
   let sel = 0, res = [];
   const draw = () => {
