@@ -578,3 +578,190 @@ h1, h2, h3, .card h3 { overflow-wrap: anywhere; }
 .pdp__quick { display: flex; flex-wrap: wrap; gap: .6rem; }
 .pdp__quick .chip { text-decoration: none; }
 .pdp__src { margin-top: 1.6rem; font-size: .85rem; }
+
+/* =========================================================
+   Tema v3 "Rovers Adventure" – latar kontur topografi, rabung gunung,
+   warna PPM (indigo #180579 + emas) dengan aksen GenZ. Rujukan gaya: scoutmy.org
+   ========================================================= */
+:root {
+  --topo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke='%23180579' stroke-opacity='.07' stroke-width='1.2'%3E%3Cpath d='M105,90 L106,92 L107,94 L105,96 L102,97 L99,97 L97,97 L95,97 L94,97 L93,98 L92,99 L91,99 L90,99 L89,99 L88,98 L87,98 L85,99 L82,100 L79,101 L77,100 L75,99 L75,96 L77,94 L80,91 L83,90 L85,89 L85,89 L85,88 L83,86 L82,84 L81,81 L82,79 L83,78 L85,78 L87,78 L88,77 L90,77 L92,77 L94,77 L95,78 L96,80 L96,83 L95,85 L94,87 L94,88 L95,88 L98,88 L101,88Z'/%3E%3Cpath d='M118,90 L119,94 L119,98 L116,101 L112,102 L107,103 L104,104 L101,105 L99,106 L97,108 L95,109 L93,110 L90,109 L88,109 L85,108 L82,108 L79,109 L75,110 L70,110 L66,108 L64,105 L65,101 L67,96 L70,93 L74,90 L76,88 L76,86 L75,84 L73,80 L73,77 L73,73 L75,70 L77,68 L81,67 L84,67 L87,66 L90,65 L93,65 L97,66 L99,68 L101,71 L101,75 L101,79 L101,81 L102,83 L105,84 L109,85 L114,87Z'/%3E%3Cpath d='M131,90 L132,96 L130,101 L126,105 L120,108 L115,109 L111,111 L108,113 L105,115 L102,118 L98,119 L94,120 L90,119 L86,119 L82,118 L78,119 L73,120 L67,120 L61,119 L56,116 L54,111 L55,105 L58,99 L62,94 L65,90 L67,87 L67,84 L65,80 L63,75 L63,69 L64,64 L68,61 L72,58 L76,57 L81,56 L85,54 L90,53 L95,53 L99,55 L103,58 L106,63 L107,68 L107,73 L108,76 L111,78 L116,79 L122,82 L127,85Z'/%3E%3Cpath d='M145,90 L145,97 L141,104 L135,109 L129,112 L123,115 L118,118 L114,121 L110,125 L106,128 L101,129 L95,130 L90,129 L85,129 L80,129 L73,130 L66,131 L58,131 L51,129 L46,124 L44,116 L46,108 L49,101 L54,95 L57,90 L58,86 L56,81 L54,75 L53,68 L53,62 L56,56 L60,51 L66,48 L72,46 L78,44 L84,43 L90,41 L96,42 L102,44 L107,49 L110,55 L112,61 L113,67 L116,70 L120,72 L127,75 L134,78 L141,83Z'/%3E%3Cpath d='M158,90 L157,99 L152,107 L145,113 L137,117 L131,121 L125,125 L120,130 L115,134 L110,137 L103,139 L97,140 L90,139 L84,139 L77,140 L69,142 L59,143 L50,142 L42,138 L36,131 L35,122 L37,112 L42,103 L46,96 L48,90 L48,84 L46,78 L43,71 L42,62 L43,54 L47,47 L53,42 L60,39 L68,36 L75,33 L82,31 L90,29 L98,30 L105,34 L111,40 L114,48 L117,55 L120,60 L124,64 L130,67 L139,70 L148,75 L155,81Z'/%3E%3Cpath d='M171,90 L168,100 L162,109 L153,116 L145,122 L138,127 L132,132 L127,138 L121,143 L114,147 L106,149 L98,150 L90,150 L82,150 L73,152 L63,154 L52,155 L42,153 L33,147 L27,138 L27,127 L30,115 L34,105 L38,97 L39,90 L37,83 L34,75 L31,66 L31,56 L33,47 L39,39 L47,33 L55,29 L63,25 L72,22 L81,19 L90,18 L99,19 L108,24 L114,32 L118,41 L122,48 L126,54 L132,58 L141,61 L152,64 L162,71 L169,80Z'/%3E%3Cpath d='M249,235 L246,237 L244,238 L243,238 L242,239 L242,240 L242,242 L241,242 L239,243 L238,243 L237,243 L236,244 L235,246 L233,248 L231,250 L229,251 L226,250 L225,248 L226,244 L227,241 L229,239 L230,237 L230,236 L229,236 L227,235 L225,234 L223,232 L223,230 L223,228 L225,227 L226,226 L227,225 L228,224 L230,222 L231,222 L233,222 L235,224 L236,226 L237,228 L237,230 L237,231 L239,230 L241,229 L244,228 L248,228 L250,229 L251,231 L251,233Z'/%3E%3Cpath d='M260,235 L257,238 L254,240 L253,242 L252,245 L251,247 L249,249 L247,251 L245,251 L242,252 L240,253 L238,255 L235,258 L232,260 L228,262 L224,263 L220,261 L218,257 L218,252 L220,247 L221,243 L222,240 L221,239 L219,237 L216,235 L213,232 L212,229 L212,225 L213,223 L216,220 L218,218 L220,216 L223,213 L225,211 L228,211 L232,211 L235,214 L237,217 L239,220 L240,222 L242,223 L245,222 L250,220 L255,220 L259,221 L263,224 L263,227 L262,231Z'/%3E%3Cpath d='M270,235 L266,239 L264,243 L262,246 L261,250 L259,253 L256,256 L253,259 L250,260 L246,261 L243,263 L239,266 L235,270 L230,274 L224,275 L219,275 L214,271 L212,265 L212,258 L213,252 L214,247 L213,244 L211,241 L208,239 L204,235 L201,231 L200,226 L201,221 L204,217 L207,213 L210,210 L213,206 L217,203 L221,201 L226,200 L231,201 L235,204 L239,208 L241,212 L244,214 L247,214 L252,213 L258,212 L265,212 L271,214 L274,219 L275,224 L273,230Z'/%3E%3Cpath d='M279,235 L276,240 L273,245 L272,250 L270,255 L267,260 L264,264 L259,267 L255,269 L250,271 L245,274 L241,278 L235,283 L228,287 L221,288 L214,286 L209,281 L206,273 L206,264 L206,257 L206,252 L205,248 L201,244 L196,240 L191,235 L189,229 L188,223 L190,217 L194,211 L198,206 L202,202 L206,197 L211,193 L216,190 L223,189 L229,191 L235,195 L240,200 L243,203 L247,205 L253,204 L260,203 L268,202 L276,203 L283,208 L286,214 L286,221 L283,229Z'/%3E%3Cpath d='M289,235 L286,242 L283,248 L281,254 L279,261 L276,266 L271,271 L265,275 L260,277 L254,281 L249,285 L242,291 L235,297 L226,301 L217,301 L209,297 L204,289 L201,280 L200,270 L200,262 L199,256 L195,251 L190,247 L184,242 L179,235 L177,227 L177,219 L180,212 L184,206 L189,199 L193,193 L198,187 L205,182 L212,179 L220,179 L228,182 L235,187 L241,192 L246,195 L251,196 L259,194 L268,192 L278,192 L287,195 L294,201 L297,209 L296,219 L293,227Z'/%3E%3Cpath d='M298,235 L295,243 L293,251 L291,258 L289,266 L284,273 L278,278 L271,282 L265,286 L258,291 L252,297 L244,304 L235,311 L225,314 L214,313 L205,307 L199,298 L196,286 L195,275 L193,267 L191,261 L185,256 L178,250 L171,243 L166,235 L164,226 L166,216 L169,208 L174,200 L179,192 L185,185 L191,178 L199,172 L208,169 L218,170 L227,174 L235,179 L242,184 L248,186 L256,185 L265,183 L276,181 L288,182 L298,186 L305,195 L307,205 L306,216 L302,226Z'/%3E%3C/g%3E%3C/svg%3E");
+  --topo-w: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.08' stroke-width='1.2'%3E%3Cpath d='M105,90 L106,92 L107,94 L105,96 L102,97 L99,97 L97,97 L95,97 L94,97 L93,98 L92,99 L91,99 L90,99 L89,99 L88,98 L87,98 L85,99 L82,100 L79,101 L77,100 L75,99 L75,96 L77,94 L80,91 L83,90 L85,89 L85,89 L85,88 L83,86 L82,84 L81,81 L82,79 L83,78 L85,78 L87,78 L88,77 L90,77 L92,77 L94,77 L95,78 L96,80 L96,83 L95,85 L94,87 L94,88 L95,88 L98,88 L101,88Z'/%3E%3Cpath d='M118,90 L119,94 L119,98 L116,101 L112,102 L107,103 L104,104 L101,105 L99,106 L97,108 L95,109 L93,110 L90,109 L88,109 L85,108 L82,108 L79,109 L75,110 L70,110 L66,108 L64,105 L65,101 L67,96 L70,93 L74,90 L76,88 L76,86 L75,84 L73,80 L73,77 L73,73 L75,70 L77,68 L81,67 L84,67 L87,66 L90,65 L93,65 L97,66 L99,68 L101,71 L101,75 L101,79 L101,81 L102,83 L105,84 L109,85 L114,87Z'/%3E%3Cpath d='M131,90 L132,96 L130,101 L126,105 L120,108 L115,109 L111,111 L108,113 L105,115 L102,118 L98,119 L94,120 L90,119 L86,119 L82,118 L78,119 L73,120 L67,120 L61,119 L56,116 L54,111 L55,105 L58,99 L62,94 L65,90 L67,87 L67,84 L65,80 L63,75 L63,69 L64,64 L68,61 L72,58 L76,57 L81,56 L85,54 L90,53 L95,53 L99,55 L103,58 L106,63 L107,68 L107,73 L108,76 L111,78 L116,79 L122,82 L127,85Z'/%3E%3Cpath d='M145,90 L145,97 L141,104 L135,109 L129,112 L123,115 L118,118 L114,121 L110,125 L106,128 L101,129 L95,130 L90,129 L85,129 L80,129 L73,130 L66,131 L58,131 L51,129 L46,124 L44,116 L46,108 L49,101 L54,95 L57,90 L58,86 L56,81 L54,75 L53,68 L53,62 L56,56 L60,51 L66,48 L72,46 L78,44 L84,43 L90,41 L96,42 L102,44 L107,49 L110,55 L112,61 L113,67 L116,70 L120,72 L127,75 L134,78 L141,83Z'/%3E%3Cpath d='M158,90 L157,99 L152,107 L145,113 L137,117 L131,121 L125,125 L120,130 L115,134 L110,137 L103,139 L97,140 L90,139 L84,139 L77,140 L69,142 L59,143 L50,142 L42,138 L36,131 L35,122 L37,112 L42,103 L46,96 L48,90 L48,84 L46,78 L43,71 L42,62 L43,54 L47,47 L53,42 L60,39 L68,36 L75,33 L82,31 L90,29 L98,30 L105,34 L111,40 L114,48 L117,55 L120,60 L124,64 L130,67 L139,70 L148,75 L155,81Z'/%3E%3Cpath d='M171,90 L168,100 L162,109 L153,116 L145,122 L138,127 L132,132 L127,138 L121,143 L114,147 L106,149 L98,150 L90,150 L82,150 L73,152 L63,154 L52,155 L42,153 L33,147 L27,138 L27,127 L30,115 L34,105 L38,97 L39,90 L37,83 L34,75 L31,66 L31,56 L33,47 L39,39 L47,33 L55,29 L63,25 L72,22 L81,19 L90,18 L99,19 L108,24 L114,32 L118,41 L122,48 L126,54 L132,58 L141,61 L152,64 L162,71 L169,80Z'/%3E%3Cpath d='M249,235 L246,237 L244,238 L243,238 L242,239 L242,240 L242,242 L241,242 L239,243 L238,243 L237,243 L236,244 L235,246 L233,248 L231,250 L229,251 L226,250 L225,248 L226,244 L227,241 L229,239 L230,237 L230,236 L229,236 L227,235 L225,234 L223,232 L223,230 L223,228 L225,227 L226,226 L227,225 L228,224 L230,222 L231,222 L233,222 L235,224 L236,226 L237,228 L237,230 L237,231 L239,230 L241,229 L244,228 L248,228 L250,229 L251,231 L251,233Z'/%3E%3Cpath d='M260,235 L257,238 L254,240 L253,242 L252,245 L251,247 L249,249 L247,251 L245,251 L242,252 L240,253 L238,255 L235,258 L232,260 L228,262 L224,263 L220,261 L218,257 L218,252 L220,247 L221,243 L222,240 L221,239 L219,237 L216,235 L213,232 L212,229 L212,225 L213,223 L216,220 L218,218 L220,216 L223,213 L225,211 L228,211 L232,211 L235,214 L237,217 L239,220 L240,222 L242,223 L245,222 L250,220 L255,220 L259,221 L263,224 L263,227 L262,231Z'/%3E%3Cpath d='M270,235 L266,239 L264,243 L262,246 L261,250 L259,253 L256,256 L253,259 L250,260 L246,261 L243,263 L239,266 L235,270 L230,274 L224,275 L219,275 L214,271 L212,265 L212,258 L213,252 L214,247 L213,244 L211,241 L208,239 L204,235 L201,231 L200,226 L201,221 L204,217 L207,213 L210,210 L213,206 L217,203 L221,201 L226,200 L231,201 L235,204 L239,208 L241,212 L244,214 L247,214 L252,213 L258,212 L265,212 L271,214 L274,219 L275,224 L273,230Z'/%3E%3Cpath d='M279,235 L276,240 L273,245 L272,250 L270,255 L267,260 L264,264 L259,267 L255,269 L250,271 L245,274 L241,278 L235,283 L228,287 L221,288 L214,286 L209,281 L206,273 L206,264 L206,257 L206,252 L205,248 L201,244 L196,240 L191,235 L189,229 L188,223 L190,217 L194,211 L198,206 L202,202 L206,197 L211,193 L216,190 L223,189 L229,191 L235,195 L240,200 L243,203 L247,205 L253,204 L260,203 L268,202 L276,203 L283,208 L286,214 L286,221 L283,229Z'/%3E%3Cpath d='M289,235 L286,242 L283,248 L281,254 L279,261 L276,266 L271,271 L265,275 L260,277 L254,281 L249,285 L242,291 L235,297 L226,301 L217,301 L209,297 L204,289 L201,280 L200,270 L200,262 L199,256 L195,251 L190,247 L184,242 L179,235 L177,227 L177,219 L180,212 L184,206 L189,199 L193,193 L198,187 L205,182 L212,179 L220,179 L228,182 L235,187 L241,192 L246,195 L251,196 L259,194 L268,192 L278,192 L287,195 L294,201 L297,209 L296,219 L293,227Z'/%3E%3Cpath d='M298,235 L295,243 L293,251 L291,258 L289,266 L284,273 L278,278 L271,282 L265,286 L258,291 L252,297 L244,304 L235,311 L225,314 L214,313 L205,307 L199,298 L196,286 L195,275 L193,267 L191,261 L185,256 L178,250 L171,243 L166,235 L164,226 L166,216 L169,208 L174,200 L179,192 L185,185 L191,178 L199,172 L208,169 L218,170 L227,174 L235,179 L242,184 L248,186 L256,185 L265,183 L276,181 L288,182 L298,186 L305,195 L307,205 L306,216 L302,226Z'/%3E%3C/g%3E%3C/svg%3E");
+  --bg: #f5f3fd;
+  --coral: #ff6b4a;
+  --mint: #2dd4a7;
+  --grad-hot: linear-gradient(100deg, var(--gold) 0%, #ff9f1c 45%, var(--coral) 100%);
+}
+body {
+  background:
+    radial-gradient(900px 520px at 100% -5%, rgba(52, 32, 184, .10), transparent 60%),
+    radial-gradient(700px 480px at -10% 40%, rgba(242, 183, 5, .10), transparent 60%),
+    radial-gradient(800px 500px at 110% 85%, rgba(45, 212, 167, .08), transparent 60%),
+    var(--topo) 0 0 / 320px 320px,
+    var(--bg);
+  background-attachment: fixed;
+}
+@media (max-width: 860px) { body { background-attachment: scroll; } }
+
+/* Teks bergradien "panas" untuk tajuk utama */
+.hero h1 span, .vibe h2 span {
+  background: var(--grad-hot); -webkit-background-clip: text; background-clip: text; color: transparent;
+  background-size: 200% 100%; animation: hot 6s ease-in-out infinite alternate;
+}
+@keyframes hot { to { background-position: 100% 0; } }
+
+/* Hero: kontur, kelip-kelip, pelekat berputar, rabung gunung */
+.hero__topo { position: absolute; inset: 0; background: var(--topo-w) 0 0 / 360px 360px; opacity: .9; mix-blend-mode: screen; pointer-events: none; }
+.fireflies { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.fireflies i { position: absolute; bottom: -10px; width: 6px; height: 6px; border-radius: 50%; background: var(--gold-2); box-shadow: 0 0 10px 3px rgba(255, 211, 77, .7); opacity: 0; animation: fly 11s linear infinite; }
+.fireflies i:nth-child(1) { left: 6%; animation-delay: 0s; }
+.fireflies i:nth-child(2) { left: 14%; animation-delay: 2.5s; animation-duration: 13s; }
+.fireflies i:nth-child(3) { left: 23%; animation-delay: 5s; }
+.fireflies i:nth-child(4) { left: 31%; animation-delay: 1.2s; animation-duration: 9s; }
+.fireflies i:nth-child(5) { left: 42%; animation-delay: 7s; }
+.fireflies i:nth-child(6) { left: 51%; animation-delay: 3.6s; animation-duration: 14s; }
+.fireflies i:nth-child(7) { left: 60%; animation-delay: .6s; }
+.fireflies i:nth-child(8) { left: 68%; animation-delay: 6s; animation-duration: 10s; }
+.fireflies i:nth-child(9) { left: 76%; animation-delay: 8.4s; }
+.fireflies i:nth-child(10) { left: 84%; animation-delay: 4.4s; animation-duration: 12s; }
+.fireflies i:nth-child(11) { left: 91%; animation-delay: 9.5s; }
+.fireflies i:nth-child(12) { left: 97%; animation-delay: 1.8s; animation-duration: 15s; }
+@keyframes fly {
+  0% { transform: translate(0, 0) scale(.6); opacity: 0; }
+  15% { opacity: .9; }
+  50% { transform: translate(24px, -45vh) scale(1); opacity: .5; }
+  80% { opacity: .9; }
+  100% { transform: translate(-18px, -90vh) scale(.5); opacity: 0; }
+}
+.sticker { position: relative; flex: none; width: 150px; height: 150px; display: grid; place-items: center; text-decoration: none; color: var(--gold); border-radius: 50%; background: rgba(14, 3, 70, .45); backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, .18); transition: transform .3s; }
+.sticker svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 18s linear infinite; }
+.sticker text { fill: #fff; font: 800 15px var(--body); }
+.sticker__c { font-size: 2.6rem; line-height: 1; color: var(--gold); transition: transform .4s; }
+.sticker:hover { transform: scale(1.08) rotate(-6deg); }
+.sticker:hover .sticker__c { transform: rotate(360deg) scale(1.15); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.hero__grid { z-index: 1; }
+.ridge { position: relative; z-index: 1; display: block; width: 100%; height: clamp(44px, 7vw, 96px); margin-top: auto; margin-bottom: -1px; }
+.ridge__back { fill: rgba(52, 32, 184, .55); }
+.ridge__front { fill: var(--gold); }
+.ticker { z-index: 1; }
+@media (max-width: 860px) { .sticker { width: 108px; height: 108px; position: absolute; right: 1rem; bottom: 1.6rem; } .sticker text { font-size: 17px; } .sticker__c { font-size: 1.9rem; } }
+@media (max-width: 560px) { .sticker { width: 96px; height: 96px; right: .8rem; bottom: 1rem; } }
+
+/* Jubin & kad: kaca + cahaya ikut kursor */
+.qtile, .hcard, .card, .ncard, .event { background: rgba(255, 255, 255, .82); backdrop-filter: blur(10px) saturate(1.2); }
+.spot { position: relative; }
+.spot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 183, 5, .22), transparent 60%); }
+.spot:hover::after { opacity: 1; }
+.xcard.spot::after { background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 211, 77, .28), transparent 60%); }
+.qtile { border-radius: 18px; }
+.qtile:hover { transform: translateY(-6px) rotate(-1deg); }
+.qtile--gold { background: var(--grad-hot); }
+
+/* Statistik: jalur kaca bertepi gradien */
+.stats { background: rgba(255, 255, 255, .85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, .6); outline: 1px solid var(--line); }
+.stat b { background: linear-gradient(120deg, var(--navy), var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Jalur eksplorasi & promo: kontur cerah atas indigo */
+.band { position: relative; background:
+  var(--topo-w) 0 0 / 360px 360px,
+  radial-gradient(900px 400px at 100% 0, rgba(52, 32, 184, .55), transparent 60%),
+  radial-gradient(700px 360px at 0 100%, rgba(242, 183, 5, .18), transparent 60%),
+  var(--navy); }
+.band::before, .band::after { content: ""; position: absolute; left: 0; right: 0; height: 40px; background: var(--bg); pointer-events: none; }
+.band::before { top: -1px; clip-path: polygon(0 0, 100% 0, 100% 20%, 88% 70%, 74% 30%, 60% 80%, 46% 35%, 32% 75%, 18% 25%, 0 60%); }
+.band::after { bottom: -1px; clip-path: polygon(0 100%, 100% 100%, 100% 50%, 84% 85%, 70% 30%, 55% 75%, 40% 20%, 26% 70%, 12% 35%, 0 80%); }
+.band > .wrap { position: relative; padding-top: 4.5rem; padding-bottom: 4.5rem; }
+.promo { position: relative; overflow: hidden; background: var(--topo-w) 0 0 / 300px 300px, radial-gradient(500px 160px at 90% 0, rgba(242, 183, 5, .35), transparent 70%), linear-gradient(120deg, var(--navy), var(--blue)); }
+.promo__tag { background: var(--grad-hot); animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(242, 183, 5, 0); } 0%, 100% { box-shadow: 0 0 0 0 rgba(242, 183, 5, .5); } }
+
+/* Kepala halaman setiap tab: foto aktiviti sendiri + kontur + rabung */
+.pagehead { position: relative; overflow: hidden; isolation: isolate; padding: 3.6rem 0 4.6rem;
+  background: linear-gradient(120deg, rgba(14, 3, 70, .96) 0%, rgba(24, 5, 121, .86) 50%, rgba(52, 32, 184, .55) 100%); }
+.pagehead__bg { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: center 40%; transform: scale(1.06); animation: kb 22s ease-in-out infinite alternate; }
+.pagehead::before { content: ""; position: absolute; inset: 0; z-index: -1; background: inherit; }
+.pagehead__topo { position: absolute; inset: 0; z-index: -1; background: var(--topo-w) 0 0 / 360px 360px; }
+.pagehead::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 46px; background: var(--bg);
+  clip-path: polygon(0 100%, 0 55%, 9% 20%, 17% 60%, 27% 10%, 38% 65%, 47% 30%, 58% 75%, 68% 15%, 79% 60%, 88% 25%, 100% 55%, 100% 100%); }
+.pagehead .wrap { position: relative; }
+.pagehead h2 { font-size: clamp(2.1rem, 5vw, 3.4rem); text-shadow: 0 6px 30px rgba(0, 0, 0, .3); }
+.pagehead .eyebrow { display: inline-block; padding: .3rem .8rem; border-radius: 999px; background: rgba(242, 183, 5, .16); border: 1px solid rgba(242, 183, 5, .45); }
+/* aksen warna berbeza bagi setiap tab */
+.pagehead--aktiviti { --acc: var(--coral); }
+.pagehead--organisasi { --acc: var(--gold); }
+.pagehead--acara { --acc: #ff9f1c; }
+.pagehead--mengenai { --acc: var(--mint); }
+.pagehead--galeri { --acc: #4cc9f0; }
+.pagehead--pdp { --acc: var(--mint); }
+.pagehead--sertai { --acc: var(--gold); }
+.pagehead h2::after { content: ""; display: block; width: 72px; height: 5px; margin-top: .8rem; border-radius: 5px; background: linear-gradient(90deg, var(--acc, var(--gold)), transparent); }
+
+/* Tab navigasi: pil aktif */
+.tabs [role="tab"][aria-selected="true"] { background: linear-gradient(180deg, rgba(242, 183, 5, .14), transparent); }
+.tabs__ink { height: 4px; background: var(--grad-hot); }
+.header__cta { background: var(--grad-hot); position: relative; overflow: hidden; }
+.header__cta::after, .btn--gold::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%); transform: translateX(-120%); animation: shine 4s ease-in-out infinite; pointer-events: none; }
+.btn--gold { position: relative; overflow: hidden; }
+@keyframes shine { 60%, 100% { transform: translateX(120%); } }
+
+/* Kuiz vibe */
+.vibe { display: grid; grid-template-columns: .9fr 1.1fr; gap: 2rem; align-items: center; margin-top: 2.5rem; padding: clamp(1.4rem, 4vw, 2.6rem); border-radius: 28px; color: #fff; position: relative; overflow: hidden;
+  background: var(--topo-w) 0 0 / 320px 320px, radial-gradient(600px 300px at 100% 100%, rgba(255, 107, 74, .35), transparent 60%), radial-gradient(500px 260px at 0 0, rgba(45, 212, 167, .22), transparent 60%), linear-gradient(135deg, #0e0346, var(--navy) 55%, var(--blue)); box-shadow: var(--shadow-lg); }
+.vibe h2 { color: #fff; font-size: clamp(1.9rem, 4vw, 2.8rem); }
+.vibe__intro p:not(.eyebrow) { color: #d6d1f0; margin: 0; }
+.vibe__box { background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16); border-radius: 22px; padding: 1.3rem; backdrop-filter: blur(8px); min-height: 280px; }
+.vibe__bar { height: 6px; border-radius: 6px; background: rgba(255, 255, 255, .12); overflow: hidden; margin-bottom: 1.1rem; }
+.vibe__bar span { display: block; height: 100%; width: 0; background: var(--grad-hot); transition: width .4s; }
+.vibe__q { font: 800 1.25rem/1.25 var(--head); margin: 0 0 .9rem; }
+.vibe__step { font-size: .72rem; font-weight: 800; letter-spacing: .16em; color: var(--gold); text-transform: uppercase; }
+.vibe__opts { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.vibe__opt { display: flex; align-items: center; gap: .6rem; text-align: left; padding: .85rem .9rem; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .06); color: #fff; font: 600 .92rem var(--body); cursor: pointer; transition: transform .2s, background .2s, border-color .2s; }
+.vibe__opt b { font-size: 1.5rem; line-height: 1; }
+.vibe__opt:hover, .vibe__opt:focus-visible { transform: translateY(-3px); background: rgba(242, 183, 5, .18); border-color: var(--gold); }
+.vibe__res { display: grid; grid-template-columns: 120px 1fr; gap: 1.1rem; align-items: center; animation: rise .5s cubic-bezier(.2, .8, .2, 1); }
+.vibe__img { aspect-ratio: 1; border-radius: 18px; background: var(--navy-2) center / cover; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); border: 3px solid var(--gold); }
+.vibe__res h3 { font-size: 1.5rem; margin: .2rem 0 .3rem; color: #fff; }
+.vibe__res p { color: #d6d1f0; margin: 0 0 .5rem; font-size: .92rem; }
+.vibe__tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .9rem; }
+.vibe__tags span { padding: .25rem .7rem; border-radius: 999px; background: rgba(255, 255, 255, .12); font-size: .8rem; font-weight: 600; }
+.vibe__acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .6rem; }
+.vibe__acts .btn { padding: .62rem 1.1rem; font-size: .9rem; }
+.vibe__again { background: none; border: 0; color: #c4bde6; text-decoration: underline; cursor: pointer; font: 600 .88rem var(--body); }
+@media (max-width: 860px) { .vibe { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .vibe__opts { grid-template-columns: 1fr; } .vibe__res { grid-template-columns: 84px 1fr; } .vibe__res h3 { font-size: 1.2rem; } }
+
+/* Misi Lencana Penjelajah (terokai semua tab) */
+.quest { position: fixed; left: 1rem; bottom: 1rem; z-index: 72; display: flex; align-items: center; gap: .6rem; padding: .45rem .9rem .45rem .45rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .2); background: rgba(14, 3, 70, .88); color: #fff; backdrop-filter: blur(10px); box-shadow: var(--shadow-lg); font: 600 .8rem var(--body); cursor: pointer; transition: transform .3s; }
+.quest:hover { transform: translateY(-3px); }
+.quest__ring { --p: 0; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-size: 1.1rem;
+  background: radial-gradient(closest-side, #0e0346 76%, transparent 78% 100%), conic-gradient(var(--gold) calc(var(--p) * 1%), rgba(255, 255, 255, .15) 0); }
+.quest b { color: var(--gold); }
+.quest.done .quest__ring { background: var(--grad-hot); animation: pulse 2s infinite; }
+.quest__panel { position: fixed; left: 1rem; bottom: 4.6rem; z-index: 72; width: min(320px, calc(100vw - 2rem)); padding: 1.1rem; border-radius: 20px; background: #0e0346; color: #fff; box-shadow: var(--shadow-lg); border: 1px solid rgba(255, 255, 255, .15); animation: rise .3s; }
+.quest__panel h4 { margin: 0 0 .3rem; font: 800 1.05rem var(--head); }
+.quest__panel p { margin: 0 0 .8rem; color: #c4bde6; font-size: .85rem; }
+.quest__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+.quest__grid button { display: grid; justify-items: center; gap: .15rem; padding: .5rem .2rem; border-radius: 12px; border: 1px dashed rgba(255, 255, 255, .25); background: none; color: #8f88b8; font: 600 .62rem var(--body); cursor: pointer; }
+.quest__grid button span { font-size: 1.3rem; filter: grayscale(1); opacity: .45; transition: .3s; }
+.quest__grid button.got { border-style: solid; border-color: var(--gold); color: #fff; background: rgba(242, 183, 5, .12); }
+.quest__grid button.got span { filter: none; opacity: 1; }
+.quest__panel .btn { margin-top: .9rem; width: 100%; justify-content: center; }
+@media (max-width: 560px) { .quest { left: .6rem; bottom: .6rem; } .quest__txt { display: none; } .quest { padding: .35rem; } .quest__panel { left: .6rem; bottom: 4rem; } }
+
+/* Konfeti */
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 99; overflow: hidden; }
+.confetti i { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; animation: fall 1.8s cubic-bezier(.2, .6, .4, 1) forwards; }
+@keyframes fall { to { transform: translate(var(--dx), 105vh) rotate(var(--r)); opacity: .2; } }
+
+/* Footer: kontur + rabung atas */
+.footer { background-image: var(--topo-w); background-size: 360px 360px; }
+.footer::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 36px; background: var(--bg); clip-path: polygon(0 0, 100% 0, 100% 30%, 90% 80%, 78% 35%, 64% 90%, 50% 40%, 36% 85%, 22% 30%, 10% 75%, 0 35%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .fireflies, .confetti { display: none; }
+  .sticker svg, .pagehead__bg, .hero h1 span, .vibe h2 span { animation: none !important; }
+}
+button.btn { font: inherit; font-weight: 700; cursor: pointer; }
+button.btn--ghost { background: transparent; }
+button.btn--ghost:hover { background: rgba(255, 255, 255, .12); }

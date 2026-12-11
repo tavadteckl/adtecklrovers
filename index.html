@@ -80,6 +80,8 @@
           <div class="hero__slide" style="background-image:url('assets/img/site/atv.jpg')"></div>
         </div>
         <div class="hero__shade" aria-hidden="true"></div>
+        <div class="hero__topo" aria-hidden="true"></div>
+        <div class="fireflies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div class="wrap hero__grid">
           <div class="hero__in">
             <p class="eyebrow reveal">Kelanasiswa Malaysia · ADTEC JTM Kampus Kuala Lumpur</p>
@@ -90,6 +92,10 @@
               <a class="btn btn--ghost btn--lg" href="#aktiviti" data-tab-link="aktiviti">Terokai Aktiviti</a>
             </div>
           </div>
+          <a class="sticker" href="https://bit.ly/ahliADTECKLROVERS" target="_blank" rel="noopener" aria-label="Daftar ahli ADTEC KL Rovers">
+            <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="stkPath" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" /></defs><text textLength="462" lengthAdjust="spacing"><textPath href="#stkPath" textLength="462" lengthAdjust="spacing">JOM JOIN ✦ ADTEC KL ROVERS ✦ SEJAK 2004 ✦</textPath></text></svg>
+            <span class="sticker__c" aria-hidden="true">⚜</span>
+          </a>
           <div class="hero__dots" role="group" aria-label="Pilih gambar latar">
             <button type="button" aria-label="Gambar 1" aria-pressed="true"></button>
             <button type="button" aria-label="Gambar 2" aria-pressed="false"></button>
@@ -97,6 +103,7 @@
             <button type="button" aria-label="Gambar 4" aria-pressed="false"></button>
           </div>
         </div>
+        <svg class="ridge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path class="ridge__back" d="M0,70 L120,38 L210,62 L330,18 L450,58 L560,30 L690,66 L820,22 L930,52 L1060,14 L1180,56 L1300,30 L1440,60 L1440,120 L0,120 Z"/><path class="ridge__front" d="M0,96 L140,66 L250,88 L380,52 L520,90 L640,64 L780,96 L900,60 L1030,92 L1160,58 L1300,88 L1440,70 L1440,120 L0,120 Z"/></svg>
         <div class="ticker" aria-hidden="true"><div class="ticker__track">
           <span>Hiking</span><span>Camping</span><span>E-Sport</span><span>White Water Rafting</span><span>Ride</span><span>Sukan Ekstrem</span><span>Drone Piloting</span><span>Wall Climbing</span><span>Lawatan Muhibah</span><span>Volunteering</span><span>Recreation</span><span>Open Water Diving</span><span>Archery</span><span>Paintball</span><span>Jamboree On The Air</span><span>Exploration &amp; Nature</span><span>Survival</span><span>ATV</span>
           <span>Hiking</span><span>Camping</span><span>E-Sport</span><span>White Water Rafting</span><span>Ride</span><span>Sukan Ekstrem</span><span>Drone Piloting</span><span>Wall Climbing</span><span>Lawatan Muhibah</span><span>Volunteering</span><span>Recreation</span><span>Open Water Diving</span><span>Archery</span><span>Paintball</span><span>Jamboree On The Air</span><span>Exploration &amp; Nature</span><span>Survival</span><span>ATV</span>
@@ -127,6 +134,21 @@
           <span class="promo__txt"><b>HINEX 2027</b><small>Higher Institutions National Expedition and Camping. Maklumat program, pendaftaran dan soalan lazim.</small></span>
           <span class="promo__go">Lawati laman <span aria-hidden="true">→</span></span>
         </a>
+      </div>
+
+      <!-- Kuiz vibe -->
+      <div class="wrap section section--tight">
+        <div class="vibe reveal" id="vibe">
+          <div class="vibe__intro">
+            <p class="eyebrow">Kuiz 30 saat</p>
+            <h2>Apa <span>vibe Rovers</span> anda?</h2>
+            <p>Jawab 3 soalan ringkas dan kami cadangkan aktiviti ADTEC KL Rovers yang paling kena dengan jiwa anda.</p>
+          </div>
+          <div class="vibe__box" aria-live="polite">
+            <div class="vibe__bar" aria-hidden="true"><span id="vibeBar"></span></div>
+            <div id="vibeStage"></div>
+          </div>
+        </div>
       </div>
 
       <!-- Hebahan -->
@@ -232,7 +254,9 @@
 
     <!-- ================= AKTIVITI ================= -->
     <section role="tabpanel" id="aktiviti" aria-labelledby="tab-aktiviti" class="panel" hidden>
-      <div class="pagehead">
+      <div class="pagehead pagehead--aktiviti">
+        <div class="pagehead__bg" aria-hidden="true" style="background-image:url('assets/img/site/wall-climbing.jpg')"></div>
+        <div class="pagehead__topo" aria-hidden="true"></div>
         <div class="wrap">
           <p class="eyebrow">Apa yang anda akan ceburi?</p>
           <h2>Aktiviti Kelanasiswa</h2>
@@ -258,7 +282,9 @@
 
     <!-- ================= ORGANISASI ================= -->
     <section role="tabpanel" id="organisasi" aria-labelledby="tab-organisasi" class="panel" hidden>
-      <div class="pagehead">
+      <div class="pagehead pagehead--organisasi">
+        <div class="pagehead__bg" aria-hidden="true" style="background-image:url('assets/img/site/lawatan-hangar.jpg')"></div>
+        <div class="pagehead__topo" aria-hidden="true"></div>
         <div class="wrap">
           <p class="eyebrow">Organisasi</p>
           <h2>Majlis Pengakap Daerah</h2>
@@ -295,7 +321,9 @@
 
     <!-- ================= ACARA ================= -->
     <section role="tabpanel" id="acara" aria-labelledby="tab-acara" class="panel" hidden>
-      <div class="pagehead">
+      <div class="pagehead pagehead--acara">
+        <div class="pagehead__bg" aria-hidden="true" style="background-image:url('assets/img/site/camping-unggun.jpg')"></div>
+        <div class="pagehead__topo" aria-hidden="true"></div>
         <div class="wrap">
           <p class="eyebrow">Events</p>
           <h2>Acara &amp; Takwim</h2>
@@ -332,7 +360,9 @@
 
     <!-- ================= MENGENAI ================= -->
     <section role="tabpanel" id="mengenai" aria-labelledby="tab-mengenai" class="panel" hidden>
-      <div class="pagehead">
+      <div class="pagehead pagehead--mengenai">
+        <div class="pagehead__bg" aria-hidden="true" style="background-image:url('assets/img/site/hiking-puncak.jpg')"></div>
+        <div class="pagehead__topo" aria-hidden="true"></div>
         <div class="wrap">
           <p class="eyebrow">About</p>
           <h2>Mengenai Kami</h2>
@@ -384,7 +414,9 @@
 
     <!-- ================= GALERI ================= -->
     <section role="tabpanel" id="galeri" aria-labelledby="tab-galeri" class="panel" hidden>
-      <div class="pagehead">
+      <div class="pagehead pagehead--galeri">
+        <div class="pagehead__bg" aria-hidden="true" style="background-image:url('assets/img/site/snorkeling-kumpulan.jpg')"></div>
+        <div class="pagehead__topo" aria-hidden="true"></div>
         <div class="wrap">
           <p class="eyebrow">Galeri</p>
           <h2>Galeri Aktiviti Lepas</h2>
@@ -400,7 +432,9 @@
     <!-- ================= SERTAI ================= -->
     <!-- ================= PdP KSM (daripada sites.google.com/view/pdpksm) ================= -->
     <section role="tabpanel" id="pdp" aria-labelledby="tab-pdp" class="panel" hidden>
-      <div class="pagehead">
+      <div class="pagehead pagehead--pdp">
+        <div class="pagehead__bg" aria-hidden="true" style="background-image:url('assets/img/site/tanam-pokok.jpg')"></div>
+        <div class="pagehead__topo" aria-hidden="true"></div>
         <div class="wrap">
           <p class="eyebrow">PdP Kelanasiswa Malaysia</p>
           <h2>"KSM Ke Arah Pendigitalan Buku Log"</h2>
@@ -438,7 +472,9 @@
     </section>
 
     <section role="tabpanel" id="sertai" aria-labelledby="tab-sertai" class="panel" hidden>
-      <div class="pagehead">
+      <div class="pagehead pagehead--sertai">
+        <div class="pagehead__bg" aria-hidden="true" style="background-image:url('assets/img/site/volunteering.jpg')"></div>
+        <div class="pagehead__topo" aria-hidden="true"></div>
         <div class="wrap">
           <p class="eyebrow">Get involved</p>
           <h2>Sertai &amp; Hubungi Kami</h2>

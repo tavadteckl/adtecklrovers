@@ -487,3 +487,157 @@
     if (ev.target.closest("#pdpVClose")) { v.hidden = true; f.src = "about:blank"; document.querySelectorAll("[data-slide]").forEach(function (x) { x.classList.remove("is-on"); }); }
   });
 })();
+
+/* =========================================================
+   Tema v3: kuiz vibe, misi Lencana Penjelajah, cahaya kursor
+   ========================================================= */
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const D = window.ROVERS || {};
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const DAFTAR = "https://bit.ly/ahliADTECKLROVERS";
+  const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* abaikan */ } } };
+  const goTab = (id, sub) => { const a = document.createElement("a"); a.href = "#" + id; a.dataset.tabLink = id; if (sub) a.dataset.subLink = sub; a.hidden = true; document.body.appendChild(a); a.click(); a.remove(); };
+
+  /* ---------- Konfeti ---------- */
+  function confetti() {
+    if (reduce) return;
+    const box = document.createElement("div");
+    box.className = "confetti";
+    const cols = ["#f2b705", "#ff6b4a", "#2dd4a7", "#3420b8", "#ffd34d", "#4cc9f0"];
+    for (let i = 0; i < 90; i++) {
+      const c = document.createElement("i");
+      c.style.cssText = `left:${Math.random() * 100}%;background:${cols[i % cols.length]};--dx:${(Math.random() - .5) * 240}px;--r:${Math.random() * 900}deg;animation-delay:${Math.random() * .4}s`;
+      box.appendChild(c);
+    }
+    document.body.appendChild(box);
+    setTimeout(() => box.remove(), 2600);
+  }
+
+  /* ---------- Cahaya ikut kursor pada kad ---------- */
+  if (matchMedia("(hover: hover)").matches) {
+    const sel = ".qtile, .xcard, .hcard, .card, .ncard, .event, .promo";
+    $$(sel).forEach((el) => el.classList.add("spot"));
+    document.addEventListener("pointermove", (e) => {
+      const el = e.target.closest && e.target.closest(".spot");
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", e.clientX - r.left + "px");
+      el.style.setProperty("--my", e.clientY - r.top + "px");
+    }, { passive: true });
+  }
+
+  /* ---------- Kuiz vibe Rovers ---------- */
+  const stage = $("#vibeStage"), bar = $("#vibeBar");
+  if (stage) {
+    const Q = [
+      { q: "Hujung minggu ideal anda?", o: [["🌄", "Daki bukit, kejar sunrise", "darat"], ["🌊", "Main air & redah jeram", "air"], ["🎮", "Game, gajet & tech", "tech"], ["🤝", "Bantu komuniti", "khidmat"]] },
+      { q: "Level adrenalin anda?", o: [["😌", "Chill je", 0], ["😎", "Sederhana, boleh cuba", 1], ["🔥", "MAX! Bagi yang paling mencabar", 2]] },
+      { q: "Anda jenis yang mana dalam squad?", o: [["🧭", "Solo explorer", "solo"], ["🫶", "Geng ramai-ramai", "geng"], ["📣", "Ketua yang plan semua", "ketua"]] }
+    ];
+    const MAP = {
+      darat: { p: "Penjelajah Puncak", a: ["Camping", "Hiking", "Wall Climbing"] },
+      air: { p: "Hero Jeram", a: ["Recreation", "Open Water Diving", "White Water Rafting"] },
+      tech: { p: "Tech Rover", a: ["Jamboree On The Air", "E-Sport", "Drone Piloting"] },
+      khidmat: { p: "Wira Komuniti", a: ["Volunteering", "Lawatan Muhibah", "Exploration & Nature"] }
+    };
+    const BONUS = { solo: "Archery", geng: "Paintball", ketua: "Survival" };
+    const acts = D.aktiviti || [];
+    const find = (n) => acts.find((a) => a.nama === n) || { nama: n, ikon: "⚜" };
+    let ans = [];
+
+    const render = () => {
+      const i = ans.length;
+      bar.style.width = (i / Q.length) * 100 + "%";
+      if (i < Q.length) {
+        const q = Q[i];
+        stage.innerHTML = `<p class="vibe__step">Soalan ${i + 1} / ${Q.length}</p><h3 class="vibe__q">${q.q}</h3>
+          <div class="vibe__opts">${q.o.map((o, k) => `<button type="button" class="vibe__opt" data-k="${k}"><b aria-hidden="true">${o[0]}</b><span>${o[1]}</span></button>`).join("")}</div>`;
+        return;
+      }
+      const m = MAP[ans[0]], main = find(m.a[ans[1]]), bonus = find(BONUS[ans[2]]);
+      const img = /^(https:\/\/|assets\/)[^'"()\s]+$/.test(main.gambar || "") ? `style="background-image:url('${esc(main.gambar)}')"` : "";
+      stage.innerHTML = `<div class="vibe__res">
+          <div class="vibe__img" ${img}></div>
+          <div><p class="vibe__step">Vibe anda</p><h3>${main.ikon || ""} ${m.p}</h3>
+            <p>Aktiviti paling ngam: <b>${esc(main.nama)}</b>. Cuba juga <b>${esc(bonus.nama)}</b> ${bonus.ikon || ""}</p>
+            <div class="vibe__tags">${m.a.map((n) => `<span>${esc(n)}</span>`).join("")}</div></div>
+          <div class="vibe__acts">
+            <a class="btn btn--gold" href="${DAFTAR}" target="_blank" rel="noopener">Jom Join <span aria-hidden="true">→</span></a>
+            <button type="button" class="btn btn--ghost" data-vibe-mark="${esc(main.nama)}|${esc(bonus.nama)}">Tandakan minat ✓</button>
+            <button type="button" class="vibe__again">Cuba lagi</button>
+          </div></div>`;
+      confetti();
+    };
+    stage.addEventListener("click", (e) => {
+      const o = e.target.closest(".vibe__opt");
+      if (o) { ans.push(Q[ans.length].o[+o.dataset.k][2]); render(); stage.querySelector("button")?.focus({ preventScroll: true }); return; }
+      if (e.target.closest(".vibe__again")) { ans = []; render(); return; }
+      const mk = e.target.closest("[data-vibe-mark]");
+      if (mk) {
+        mk.dataset.vibeMark.split("|").forEach((n) => {
+          const b = $$("#senaraiAktiviti .act").find((x) => x.dataset.nama === n);
+          if (b && b.getAttribute("aria-pressed") !== "true") b.click();
+        });
+        goTab("aktiviti");
+      }
+    });
+    render();
+  }
+
+  /* ---------- Misi Lencana Penjelajah ---------- */
+  const tabs = $$('[role="tab"][data-tab]');
+  if (tabs.length) {
+    const ICON = { utama: "🏕️", aktiviti: "🧗", organisasi: "🧭", acara: "📅", mengenai: "⚜️", galeri: "📸", pdp: "📚", sertai: "🔥" };
+    const KEY = "adtecklrovers.lencana";
+    const got = new Set(store.get(KEY, []));
+    const total = tabs.length;
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "quest";
+    chip.setAttribute("aria-expanded", "false");
+    chip.setAttribute("aria-controls", "questPanel");
+    chip.innerHTML = `<span class="quest__ring" aria-hidden="true">⚜</span><span class="quest__txt">Lencana Penjelajah <b></b></span><span class="sr">Lihat misi Lencana Penjelajah</span>`;
+    const panel = document.createElement("div");
+    panel.className = "quest__panel";
+    panel.id = "questPanel";
+    panel.hidden = true;
+    document.body.append(chip, panel);
+    let celebrated = got.size >= total;
+
+    const paint = () => {
+      const n = [...got].filter((id) => ICON[id] || tabs.some((t) => t.dataset.tab === id)).length;
+      chip.querySelector(".quest__ring").style.setProperty("--p", Math.round((n / total) * 100));
+      chip.querySelector("b").textContent = `${n}/${total}`;
+      chip.classList.toggle("done", n >= total);
+      chip.querySelector(".quest__ring").textContent = n >= total ? "🏅" : "⚜";
+      panel.innerHTML = `<h4>${n >= total ? "🏅 Lencana Penjelajah dibuka!" : "Misi: Terokai semua bahagian"}</h4>
+        <p>${n >= total ? "Anda dah jelajah seluruh portal. Langkah seterusnya: sertai unit kami!" : "Buka setiap tab untuk kumpul lencana. Kumpul semua dan buka Lencana Penjelajah."}</p>
+        <div class="quest__grid">${tabs.map((t) => `<button type="button" class="${got.has(t.dataset.tab) ? "got" : ""}" data-go="${t.dataset.tab}"><span aria-hidden="true">${ICON[t.dataset.tab] || "⭐"}</span>${esc(t.textContent.trim().split(" ")[0])}</button>`).join("")}</div>
+        ${n >= total ? `<a class="btn btn--gold" href="${DAFTAR}" target="_blank" rel="noopener">Daftar Ahli sekarang →</a>` : ""}`;
+    };
+    const stamp = (id) => {
+      if (!id || got.has(id)) return;
+      got.add(id);
+      store.set(KEY, [...got]);
+      paint();
+      if (got.size >= total && !celebrated) {
+        celebrated = true;
+        confetti();
+        panel.hidden = false;
+        chip.setAttribute("aria-expanded", "true");
+      }
+    };
+    chip.addEventListener("click", () => { panel.hidden = !panel.hidden; chip.setAttribute("aria-expanded", String(!panel.hidden)); });
+    panel.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) { goTab(b.dataset.go); panel.hidden = true; chip.setAttribute("aria-expanded", "false"); } });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { panel.hidden = true; chip.setAttribute("aria-expanded", "false"); } });
+    document.addEventListener("click", (e) => { if (!panel.hidden && !e.target.closest(".quest, .quest__panel")) { panel.hidden = true; chip.setAttribute("aria-expanded", "false"); } });
+    const cur = () => (tabs.find((t) => t.getAttribute("aria-selected") === "true") || {}).dataset;
+    new MutationObserver(() => stamp((cur() || {}).tab)).observe($(".tabs__list"), { attributes: true, subtree: true, attributeFilter: ["aria-selected"] });
+    paint();
+    stamp((cur() || {}).tab);
+  }
+})();
