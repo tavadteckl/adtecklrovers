@@ -305,7 +305,7 @@
     return `<${tag} class="ncard${h.sematkan ? " ncard--pin" : ""}"${attrs}>
       ${img ? `<span class="ncard__img" style="background-image:url('${esc(img)}')"></span>` : ""}
       <span class="ncard__body">
-        <span class="ncard__meta"><span class="badge">${esc(h.kategori || "Hebahan")}</span>${h.sematkan ? '<span class="badge badge--pin">Disematkan</span>' : ""}${h.tarikh ? `<time>${esc(fmt(h.tarikh))}</time>` : ""}</span>
+        <span class="ncard__meta"><span class="badge">${esc(h.kategori || "Hebahan")}</span>${h.sematkan ? '<span class="badge badge--pin">Disematkan</span>' : ""}${h.tarikh ? `<time>${esc(fmt(h.tarikh))}</time>` : ""}<span class="ncard__read">⏱ ${Math.max(1, Math.ceil(String((h.tajuk || "") + " " + (h.ringkasan || "")).split(/\s+/).length / 200))} min baca</span></span>
         <b>${esc(h.tajuk)}</b>
         ${h.ringkasan ? `<span class="ncard__txt">${esc(h.ringkasan)}</span>` : ""}
         ${url ? "<em>Baca lanjut →</em>" : ""}
@@ -640,4 +640,105 @@
     paint();
     stamp((cur() || {}).tab);
   }
+})();
+
+/* =========================================================
+   Susun atur ala scout.org: carian laman, karusel sorotan, menu akordion
+   ========================================================= */
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const D = window.ROVERS || {};
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const norm = (t) => String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const tabName = (id) => { const t = $(`[role="tab"][data-tab="${id}"]`); return t ? t.textContent.trim() : ""; };
+  const goTab = (id, sub) => { const a = document.createElement("a"); a.href = "#" + id; a.dataset.tabLink = id; if (sub) a.dataset.subLink = sub; a.hidden = true; document.body.appendChild(a); a.click(); a.remove(); };
+
+  /* ---------- Menu mega: akordion pada telefon ---------- */
+  const mq = matchMedia("(max-width: 720px)");
+  const syncMega = () => $$(".mega__col").forEach((c) => { const b = $(".mega__h", c); const open = !mq.matches; b.setAttribute("aria-expanded", open); $(".mega__links", c).hidden = !open; });
+  $$(".mega__h").forEach((b) => b.addEventListener("click", () => {
+    if (!mq.matches) return;
+    const open = b.getAttribute("aria-expanded") !== "true";
+    b.setAttribute("aria-expanded", open);
+    b.closest(".mega__col").querySelector(".mega__links").hidden = !open;
+  }));
+  syncMega();
+  mq.addEventListener("change", syncMega);
+
+  /* ---------- Karusel sorotan ---------- */
+  const rail = $("#sorotanTrack");
+  if (rail) {
+    const btns = $$('[aria-controls="sorotanTrack"]');
+    const upd = () => {
+      const max = rail.scrollWidth - rail.clientWidth - 4;
+      btns.forEach((b) => { b.disabled = b.dataset.scroll < 0 ? rail.scrollLeft <= 4 : rail.scrollLeft >= max; });
+    };
+    btns.forEach((b) => b.addEventListener("click", () => {
+      const card = rail.firstElementChild;
+      const step = card ? card.getBoundingClientRect().width + 18 : rail.clientWidth * .8;
+      rail.scrollBy({ left: step * +b.dataset.scroll, behavior: "smooth" });
+    }));
+    rail.addEventListener("scroll", upd, { passive: true });
+    addEventListener("resize", upd);
+    upd();
+  }
+
+  /* ---------- Carian laman ---------- */
+  const box = $("#search"), input = $("#searchInput"), list = $("#searchList"), open = $("#searchBtn");
+  if (!box) return;
+  const idx = [];
+  const add = (o) => { if (o.t && !idx.some((x) => x.t === o.t && x.href === o.href && x.tab === o.tab)) idx.push(o); };
+  $$('[role="tab"][data-tab]').forEach((t) => add({ k: "Bahagian", t: t.textContent.trim(), d: "Buka tab " + t.textContent.trim(), tab: t.dataset.tab }));
+  (D.aktiviti || []).forEach((a) => add({ k: "Aktiviti", t: `${a.ikon || ""} ${a.nama}`.trim(), d: "Senarai aktiviti Kelanasiswa", tab: "aktiviti", q: a.nama }));
+  (D.hebahan || []).filter((h) => h.papar !== false).forEach((h) => add({ k: "Hebahan", t: h.tajuk, d: h.ringkasan || h.kategori || "", tab: "acara" }));
+  $$("main .panel").forEach((p) => $$("h2, h3", p).forEach((hd) => add({ k: tabName(p.id) || "Laman", t: hd.textContent.trim(), d: "Dalam " + (tabName(p.id) || "laman"), tab: p.id, el: hd })));
+  $$("a[href]").forEach((a) => {
+    const href = a.getAttribute("href");
+    if (/^(https?:|mailto:|hinex2027|admin)/.test(href)) {
+      const b = a.querySelector("b"), sp = a.querySelector("span:not([aria-hidden])");
+      add({ k: "Pautan", t: (b ? b.textContent : a.textContent).trim().replace(/\s+/g, " "), d: sp && b ? sp.textContent.trim() : href.replace(/^https?:\/\//, "").slice(0, 60), href, ext: /^https?:/.test(href) });
+    }
+  });
+  idx.forEach((o) => (o.n = norm(o.t + " " + o.d + " " + o.k)));
+
+  let sel = 0, res = [];
+  const draw = () => {
+    const q = norm(input.value.trim());
+    const words = q.split(/\s+/).filter(Boolean);
+    res = !words.length ? idx.filter((o) => o.k === "Bahagian") : idx.filter((o) => words.every((w) => o.n.includes(w)))
+      .sort((a, b) => (norm(b.t).startsWith(words[0]) - norm(a.t).startsWith(words[0])) || (b.k === "Bahagian") - (a.k === "Bahagian")).slice(0, 12);
+    sel = 0;
+    list.innerHTML = res.length ? res.map((o, i) => `<li role="option" id="sr${i}" aria-selected="${i === sel}" data-i="${i}"><span class="search__k">${esc(o.k)}</span><b>${esc(o.t)}</b><small>${esc(o.d)}</small>${o.ext ? '<em aria-hidden="true">↗</em>' : ""}</li>`).join("")
+      : `<li class="search__none">Tiada hasil untuk “${esc(input.value)}”. Cuba kata kunci lain.</li>`;
+    input.setAttribute("aria-activedescendant", res.length ? "sr0" : "");
+  };
+  const mark = () => $$("li[role=option]", list).forEach((li, i) => { li.setAttribute("aria-selected", i === sel); if (i === sel) { li.scrollIntoView({ block: "nearest" }); input.setAttribute("aria-activedescendant", li.id); } });
+  const go = (o) => {
+    close();
+    if (!o) return;
+    if (o.href) { if (o.ext) window.open(o.href, "_blank", "noopener"); else location.href = o.href; return; }
+    goTab(o.tab);
+    if (o.q) { const f = $("#cariAktiviti"); if (f) { f.value = o.q; f.dispatchEvent(new Event("input", { bubbles: true })); } }
+    if (o.el) setTimeout(() => { const y = o.el.getBoundingClientRect().top + scrollY - 150; scrollTo({ top: y, behavior: "smooth" }); o.el.classList.add("flash"); setTimeout(() => o.el.classList.remove("flash"), 1600); }, 350);
+  };
+  const openS = () => { box.hidden = false; document.body.classList.add("noscroll"); input.value = ""; draw(); setTimeout(() => input.focus(), 30); };
+  const close = () => { box.hidden = true; document.body.classList.remove("noscroll"); open.focus({ preventScroll: true }); };
+  open.addEventListener("click", openS);
+  input.addEventListener("input", draw);
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); sel = Math.min(res.length - 1, sel + 1); mark(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); sel = Math.max(0, sel - 1); mark(); }
+    else if (e.key === "Enter") { e.preventDefault(); go(res[sel]); }
+  });
+  list.addEventListener("click", (e) => { const li = e.target.closest("li[data-i]"); if (li) go(res[+li.dataset.i]); });
+  box.addEventListener("click", (e) => {
+    if (e.target === box || e.target.closest(".search__close")) close();
+    const q = e.target.closest("[data-q]"); if (q) { input.value = q.dataset.q; draw(); input.focus(); }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !box.hidden) close();
+    if ((e.key === "/" || (e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey))) && box.hidden && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); openS(); }
+  });
 })();

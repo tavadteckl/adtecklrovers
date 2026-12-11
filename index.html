@@ -39,6 +39,7 @@
       <div class="header__actions">
         <a class="btn btn--line header__hinex" href="hinex2027/">HINEX 2027 <span aria-hidden="true">↗</span></a>
         <a class="btn btn--gold header__cta" href="https://bit.ly/ahliADTECKLROVERS" target="_blank" rel="noopener">Jom Join</a>
+        <button class="searchbtn" id="searchBtn" type="button" aria-haspopup="dialog" aria-controls="search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><b class="sr">Cari dalam laman</b></button>
         <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mega"><span></span><span></span><span></span><b class="sr">Menu</b></button>
       </div>
     </div>
@@ -59,11 +60,14 @@
     </nav>
     <div class="mega" id="mega" hidden>
       <div class="wrap mega__grid">
-        <div><h4>Unit</h4><a href="#utama" data-tab-link="utama">Utama</a><a href="#mengenai" data-tab-link="mengenai">Mengenai Kami</a><a href="#organisasi" data-tab-link="organisasi">Organisasi</a></div>
-        <div><h4>Program</h4><a href="#aktiviti" data-tab-link="aktiviti">Aktiviti</a><a href="#acara" data-tab-link="acara">Acara &amp; Takwim</a><a href="#galeri" data-tab-link="galeri">Galeri Aktiviti Lepas</a><a href="hinex2027/">HINEX 2027</a></div>
-        <div><h4>Sumber</h4><a href="#pdp" data-tab-link="pdp">PdP KSM</a><a href="#acara" data-tab-link="acara" data-sub-link="takwim">Takwim</a><a href="admin.html">Admin</a></div>
-        <div><h4>Pengakap Malaysia</h4><a class="sfh-link" href="https://scoutmy.org/safe-from-harm/" target="_blank" rel="noopener">🛡 Safe from Harm</a><a href="https://scoutmy.org/kelana/" target="_blank" rel="noopener">Pengakap Kelana</a><a href="https://scoutmy.org/manikayu/" target="_blank" rel="noopener">Latihan Manikayu</a><a href="https://scoutmy.org/dokumen-ppm/" target="_blank" rel="noopener">Dokumen PPM</a><a href="https://scoutmy.org/download-borang-ppm/" target="_blank" rel="noopener">Borang PPM</a></div>
-        <div><h4>Berita</h4><a href="https://www.facebook.com/PersekutuanPengakapMalaysia/" target="_blank" rel="noopener">Berita PPM</a><a href="https://www.facebook.com/KelanasiswaMalaysiaOFFICIAL/" target="_blank" rel="noopener">Berita KSM</a><a href="#sertai" data-tab-link="sertai">Sertai &amp; Hubungi</a></div>
+        <div class="mega__col"><h4><button type="button" class="mega__h" aria-expanded="true">Siapa Kami</button></h4><div class="mega__links"><a href="#utama" data-tab-link="utama">Utama</a><a href="#mengenai" data-tab-link="mengenai">Mengenai Kami</a><a href="#organisasi" data-tab-link="organisasi">Organisasi</a></div></div>
+        <div class="mega__col"><h4><button type="button" class="mega__h" aria-expanded="true">Apa Kami Buat</button></h4><div class="mega__links"><a href="#aktiviti" data-tab-link="aktiviti">Aktiviti</a><a href="#acara" data-tab-link="acara">Acara &amp; Takwim</a><a href="#galeri" data-tab-link="galeri">Galeri Aktiviti Lepas</a><a href="hinex2027/">HINEX 2027</a></div></div>
+        <div class="mega__col"><h4><button type="button" class="mega__h" aria-expanded="true">Sumber</button></h4><div class="mega__links"><a href="#pdp" data-tab-link="pdp">PdP KSM</a><a href="#acara" data-tab-link="acara" data-sub-link="takwim">Takwim</a><a href="admin.html">Admin</a></div></div>
+        <div class="mega__col"><h4><button type="button" class="mega__h" aria-expanded="true">Pengakap Malaysia</button></h4><div class="mega__links"><a class="sfh-link" href="https://scoutmy.org/safe-from-harm/" target="_blank" rel="noopener">🛡 Safe from Harm</a><a href="https://scoutmy.org/kelana/" target="_blank" rel="noopener">Pengakap Kelana</a><a href="https://scoutmy.org/manikayu/" target="_blank" rel="noopener">Latihan Manikayu</a><a href="https://scoutmy.org/dokumen-ppm/" target="_blank" rel="noopener">Dokumen PPM</a><a href="https://scoutmy.org/download-borang-ppm/" target="_blank" rel="noopener">Borang PPM</a></div></div>
+        <div class="mega__col"><h4><button type="button" class="mega__h" aria-expanded="true">Berita &amp; Sertai</button></h4><div class="mega__links"><a href="https://www.facebook.com/PersekutuanPengakapMalaysia/" target="_blank" rel="noopener">Berita PPM</a><a href="https://www.facebook.com/KelanasiswaMalaysiaOFFICIAL/" target="_blank" rel="noopener">Berita KSM</a><a href="#sertai" data-tab-link="sertai">Sertai &amp; Hubungi</a></div></div>
+        <a class="mega__feature" href="https://bit.ly/ahliADTECKLROVERS" target="_blank" rel="noopener" style="background-image:linear-gradient(180deg, rgba(14,3,70,.15), rgba(14,3,70,.92)), url('assets/img/site/hiking-puncak.jpg')">
+          <small>Bertindak sekarang</small><b>Jom Join ADTEC KL Rovers</b><span>Isi borang pendaftaran ahli →</span>
+        </a>
       </div>
     </div>
   </header>
@@ -217,9 +221,13 @@
             <p class="eyebrow eyebrow--dark">Sorotan &amp; Pencapaian</p>
             <h2>Kenangan bersama ADTEC KL Rovers</h2>
           </div>
-          <a class="linkarrow" href="https://sites.google.com/view/adtecklrovers" target="_blank" rel="noopener">Lihat semua di laman asal →</a>
+          <div class="rowctl">
+            <a class="linkarrow" href="https://sites.google.com/view/adtecklrovers" target="_blank" rel="noopener">Lihat semua di laman asal →</a>
+            <button type="button" class="navbtn" data-scroll="-1" aria-controls="sorotanTrack" aria-label="Sorotan sebelumnya">←</button>
+            <button type="button" class="navbtn" data-scroll="1" aria-controls="sorotanTrack" aria-label="Sorotan seterusnya">→</button>
+          </div>
         </div>
-        <div class="highlights">
+        <div class="highlights highlights--rail" id="sorotanTrack" tabindex="0" aria-label="Sorotan dan pencapaian, skrol ke tepi">
           <article class="hcard reveal"><button type="button" class="hcard__img" data-zoom style="background-image:url('assets/img/site/poster-mini-karnival-esports.jpg')" aria-label="Besarkan poster: ACS EDU Tour Musim 4 · Mini Karnival Esports"></button><div class="hcard__body"><span class="badge">E-Sport</span><h3>ACS EDU Tour Musim 4 · Mini Karnival Esports</h3></div></article>
           <article class="hcard reveal"><button type="button" class="hcard__img" data-zoom style="background-image:url('assets/img/site/poster-water-rafting-2026.jpg')" aria-label="Besarkan poster: Water Rafting 2026"></button><div class="hcard__body"><span class="badge">Aktiviti</span><h3>Water Rafting 2026</h3></div></article>
           <article class="hcard reveal"><button type="button" class="hcard__img" data-zoom style="background-image:url('assets/img/site/poster-dialogue-for-peace.jpg')" aria-label="Besarkan poster: Dialogue for Peace: Rover's Peace Builders Programme"></button><div class="hcard__body"><span class="badge">Program</span><h3>Dialogue for Peace: Rover's Peace Builders Programme</h3></div></article>
@@ -513,6 +521,53 @@
       </div>
     </section>
   </main>
+
+  <!-- ===== Jalur penutup (gaya scout.org: ajakan, media sosial, pautan pantas) ===== -->
+  <section class="closer" aria-label="Sertai dan ikuti kami">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <p class="eyebrow">Sertai Kami</p>
+          <h2>Sedia untuk kembara seterusnya?</h2>
+          <p>Jadi ahli ADTEC KL Rovers. Isi borang pendaftaran ahli dan pihak unit akan menghubungi anda.</p>
+        </div>
+        <div class="cta-band__btns">
+          <a class="btn btn--gold btn--lg" href="https://bit.ly/ahliADTECKLROVERS" target="_blank" rel="noopener">Daftar Ahli <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost btn--lg" href="#sertai" data-tab-link="sertai">Hubungi Kami</a>
+        </div>
+      </div>
+      <div class="follow">
+        <p><b>Ikuti kami</b><span>Berita terkini Pengakap Malaysia dan Kelanasiswa Malaysia</span></p>
+        <div class="follow__icons">
+          <a href="https://www.facebook.com/PersekutuanPengakapMalaysia/" target="_blank" rel="noopener"><span aria-hidden="true">f</span>Berita PPM</a>
+          <a href="https://www.facebook.com/KelanasiswaMalaysiaOFFICIAL/" target="_blank" rel="noopener"><span aria-hidden="true">f</span>Berita KSM</a>
+          <a href="mailto:adtecklrovers@gmail.com"><span aria-hidden="true">@</span>Emel</a>
+        </div>
+      </div>
+      <div class="qlinks">
+        <h2 class="qlinks__h">Pautan Pantas</h2>
+        <div class="qlinks__grid">
+          <a class="qlink" href="https://scoutmy.org/safe-from-harm/" target="_blank" rel="noopener"><b>🛡 Safe from Harm</b><span>Dasar perlindungan ahli Persekutuan Pengakap Malaysia</span><em aria-hidden="true">↗</em></a>
+          <a class="qlink" href="https://scoutmy.org/kelana/" target="_blank" rel="noopener"><b>Pengakap Kelana</b><span>Skim unit Kelana, Pengakap Malaysia</span><em aria-hidden="true">↗</em></a>
+          <a class="qlink" href="https://smbp.pengakapmalaysia.org/" target="_blank" rel="noopener"><b>E-Pendaftaran Keahlian</b><span>Sistem pendaftaran ahli PPM</span><em aria-hidden="true">↗</em></a>
+          <a class="qlink" href="https://lms.scoutmy.org/" target="_blank" rel="noopener"><b>E-Pembelajaran (LMS)</b><span>Kursus dalam talian PPM</span><em aria-hidden="true">↗</em></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Carian laman ===== -->
+  <div class="search" id="search" role="dialog" aria-modal="true" aria-label="Cari dalam laman" hidden>
+    <div class="search__box">
+      <div class="search__bar">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <input id="searchInput" type="search" placeholder="Cari aktiviti, hebahan, pautan… (cth: rafting, takwim)" autocomplete="off" aria-controls="searchList" />
+        <button type="button" class="search__close" aria-label="Tutup carian">Esc</button>
+      </div>
+      <ul class="search__list" id="searchList" role="listbox" aria-label="Hasil carian"></ul>
+      <p class="search__hint">Cuba: <button type="button" data-q="hiking">hiking</button> <button type="button" data-q="takwim">takwim</button> <button type="button" data-q="HINEX">HINEX</button> <button type="button" data-q="daftar">daftar</button></p>
+    </div>
+  </div>
 
   <footer class="footer">
     <div class="footer__bg" aria-hidden="true" style="background-image:url('assets/img/site/hutan-survival.jpg')"></div>
