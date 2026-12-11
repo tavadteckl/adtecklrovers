@@ -46,8 +46,14 @@ window.HINEX = {
   },
 
   // ---------- Hubungan ----------
-  emel: null,
-  telefon: [],              // [{ nama: "Urus Setia", no: "01x-xxxxxxx" }]
+  emel: "adtecklrovers@gmail.com",
+  telefon: [{ nama: "Dr Fen (Pegawai Perhubungan)", no: "6019-353 8585" }],   // [{ nama: "Urus Setia", no: "01x-xxxxxxx" }]
+  pegawaiPerhubungan: "Dr Fen",
+  alamat: ["Bahagian Pengurusan Pelajar", "ADTEC JTM KL", "Jalan Kuchai Lama", "58200 Kuala Lumpur"],
+  whatsapp: "60193538585",  // nombor WhatsApp (format antarabangsa, tanpa + atau sengkang)
+  whatsappTeks: "Salam, saya ingin bertanya tentang HINEX 2027",
+  // URL Web App Apps Script untuk borang aduan & maklum balas (dihantar ke e-mel di atas)
+  backend: "https://script.google.com/macros/s/AKfycbw_qxUdkuynLxbVTtiVJ4GYi8tckLW43oWA9dcsUdZSRglVyC4CTVjfpRZTwN3e-pQF_Q/exec",
   mediaSosial: [],          // [{ nama: "Instagram", url: "https://..." }]
 
   // ---------- Siaran rasmi / pengumuman ----------
@@ -93,6 +99,6 @@ window.HINEX = {
     { s: "Apakah barang yang wajib dibawa?", j: null },
     { s: "Adakah peserta perlu mempunyai insurans?", j: null },
     { s: "Bolehkah pelawat harian hadir?", j: null },
-    { s: "Siapakah yang perlu dihubungi jika ada pertanyaan?", j: null },
+    { s: "Siapakah yang perlu dihubungi jika ada pertanyaan?", j: "Hubungi pegawai perhubungan, Dr Fen, di talian 6019-353 8585 atau e-mel adtecklrovers@gmail.com. Alamat: Bahagian Pengurusan Pelajar, ADTEC JTM KL, Jalan Kuchai Lama, 58200 Kuala Lumpur." },
   ],
 };

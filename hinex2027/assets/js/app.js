@@ -26,6 +26,7 @@
       : `${fmt(D.tarikhMula)} – ${fmt(D.tarikhTamat)}`;
   };
   const fields = {
+    pegawaiPerhubungan: D.pegawaiPerhubungan,
     singkatan: D.singkatan,
     namaPenuh: D.namaPenuh,
     edisi: D.edisi,
@@ -39,7 +40,7 @@
     emel: has(D.emel) ? `<a href="mailto:${esc(D.emel)}">${esc(D.emel)}</a>` : null,
   };
   const rawHTML = new Set(["emel"]);
-  const labels = { tarikh: "Tarikh program", lokasi: "Lokasi", penganjur: "Penganjur", edisi: "Edisi", tema: "Tema", negeri: "Negeri", sasaranPeserta: "Sasaran peserta", tarikhTutupDaftar: "Tarikh tutup pendaftaran", emel: "E-mel rasmi" };
+  const labels = { tarikh: "Tarikh program", lokasi: "Lokasi", penganjur: "Penganjur", edisi: "Edisi", tema: "Tema", negeri: "Negeri", sasaranPeserta: "Sasaran peserta", tarikhTutupDaftar: "Tarikh tutup pendaftaran", emel: "E-mel rasmi", pegawaiPerhubungan: "Pegawai perhubungan" };
   Object.entries(labels).forEach(([k, l]) => need(l, fields[k]));
   need("Logo rasmi", D.logo);
 
@@ -52,7 +53,7 @@
   });
 
   /* ---------- Pautan borang ---------- */
-  const linkLabels = { daftarMinat: "Borang daftar minat", pendaftaranKontinjen: "Borang rekod kontinjen", pendaftaranPeserta: "Borang pendaftaran peserta", sukarelawan: "Borang sukarelawan", semakStatus: "Pautan semak status", kitInformasi: "Kit informasi (PDF)", maklumBalas: "Borang maklum balas" };
+  const linkLabels = { daftarMinat: "Borang daftar minat", pendaftaranKontinjen: "Borang rekod kontinjen", pendaftaranPeserta: "Borang pendaftaran peserta", sukarelawan: "Borang sukarelawan", semakStatus: "Pautan semak status", kitInformasi: "Kit informasi (PDF)" };
   Object.entries(linkLabels).forEach(([k, l]) => need(l, D.pautan[k]));
   $$("[data-link]").forEach((el) => {
     const url = D.pautan[el.dataset.link];
@@ -275,11 +276,60 @@
   /* ---------- Hubungi ---------- */
   need("Nombor telefon urus setia", D.telefon); need("Media sosial", D.mediaSosial);
   $("#telefon").innerHTML = has(D.telefon)
-    ? D.telefon.map((t) => `<li><a href="tel:${esc(t.no.replace(/[^\d+]/g, ""))}"><b>${esc(t.nama)}</b><span>${esc(t.no)}</span></a></li>`).join("")
+    ? D.telefon.map((t) => `<li><a href="tel:${esc(t.no.replace(/[^\d+]/g, "").replace(/^60/, "+60"))}"><b>${esc(t.nama)}</b><span>${esc(t.no)}</span></a></li>`).join("")
     : `<li class="muted">Nombor perhubungan urus setia ${TBA("Telefon")}</li>`;
   $("#sosial").innerHTML = has(D.mediaSosial)
     ? D.mediaSosial.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener"><b>${esc(s.nama)}</b><span>${esc(s.url.replace(/^https?:[/][/]/, ""))}</span></a></li>`).join("")
     : `<li><div class="placeholder placeholder--sm"><p>Akaun media sosial rasmi akan diumumkan.</p></div></li>`;
+
+  /* ---------- Alamat, WhatsApp & borang aduan / maklum balas ---------- */
+  need("Alamat perhubungan", D.alamat);
+  $("#alamat").innerHTML = has(D.alamat) ? D.alamat.map(esc).join("<br>") : TBA("Alamat");
+  const waUrl = (teks) => `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(teks)}`;
+  if (has(D.whatsapp)) { const w = $("#waBtn"); w.href = waUrl(D.whatsappTeks || ""); w.hidden = false; } else $("#fbWa").hidden = true;
+
+  const fb = $("#fbForm"), fbStatus = $("#fbStatus");
+  const status = (msg, jenis) => { fbStatus.innerHTML = msg; fbStatus.className = "fb__status" + (jenis ? " fb__status--" + jenis : ""); };
+  const nilai = () => Object.fromEntries(["nama", "emel", "telefon", "jenis", "mesej", "laman"].map((k) => [k, (fb.elements[k].value || "").trim()]));
+  const sah = () => {
+    for (const k of ["nama", "emel", "mesej"]) {
+      const el = fb.elements[k];
+      if (!el.value.trim() || !el.checkValidity()) { el.focus(); status(k === "emel" ? "Sila masukkan alamat e-mel yang sah." : "Sila lengkapkan semua ruangan wajib.", "ralat"); return false; }
+    }
+    return true;
+  };
+  const teksMesej = (v) => `${v.jenis} HINEX 2027\nNama: ${v.nama}\nE-mel: ${v.emel}${v.telefon ? "\nTelefon: " + v.telefon : ""}\n\n${v.mesej}`;
+  const mailto = (v) => `mailto:${D.emel}?subject=${encodeURIComponent("[HINEX 2027] " + v.jenis + " – " + v.nama)}&body=${encodeURIComponent(teksMesej(v))}`;
+
+  function hantarServer(req) {
+    const gs = window.google && google.script && google.script.run;
+    if (gs) return new Promise((ok, gagal) => gs.withSuccessHandler(ok).withFailureHandler(gagal).maklumBalas(req));
+    const url = (window.ROVERS_CONFIG && window.ROVERS_CONFIG.APPS_SCRIPT_URL) || D.backend;
+    if (!url) return Promise.reject(new Error("Tiada backend"));
+    return fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(req) }).then((r) => r.json());
+  }
+
+  fb.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!sah()) return;
+    const v = nilai(), btn = $("#fbHantar");
+    if (v.laman) { fb.reset(); status("Terima kasih. Mesej anda telah dihantar.", "ok"); return; } /* perangkap bot */
+    btn.disabled = true; status("Menghantar…");
+    hantarServer({ tindakan: "maklum_balas", ...v, halaman: location.href.split("#")[0] })
+      .then((r) => {
+        if (!r || !r.ok) throw new Error((r && r.ralat) || "Gagal");
+        fb.reset(); status("Terima kasih. Mesej anda telah dihantar kepada urus setia.", "ok"); toast("Mesej dihantar");
+      })
+      .catch(() => {
+        status(`Mesej tidak dapat dihantar secara automatik. <a href="${esc(mailto(v))}">Hantar melalui aplikasi e-mel</a> atau gunakan WhatsApp.`, "ralat");
+      })
+      .finally(() => { btn.disabled = false; });
+  });
+  $("#fbWa").addEventListener("click", () => {
+    const v = nilai();
+    const teks = v.mesej ? teksMesej(v) : (D.whatsappTeks || "");
+    window.open(waUrl(teks), "_blank", "noopener");
+  });
 
   /* ---------- Toast ---------- */
   let tt;

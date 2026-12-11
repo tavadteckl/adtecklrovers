@@ -111,7 +111,53 @@ function doPost(e) {
   } catch (err) {
     return json_({ ok: false, ralat: "Permintaan tidak sah." });
   }
+  if (req && req.tindakan === "maklum_balas") return json_(maklumBalas(req));
   return json_(proses_(req));
+}
+
+/* ------------------------------------------------------------------ */
+/* Borang aduan & maklum balas HINEX 2027 (awam, tanpa kata laluan).
+   Dipanggil melalui google.script.run (laman Apps Script) atau doPost (GitHub Pages).
+   Perlu kebenaran script.send_mail: pemilik skrip jalankan mana-mana fungsi sekali di editor. */
+const EMEL_URUS_SETIA_HINEX = "adtecklrovers@gmail.com";
+
+/* Jalankan SEKALI dari editor Apps Script (pilih fungsi ini > Run > Review permissions)
+   untuk memberi kebenaran menghantar e-mel. Tidak menghantar apa-apa e-mel. */
+function izinkanEmel() {
+  Logger.log("Kuota e-mel harian berbaki: " + MailApp.getRemainingDailyQuota());
+}
+
+function maklumBalas(req) {
+  req = req || {};
+  const t = (v, n) => String(v == null ? "" : v).trim().slice(0, n);
+  const v = {
+    nama: t(req.nama, 100), emel: t(req.emel, 120), telefon: t(req.telefon, 30),
+    jenis: req.jenis === "Aduan" ? "Aduan" : "Maklum Balas", mesej: t(req.mesej, 3000), halaman: t(req.halaman, 300)
+  };
+  if (t(req.laman, 200)) return { ok: true }; /* perangkap bot: abaikan secara senyap */
+  if (!v.nama || !v.mesej || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.emel)) return { ok: false, ralat: "Sila lengkapkan nama, e-mel yang sah dan mesej." };
+
+  /* Had ringkas: 5 mesej sejam bagi setiap e-mel pengirim */
+  const cache = CacheService.getScriptCache();
+  const kunci = "fb_" + Utilities.base64EncodeWebSafe(v.emel.toLowerCase()).slice(0, 200);
+  const kiraan = Number(cache.get(kunci) || 0);
+  if (kiraan >= 5) return { ok: false, ralat: "Terlalu banyak mesej. Cuba lagi kemudian." };
+  cache.put(kunci, String(kiraan + 1), 3600);
+
+  const masa = Utilities.formatDate(new Date(), "Asia/Kuala_Lumpur", "d/M/yyyy HH:mm");
+  const badan = [
+    "Jenis   : " + v.jenis, "Nama    : " + v.nama, "E-mel   : " + v.emel,
+    "Telefon : " + (v.telefon || "-"), "Masa    : " + masa, "", v.mesej, "", "--", "Dihantar melalui borang laman HINEX 2027" + (v.halaman ? " (" + v.halaman + ")" : "")
+  ].join("\n");
+  try {
+    MailApp.sendEmail({
+      to: EMEL_URUS_SETIA_HINEX, replyTo: v.emel, name: "Laman HINEX 2027",
+      subject: "[HINEX 2027] " + v.jenis + " – " + v.nama, body: badan
+    });
+  } catch (err) {
+    return { ok: false, ralat: "E-mel tidak dapat dihantar: " + (err && err.message || err) };
+  }
+  return { ok: true };
 }
 
 function proses_(req) {

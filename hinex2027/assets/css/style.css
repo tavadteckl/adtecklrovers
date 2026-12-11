@@ -210,6 +210,29 @@ figure.is-broken { display: none; }
 .links a:hover::after { right: .9rem; }
 .links b { color: var(--navy); }
 .links span { color: var(--muted); font-size: .85rem; }
+/* ---------- Hubungi: alamat, WhatsApp & borang aduan ---------- */
+.alamat { font-style: normal; line-height: 1.55; }
+.btn--wa { background: #25d366; color: #073b1c; border: 0; cursor: pointer; font: inherit; font-weight: 700; margin-top: 1rem; }
+.btn--wa:hover { background: #1ebe5b; }
+.btn--wa[hidden] { display: none; }
+.fb h3 { margin-top: 0; }
+.fb form { display: grid; gap: .9rem; margin-top: 1rem; }
+.fb__row { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+@media (max-width: 560px) { .fb__row { grid-template-columns: 1fr; } }
+.fb label { display: grid; gap: .35rem; font-size: .88rem; font-weight: 700; color: var(--navy); }
+.fb label small { font-weight: 500; color: var(--muted); }
+.fb input, .fb select, .fb textarea { font: inherit; font-weight: 500; color: var(--ink); width: 100%; padding: .7rem .9rem; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+.fb textarea { resize: vertical; min-height: 120px; }
+.fb input:focus, .fb select:focus, .fb textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: transparent; }
+.fb__hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.fb__actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+.fb__actions .btn { margin-top: 0; }
+.fb button.btn { font: inherit; font-weight: 700; cursor: pointer; border: 0; }
+.fb button[disabled] { opacity: .6; cursor: wait; }
+.fb__status { margin: 0; font-size: .9rem; min-height: 1.2em; }
+.fb__status--ok { color: #12703b; font-weight: 600; }
+.fb__status--ralat { color: #b3261e; }
+.fb__status a { color: inherit; font-weight: 700; }
 
 /* ---------- Footer ---------- */
 .footer { background: var(--navy); color: #c4bde6; padding: 2.5rem 0; margin-top: 2rem; }
