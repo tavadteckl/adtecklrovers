@@ -815,7 +815,7 @@ button.btn--ghost:hover { background: rgba(255, 255, 255, .12); }
 /* Jalur penutup */
 .closer { padding: 3rem 0 3.5rem; }
 .cta-band { display: grid; grid-template-columns: 1.4fr auto; gap: 2rem; align-items: center; padding: clamp(1.6rem, 4vw, 3rem); border-radius: 28px; color: #fff; position: relative; overflow: hidden;
-  background: linear-gradient(100deg, rgba(14, 3, 70, .95) 0%, rgba(24, 5, 121, .82) 55%, rgba(24, 5, 121, .35) 100%), url("https://tavadteckl.github.io/adtecklrovers/assets/img/site/camping-unggun.jpg") center / cover; box-shadow: var(--shadow-lg); }
+  background: linear-gradient(100deg, rgba(14, 3, 70, .95) 0%, rgba(24, 5, 121, .82) 55%, rgba(24, 5, 121, .35) 100%), url("https://tavadteckl.github.io/adtecklrovers/assets/img/site/camping-unggun.webp") center / cover; box-shadow: var(--shadow-lg); }
 .cta-band h2 { color: #fff; font-size: clamp(1.8rem, 4vw, 2.8rem); }
 .cta-band p:not(.eyebrow) { color: #dcd8f3; max-width: 560px; margin: 0; }
 .cta-band__btns { display: flex; flex-wrap: wrap; gap: .8rem; }
@@ -869,3 +869,98 @@ button.btn--ghost:hover { background: rgba(255, 255, 255, .12); }
 .langsw button[aria-pressed="true"] { background: var(--gold); color: var(--navy); }
 .langsw button:hover:not([aria-pressed="true"]) { color: #fff; }
 @media (max-width: 600px) { .topbar__in { justify-content: flex-end; } .topbar__r { width: 100%; justify-content: space-between; } }
+
+/* =========================================================
+   Naik taraf premium: kiraan detik, testimoni, stories, PWA, mod gelap
+   ========================================================= */
+/* Butang tema & pasang (bar atas) */
+.themebtn { width: 30px; height: 26px; display: inline-grid; place-items: center; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .12); cursor: pointer; padding: 0; }
+.themebtn__i { width: 14px; height: 14px; border-radius: 50%; background: var(--gold); box-shadow: inset -5px -3px 0 0 var(--navy); transition: box-shadow .35s, background .35s; }
+.themebtn[aria-pressed="true"] .themebtn__i { box-shadow: inset 0 0 0 0 var(--navy), 0 0 10px 2px rgba(255, 159, 28, .8); background: #ff9f1c; }
+.installbtn { border: 0; border-radius: 999px; padding: .22rem .7rem; background: var(--grad-hot); color: var(--navy); font: 800 .72rem var(--body); cursor: pointer; }
+.installbtn[hidden] { display: none; }
+
+/* 1. Kiraan detik dalam promo HINEX */
+.promo { grid-template-columns: auto 1fr auto auto; }
+.cd { display: flex; flex-direction: column; align-items: center; gap: .35rem; }
+.cd__when { font-size: .72rem; font-weight: 800; letter-spacing: .1em; color: var(--gold); text-transform: uppercase; }
+.cd__grid { display: flex; gap: .4rem; }
+.cd__grid > span { min-width: 54px; padding: .45rem .3rem .35rem; border-radius: 12px; text-align: center; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); }
+.cd__grid b { display: block; font: 800 1.35rem/1 var(--head); font-variant-numeric: tabular-nums; }
+.cd__grid small { font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; color: #c4bde6; }
+.cd__live { font: 800 1rem var(--head); color: var(--gold); }
+@media (max-width: 980px) { .promo { grid-template-columns: auto 1fr; } .cd { grid-column: 1 / -1; align-items: flex-start; } .promo__go { grid-column: 1 / -1; } }
+@media (max-width: 720px) { .promo { grid-template-columns: 1fr; } .cd__grid > span { min-width: 0; flex: 1; } .cd__grid { width: 100%; } }
+
+/* 2. Testimoni */
+.tgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.1rem; }
+.tcard { margin: 0; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 1.2rem; padding: 1.6rem 1.5rem 1.3rem; border-radius: 22px; background: rgba(255, 255, 255, .88); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.tcard::before { content: "“"; position: absolute; top: -.4rem; right: 1.2rem; font: 800 5rem/1 var(--head); color: var(--gold); opacity: .35; }
+.tcard blockquote { margin: 0; font-size: 1.02rem; line-height: 1.6; color: var(--ink); }
+.tcard figcaption { display: flex; align-items: center; gap: .8rem; }
+.tcard img, .tcard__ini { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex: none; }
+.tcard__ini { display: grid; place-items: center; background: var(--grad-hot); color: var(--navy); font: 800 .95rem var(--head); }
+.tcard figcaption b { display: block; color: var(--navy); }
+.tcard figcaption small { color: var(--muted); }
+
+/* 3. Stories galeri */
+.stories { display: flex; gap: 1rem; overflow-x: auto; padding: .3rem .2rem 1.1rem; margin-bottom: .6rem; scrollbar-width: none; }
+.stories::-webkit-scrollbar { display: none; }
+.sbub { flex: none; width: 84px; display: flex; flex-direction: column; align-items: center; gap: .4rem; border: 0; background: none; padding: 0; cursor: pointer; color: var(--ink); }
+.sbub__ring { width: 76px; height: 76px; border-radius: 50%; padding: 3px; background: conic-gradient(from 200deg, var(--gold), #ff9f1c, var(--coral), #b13cff, var(--gold)); transition: transform .25s; }
+.sbub.is-seen .sbub__ring { background: var(--line); }
+.sbub__img { display: block; width: 100%; height: 100%; border-radius: 50%; background: var(--sky) center / cover; border: 3px solid var(--bg); }
+.sbub__t { font-size: .72rem; font-weight: 600; line-height: 1.2; text-align: center; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sbub:hover .sbub__ring { transform: scale(1.06) rotate(-4deg); }
+.story { position: fixed; inset: 0; z-index: 97; display: grid; place-items: center; background: rgba(5, 1, 25, .92); backdrop-filter: blur(10px); animation: rise .25s; }
+.story__frame { position: relative; width: min(440px, 100vw); height: min(92vh, 800px); border-radius: 20px; overflow: hidden; background: #000; display: flex; flex-direction: column; box-shadow: 0 30px 80px rgba(0, 0, 0, .6); touch-action: none; user-select: none; }
+.story__bars { position: absolute; top: .6rem; left: .6rem; right: .6rem; z-index: 3; display: flex; gap: 4px; }
+.story__bar { flex: 1; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .3); overflow: hidden; }
+.story__bar i { display: block; height: 100%; width: 0; background: #fff; }
+.story__head { position: absolute; top: 1.3rem; left: .8rem; right: .6rem; z-index: 3; display: flex; align-items: center; gap: .55rem; color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
+.story__av { width: 32px; height: 32px; border-radius: 50%; background: #333 center / cover; border: 2px solid var(--gold); flex: none; }
+.story__head b { font-size: .88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.story__n { font-size: .75rem; opacity: .75; margin-right: auto; }
+.story__btn { width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, .35); color: #fff; font-size: .85rem; cursor: pointer; position: relative; z-index: 4; }
+.story__stage { flex: 1; display: grid; place-items: center; overflow: hidden; }
+.story__stage img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform .25s; }
+.story__cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; margin: 0; padding: 2.2rem 1rem 1.2rem; color: #fff; font-size: .9rem; background: linear-gradient(transparent, rgba(0, 0, 0, .75)); }
+.story__cap:empty { display: none; }
+.story__tap { position: absolute; top: 4rem; bottom: 4rem; z-index: 2; width: 38%; border: 0; background: none; cursor: pointer; }
+.story__tap--l { left: 0; cursor: w-resize; } .story__tap--r { right: 0; cursor: e-resize; }
+.story.is-zoom .story__tap { width: 50%; cursor: zoom-out; }
+.story__hint { position: absolute; bottom: .3rem; left: 0; right: 0; z-index: 3; margin: 0; text-align: center; font-size: .65rem; color: rgba(255, 255, 255, .5); pointer-events: none; }
+@media (max-width: 560px) { .story__frame { height: 100dvh; border-radius: 0; } }
+
+/* 5. Mod gelap "Unggun" */
+.theme-anim, .theme-anim * { transition: background-color .45s, color .45s, border-color .45s !important; }
+[data-theme="gelap"] {
+  --bg: #0b0626; --white: #17113d; --ink: #ece9ff; --muted: #aaa4cf; --line: rgba(255, 255, 255, .1); --sky: #241b55;
+  --topo: var(--topo-w);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 28px rgba(0, 0, 0, .35); --shadow-lg: 0 20px 50px rgba(0, 0, 0, .55);
+  color-scheme: dark;
+}
+[data-theme="gelap"] body { background:
+  radial-gradient(900px 520px at 100% -5%, rgba(52, 32, 184, .35), transparent 60%),
+  radial-gradient(700px 480px at -10% 40%, rgba(255, 159, 28, .10), transparent 60%),
+  radial-gradient(800px 500px at 110% 85%, rgba(45, 212, 167, .08), transparent 60%),
+  var(--topo-w) 0 0 / 320px 320px, var(--bg); }
+[data-theme="gelap"] :is(.linkarrow, .contact a, .about a, .card a:not(.btn), p a:not(.btn), .ncard em, .card__more) { color: #b9aeff; }
+[data-theme="gelap"] .eyebrow--dark, [data-theme="gelap"] .mega h4, [data-theme="gelap"] .mega__h, [data-theme="gelap"] .qtile small, [data-theme="gelap"] .card__more, [data-theme="gelap"] .quote__sub { color: #b9aeff; }
+[data-theme="gelap"] :is(.brand, .btn--line, .follow p b, .follow__icons a, .gbox__x, .gitem figcaption b, .links b, .logo-card figcaption b, .media figcaption b, .media__title, .mega a, .mega__h::after, .navbtn, .ncard b, .pdp__vhead b, .qlink b, .qr b, .qtile b, .quote blockquote, .search__hint button, .search__list b, .searchbtn, .subtab:hover, .tabs [role="tab"]:hover, .tabs [role="tab"][aria-selected="true"], .timeline b, .tk__mon, .tcard figcaption b, .menubtn, h1, h2, h3) { color: #f1eeff; }
+[data-theme="gelap"] .menubtn span { background: #f1eeff; }
+[data-theme="gelap"] .stat b { background: linear-gradient(120deg, #fff, #c8bfff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+[data-theme="gelap"] :is(.qtile, .hcard, .card, .ncard, .event, .stats, .follow, .qlink, .tcard, .tk__card, .pdp__card, .person, .members li, .media, .logo-card, .links a, .act:not(.act--img), .chip, .gitem, .subtabs, .pdp__list a, .pdp__viewer, .qr) { background: rgba(23, 17, 61, .86); border-color: var(--line); }
+[data-theme="gelap"] .quick6 .qtile.qtile--gold { background: var(--grad-hot); }
+[data-theme="gelap"] .quick6 .qtile.qtile--gold :is(b, small, span) { color: #180579; }
+[data-theme="gelap"] .header { background: rgba(11, 6, 38, .88); border-color: var(--line); }
+[data-theme="gelap"] .stats { outline-color: var(--line); border-color: transparent; }
+[data-theme="gelap"] .brand__logo--wide, [data-theme="gelap"] .brand__logo { border-radius: 8px; }
+[data-theme="gelap"] .search__box, [data-theme="gelap"] .mega { background: #140e36; }
+[data-theme="gelap"] .search__bar input { color: var(--ink); }
+[data-theme="gelap"] .search__k { color: #ffd34d; }
+[data-theme="gelap"] input, [data-theme="gelap"] select, [data-theme="gelap"] textarea { background: #17113d; color: var(--ink); border-color: var(--line); }
+[data-theme="gelap"] .sbub__img { border-color: var(--bg); }
+[data-theme="gelap"] .tcard::before { opacity: .5; }
+[data-theme="gelap"] .footer { background-color: #07031c; }
+[data-theme="gelap"] .band, [data-theme="gelap"] .topbar { background-color: #0f0832; }

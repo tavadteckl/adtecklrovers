@@ -1,0 +1,24 @@
+{
+  "name": "ADTEC KL Rovers · Kelanasiswa Malaysia ADTEC KL",
+  "short_name": "KL Rovers",
+  "description": "Portal ADTEC KL Rovers: aktiviti, takwim, hebahan, galeri dan pendaftaran ahli.",
+  "lang": "ms",
+  "start_url": "./?utm_source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b0626",
+  "theme_color": "#180579",
+  "categories": ["education", "lifestyle"],
+  "icons": [
+    { "src": "assets/img/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/img/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/img/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Aktiviti", "url": "./#aktiviti" },
+    { "name": "Takwim", "url": "./#acara" },
+    { "name": "HINEX 2027", "url": "./hinex2027/" },
+    { "name": "Sertai", "url": "./#sertai" }
+  ]
+}

@@ -279,7 +279,7 @@
   /* Zum gambar kad sorotan */
   const lb = $("#lightbox"), lbImg = $("img", lb);
   $$("[data-zoom]").forEach((b) => b.addEventListener("click", () => {
-    const m = b.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/);
+    const m = (b.style.backgroundImage || b.dataset.bg || "").match(/url\(["']?(.*?)["']?\)/);
     if (!m) return;
     lbImg.src = m[1]; lbImg.alt = b.closest("article").querySelector("h3").textContent; lb.hidden = false;
   }));
@@ -742,4 +742,174 @@
     if (e.key === "Escape" && !box.hidden) close();
     if ((e.key === "/" || (e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey))) && box.hidden && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); openS(); }
   });
+})();
+
+/* =========================================================
+   Naik taraf premium: kiraan detik, testimoni, stories, mod gelap, PWA, lazy-load
+   ========================================================= */
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const D = window.ROVERS || {};
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const safe = (u) => (/^(https?:|assets\/|data\/|\.\/)/i.test(u || "") ? u : "");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- 1. Kiraan detik ---------- */
+  $$("[data-countdown]").forEach((el) => {
+    const start = new Date(el.dataset.countdown).getTime(), end = new Date(el.dataset.end || el.dataset.countdown).getTime();
+    const u = (k) => el.querySelector(`[data-u="${k}"]`);
+    const pad = (n) => String(n).padStart(2, "0");
+    const tick = () => {
+      const now = Date.now();
+      if (now >= start) {
+        el.querySelector(".cd__grid").innerHTML = `<span class="cd__live">${now <= end ? "Sedang berlangsung!" : "Terima kasih kerana menyertai!"}</span>`;
+        return clearInterval(t);
+      }
+      let s = Math.floor((start - now) / 1000);
+      const d = Math.floor(s / 86400); s -= d * 86400;
+      const h = Math.floor(s / 3600); s -= h * 3600;
+      const m = Math.floor(s / 60); s -= m * 60;
+      u("d").textContent = d; u("h").textContent = pad(h); u("m").textContent = pad(m); u("s").textContent = pad(s);
+    };
+    const t = setInterval(tick, 1000);
+    tick();
+  });
+
+  /* ---------- 2. Testimoni (daripada data.testimoni) ---------- */
+  const tl = (D.testimoni || []).filter((x) => x && x.petikan && x.nama && x.papar !== false);
+  const tsec = $("#testimoniSec");
+  if (tsec && tl.length) {
+    const ini = (n) => n.split(/\s+/).filter((w) => !/^(bin|binti|a\/l|a\/p)$/i.test(w)).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+    $("#testimoniList").innerHTML = tl.map((x) => `<figure class="tcard reveal is-in">
+        <blockquote>“${esc(x.petikan)}”</blockquote>
+        <figcaption>${safe(x.gambar) ? `<img src="${esc(safe(x.gambar))}" alt="" loading="lazy" />` : `<span class="tcard__ini" aria-hidden="true">${esc(ini(x.nama))}</span>`}
+        <span><b>${esc(x.nama)}</b>${x.peranan ? `<small>${esc(x.peranan)}</small>` : ""}</span></figcaption></figure>`).join("");
+    tsec.hidden = false;
+  }
+
+  /* ---------- 3. Stories galeri ---------- */
+  const albums = (D.galeri || []).filter((a) => (a.gambar || []).length);
+  const strip = $("#stories"), view = $("#storyView");
+  if (strip && view && albums.length) {
+    const SEEN = "adtecklrovers.stories";
+    let seen = new Set(); try { seen = new Set(JSON.parse(localStorage.getItem(SEEN) || "[]")); } catch (e) { /* abaikan */ }
+    const cover = (a) => safe(a.gambar[0].src);
+    strip.innerHTML = albums.map((a, i) => `<button type="button" role="listitem" class="sbub${seen.has(a.id) ? " is-seen" : ""}" data-a="${i}">
+        <span class="sbub__ring"><span class="sbub__img" style="background-image:url('${esc(cover(a))}')"></span></span><span class="sbub__t">${esc(a.tajuk)}</span></button>`).join("");
+    const img = $("#storyImg"), bars = $("#storyBars"), stage = $("#storyStage");
+    let A = 0, I = 0, timer = null, t0 = 0, left = 0, paused = false, zoom = 1, last = null;
+    const DUR = 5000;
+    const fill = () => $$(".story__bar i", bars).forEach((b, k) => { b.style.transition = "none"; b.style.width = k < I ? "100%" : "0%"; });
+    const run = (ms) => {
+      clearTimeout(timer);
+      const cur = $$(".story__bar i", bars)[I];
+      if (!cur || reduce) return;
+      requestAnimationFrame(() => { cur.style.transition = `width ${ms}ms linear`; cur.style.width = "100%"; });
+      t0 = Date.now(); left = ms;
+      timer = setTimeout(next, ms);
+    };
+    const setZoom = (z, ox = 50, oy = 50) => { zoom = Math.max(1, Math.min(4, z)); img.style.transformOrigin = `${ox}% ${oy}%`; img.style.transform = `scale(${zoom})`; view.classList.toggle("is-zoom", zoom > 1); };
+    const show = () => {
+      const a = albums[A], g = a.gambar[I];
+      seen.add(a.id); try { localStorage.setItem(SEEN, JSON.stringify([...seen])); } catch (e) { /* abaikan */ }
+      strip.querySelector(`[data-a="${A}"]`).classList.add("is-seen");
+      bars.innerHTML = a.gambar.map(() => '<span class="story__bar"><i></i></span>').join("");
+      fill();
+      $("#storyAv").style.backgroundImage = `url('${cover(a)}')`;
+      $("#storyAlbum").textContent = a.tajuk;
+      $("#storyN").textContent = `${I + 1}/${a.gambar.length}`;
+      img.src = safe(g.src); img.alt = g.kapsyen || a.tajuk;
+      $("#storyCap").textContent = g.kapsyen && g.kapsyen !== a.tajuk ? g.kapsyen : "";
+      setZoom(1);
+      paused = false; $("#storyPause").textContent = "❚❚";
+      run(DUR);
+    };
+    function next() { const a = albums[A]; if (I < a.gambar.length - 1) I++; else if (A < albums.length - 1) { A++; I = 0; } else return close(); show(); }
+    const prev = () => { if (I > 0) I--; else if (A > 0) { A--; I = albums[A].gambar.length - 1; } show(); };
+    const pause = (p) => {
+      if (p === paused) return; paused = p;
+      const cur = $$(".story__bar i", bars)[I];
+      if (p) { clearTimeout(timer); left = Math.max(300, left - (Date.now() - t0)); if (cur) { const w = getComputedStyle(cur).width; cur.style.transition = "none"; cur.style.width = w; } }
+      else run(left);
+      $("#storyPause").textContent = p ? "▶" : "❚❚";
+    };
+    const open = (a) => { A = a; I = 0; view.hidden = false; document.body.classList.add("noscroll"); show(); $("#storyClose").focus({ preventScroll: true }); };
+    function close() { clearTimeout(timer); view.hidden = true; document.body.classList.remove("noscroll"); img.removeAttribute("src"); const b = strip.querySelector(`[data-a="${A}"]`); if (b) b.focus({ preventScroll: true }); }
+    strip.addEventListener("click", (e) => { const b = e.target.closest(".sbub"); if (b) open(+b.dataset.a); });
+    $("#storyNext").addEventListener("click", () => (zoom > 1 ? setZoom(1) : next()));
+    $("#storyPrev").addEventListener("click", () => (zoom > 1 ? setZoom(1) : prev()));
+    $("#storyClose").addEventListener("click", close);
+    $("#storyPause").addEventListener("click", () => pause(!paused));
+    view.addEventListener("click", (e) => { if (e.target === view) close(); });
+    document.addEventListener("keydown", (e) => {
+      if (view.hidden) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowRight") next();
+      else if (e.key === "ArrowLeft") prev();
+      else if (e.key === " ") { e.preventDefault(); pause(!paused); }
+    });
+    /* zum: ketik dua kali (tetikus/sentuh) dan cubit */
+    const dbl = (x, y) => { const r = stage.getBoundingClientRect(); if (zoom > 1) { setZoom(1); pause(false); } else { pause(true); setZoom(2.5, ((x - r.left) / r.width) * 100, ((y - r.top) / r.height) * 100); } };
+    view.addEventListener("dblclick", (e) => { e.preventDefault(); dbl(e.clientX, e.clientY); });
+    let pinch = null, sy = null, holdT = null;
+    view.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 2) { const [p, q] = e.touches; pinch = { d: Math.hypot(p.clientX - q.clientX, p.clientY - q.clientY), z: zoom }; pause(true); }
+      else if (e.touches.length === 1) {
+        const tt = e.touches[0], now = Date.now();
+        if (last && now - last.t < 300 && Math.hypot(tt.clientX - last.x, tt.clientY - last.y) < 30) { e.preventDefault(); dbl(tt.clientX, tt.clientY); last = null; return; }
+        last = { t: now, x: tt.clientX, y: tt.clientY }; sy = tt.clientY;
+        holdT = setTimeout(() => pause(true), 250);
+      }
+    }, { passive: false });
+    view.addEventListener("touchmove", (e) => {
+      if (pinch && e.touches.length === 2) { e.preventDefault(); const [p, q] = e.touches; setZoom(pinch.z * (Math.hypot(p.clientX - q.clientX, p.clientY - q.clientY) / pinch.d)); }
+    }, { passive: false });
+    view.addEventListener("touchend", (e) => {
+      clearTimeout(holdT);
+      if (pinch && e.touches.length < 2) { pinch = null; if (zoom <= 1.05) { setZoom(1); pause(false); } return; }
+      const ch = e.changedTouches[0];
+      if (sy != null && zoom === 1 && ch.clientY - sy > 90) { close(); }
+      else if (paused && zoom === 1) pause(false);
+      sy = null;
+    });
+  }
+
+  /* ---------- 5. Mod gelap "Unggun" ---------- */
+  const tb = $("#themeBtn"), root = document.documentElement;
+  const meta = $('meta[name="theme-color"]');
+  const applyTheme = (t) => {
+    root.setAttribute("data-theme", t);
+    if (tb) { tb.setAttribute("aria-pressed", t === "gelap"); tb.title = t === "gelap" ? "Mod cerah" : "Mod gelap Unggun"; }
+    if (meta) meta.content = t === "gelap" ? "#0b0626" : "#180579";
+  };
+  applyTheme(root.getAttribute("data-theme") || "cerah");
+  if (tb) tb.addEventListener("click", () => {
+    const t = root.getAttribute("data-theme") === "gelap" ? "cerah" : "gelap";
+    try { localStorage.setItem("adtecklrovers.tema", t); } catch (e) { /* abaikan */ }
+    root.classList.add("theme-anim"); setTimeout(() => root.classList.remove("theme-anim"), 500);
+    applyTheme(t);
+  });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+    let saved = null; try { saved = localStorage.getItem("adtecklrovers.tema"); } catch (er) { /* abaikan */ }
+    if (!saved) applyTheme(e.matches ? "gelap" : "cerah");
+  });
+
+  /* ---------- 4. PWA: butang pasang ---------- */
+  const ib = $("#installBtn");
+  let deferred = null;
+  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; if (ib) ib.hidden = false; });
+  if (ib) ib.addEventListener("click", async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice.catch(() => null); deferred = null; ib.hidden = true; });
+  addEventListener("appinstalled", () => { if (ib) ib.hidden = true; });
+
+  /* ---------- 6. Lazy-load gambar latar ---------- */
+  const lazy = $$("[data-bg]");
+  if (lazy.length) {
+    const load = (el) => { el.style.backgroundImage = el.dataset.bg; el.removeAttribute("data-bg"); };
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { load(e.target); io.unobserve(e.target); } }), { rootMargin: "300px 0px" });
+      lazy.forEach((el) => io.observe(el));
+    } else lazy.forEach(load);
+  }
 })();

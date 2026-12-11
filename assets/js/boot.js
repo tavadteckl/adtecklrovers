@@ -23,7 +23,7 @@
       const live = res && res.ok && res.data;
       if (live) {
         data = data || {};
-        ["hebahan", "pimpinan", "ppd", "ahliMajlis", "galeri"].forEach((k) => {
+        ["hebahan", "pimpinan", "ppd", "ahliMajlis", "galeri", "testimoni"].forEach((k) => {
           if (Array.isArray(live[k]) && live[k].length) data[k] = live[k];
         });
       }
@@ -38,5 +38,10 @@
   window.ROVERS = data;
   const s = document.createElement("script");
   s.src = "assets/js/app.js";
+  /* PWA: daftar service worker (hanya pada GitHub Pages / localhost) */
+  if ("serviceWorker" in navigator && /(github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    const reg = () => navigator.serviceWorker.register("sw.js").catch(() => {});
+    document.readyState === "complete" ? reg() : addEventListener("load", reg);
+  }
   document.body.appendChild(s);
 })();

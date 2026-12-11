@@ -342,6 +342,22 @@
 "Pengakap Malaysia · Kelanasiswa Malaysia · ADTEC Kuala Lumpur": "Scouts Malaysia · Kelanasiswa Malaysia · ADTEC Kuala Lumpur",
 "Pengakap Malaysia Kelanasiswa ADTEC Kuala Lumpur": "Scouts Malaysia Kelanasiswa ADTEC Kuala Lumpur",
 "Pilih bahasa": "Choose language",
+"Hari": "Days",
+"Jam": "Hours",
+"Minit": "Min",
+"Saat": "Sec",
+"15–18 April 2027": "15–18 April 2027",
+"Sedang berlangsung!": "Happening now!",
+"Terima kasih kerana menyertai!": "Thank you for joining!",
+"Suara Ahli": "Member Voices",
+"Apa kata Rovers kami": "What our Rovers say",
+"Jeda": "Pause",
+"Ketik dua kali atau cubit untuk zum": "Double-tap or pinch to zoom",
+"Mod gelap Unggun": "Campfire dark mode",
+"Mod cerah": "Light mode",
+"Mod gelap": "Dark mode",
+"⬇ Pasang App": "⬇ Install App",
+"Stories album": "Album stories",
 ". Cuba juga": ". Also try"
 };
   const BULAN = { Januari: "January", Februari: "February", Mac: "March", April: "April", Mei: "May", Jun: "June", Julai: "July", Ogos: "August", September: "September", Oktober: "October", November: "November", Disember: "December" };

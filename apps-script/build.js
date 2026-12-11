@@ -47,6 +47,7 @@ write("js_i18n", read("assets/js/i18n.js"));
 write("js_admin", read("assets/js/admin.js"));
 write("js_hinex_data", read("hinex2027/assets/js/data.js"));
 write("js_hinex_app", read("hinex2027/assets/js/app.js"));
+write("js_hinex_i18n", read("hinex2027/assets/js/i18n.js"));
 write("js_shim", fs.readFileSync(path.join(__dirname, "shim.js"), "utf8"));
 /* Data asas laman sebagai fail .gs (dibaca oleh Code.gs) */
 fs.writeFileSync(path.join(__dirname, "SiteData.gs"),
@@ -79,8 +80,8 @@ page("admin", "admin.html", [
 
 page("hinex", "hinex2027/index.html", [
   ['<link rel="stylesheet" href="assets/css/style.css" />', '<?!= include("web/css_hinex") ?>'],
-  ['<script src="assets/js/data.js"></script>\n  <script src="assets/js/app.js"></script>',
-    `${env}\n  <?!= include("web/js_hinex_data") ?>\n  <?!= include("web/js_hinex_app") ?>`]
+  ['<script src="assets/js/data.js"></script>\n  <script src="assets/js/app.js"></script>\n  <script src="assets/js/i18n.js"></script>',
+    `${env}\n  <?!= include("web/js_hinex_data") ?>\n  <?!= include("web/js_hinex_app") ?>\n  <?!= include("web/js_hinex_i18n") ?>`]
 ]);
 
 console.log("Siap: " + fs.readdirSync(OUT).length + " fail dalam apps-script/web/");
