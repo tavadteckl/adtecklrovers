@@ -19,8 +19,8 @@ window.HINEX = {
   logo: "../assets/img/logo-hinex-camp-xv-2027.jpg",               // laluan fail logo, cth. "assets/img/logo-hinex2027.png"
 
   // ---------- Tarikh & tempat ----------
-  tarikhMula: "2027-04-15",   // Khamis
-  tarikhTamat: "2027-04-18",  // Ahad
+  tarikhMula: "2027-04-22",   // Khamis
+  tarikhTamat: "2027-04-25",  // Ahad
   tarikhTutupDaftar: null,  // format "2027-MM-DD"
   lokasi: "ADTEC JTM Kampus Kuala Lumpur",             // nama tapak perkhemahan / kawasan ekspedisi
   negeri: "Wilayah Persekutuan Kuala Lumpur",
