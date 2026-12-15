@@ -31,7 +31,7 @@
 "Jam": "Hours",
 "Minit": "Min",
 "Saat": "Sec",
-"Menjelang 15–18 April 2027": "Counting down to 15–18 April 2027",
+"Menjelang 22–25 April 2027": "Counting down to 22–25 April 2027",
 "Tentang HINEX": "About HINEX",
 "Matlamat program, jawatankuasa penganjur dan identiti rasmi.": "Programme goals, organising committee and official identity.",
 "Ketahui lanjut →": "Learn more →",

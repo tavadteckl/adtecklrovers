@@ -346,7 +346,7 @@
 "Jam": "Hours",
 "Minit": "Min",
 "Saat": "Sec",
-"15–18 April 2027": "15–18 April 2027",
+"22–25 April 2027": "22–25 April 2027",
 "Sedang berlangsung!": "Happening now!",
 "Terima kasih kerana menyertai!": "Thank you for joining!",
 "Suara Ahli": "Member Voices",
