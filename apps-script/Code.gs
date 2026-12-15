@@ -18,7 +18,7 @@ const KUMPULAN = ["pimpinan", "ppd", "ahliMajlis"];
 const BOOL = ["sematkan", "papar", "utama"];
 const FOLDER_NAME = "ADTEC KL Rovers – Gambar Laman";
 /* Google Sheet pangkalan data laman */
-const SPREADSHEET_ID = "1PQQPw1LbeH2HZ1WhieRkvCaqqtvLbyna62gBXraZix0";
+const SPREADSHEET_ID = "1rZp08-Sqx_d_LpaUouU728D_DG1IhP9kRPiiuaWrRN8";
 
 function ss_() {
   return SpreadsheetApp.openById(SPREADSHEET_ID);

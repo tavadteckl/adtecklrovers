@@ -4,11 +4,11 @@
   "description": "Backend Google Apps Script untuk admin laman ADTEC KL Rovers",
   "scripts": {
     "login": "clasp login",
-    "create": "clasp create-script --type sheets --title \"ADTEC KL Rovers Admin\" --parentId 1PQQPw1LbeH2HZ1WhieRkvCaqqtvLbyna62gBXraZix0 --rootDir .",
+    "create": "clasp create-script --type sheets --title \"ADTEC KL Rovers Admin\" --parentId 1rZp08-Sqx_d_LpaUouU728D_DG1IhP9kRPiiuaWrRN8 --rootDir .",
     "build": "node build.js",
     "push": "node build.js && clasp push -f",
     "deploy": "clasp create-deployment -d \"Admin ADTEC KL Rovers\"",
-    "redeploy": "clasp update-deployment AKfycbw_qxUdkuynLxbVTtiVJ4GYi8tckLW43oWA9dcsUdZSRglVyC4CTVjfpRZTwN3e-pQF_Q -d \"Kemas kini laman\"",
+    "redeploy": "clasp update-deployment AKfycbxyFrYod7Zf-ed-w4HoevAYWAtC5ea1ZCJk5rO0hU7udqhhJy95lVRmbhz5JUwMHq498A -d \"Kemas kini laman\"",
     "open": "clasp open-script",
     "logs": "clasp tail-logs"
   },

@@ -26,7 +26,7 @@ Nota teknikal:
 Kekangan: laman berada dalam iframe (skrol dalam kotak), dan Google memaparkan sepanduk "This application was created by a Google Apps Script user" di atas laman.
 
 Laman awam (GitHub Pages) membaca kandungan daripada Google Sheet:
-<https://docs.google.com/spreadsheets/d/1PQQPw1LbeH2HZ1WhieRkvCaqqtvLbyna62gBXraZix0/edit>
+<https://docs.google.com/spreadsheets/d/1rZp08-Sqx_d_LpaUouU728D_DG1IhP9kRPiiuaWrRN8/edit>
 
 Admin mengemas kini kandungan melalui `admin.html`. Perubahan disimpan ke Sheet dan gambar disimpan ke Google Drive (folder *ADTEC KL Rovers – Gambar Laman*). Laman awam terus memaparkan perubahan tersebut, tanpa perlu commit ke GitHub.
 

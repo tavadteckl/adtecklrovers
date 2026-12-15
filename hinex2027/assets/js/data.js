@@ -53,7 +53,7 @@ window.HINEX = {
   whatsapp: "60193538585",  // nombor WhatsApp (format antarabangsa, tanpa + atau sengkang)
   whatsappTeks: "Salam, saya ingin bertanya tentang HINEX 2027",
   // URL Web App Apps Script untuk borang aduan & maklum balas (dihantar ke e-mel di atas)
-  backend: "https://script.google.com/macros/s/AKfycbw_qxUdkuynLxbVTtiVJ4GYi8tckLW43oWA9dcsUdZSRglVyC4CTVjfpRZTwN3e-pQF_Q/exec",
+  backend: "https://script.google.com/macros/s/AKfycbxyFrYod7Zf-ed-w4HoevAYWAtC5ea1ZCJk5rO0hU7udqhhJy95lVRmbhz5JUwMHq498A/exec",
   mediaSosial: [],          // [{ nama: "Instagram", url: "https://..." }]
 
   // ---------- Siaran rasmi / pengumuman ----------
