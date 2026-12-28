@@ -35,8 +35,8 @@
     var u = map(a.getAttribute("href"));
     if (u) a.setAttribute("href", u);
     var ke = a.getAttribute("href");
-    /* Halaman Google Sites sendiri dibuka di tetingkap atas; pautan lain di tab baharu jika dibenam */
-    if (/^https?:/i.test(ke) && !a.getAttribute("target")) a.setAttribute("target", !dibenam || (E.sites && ke.indexOf(E.sites) === 0) ? "_top" : "_blank");
+    /* Dibenam (Google Sites): buka tab baharu, kerana Google Sites menyekat navigasi tetingkap atas */
+    if (/^https?:/i.test(ke) && !a.getAttribute("target")) a.setAttribute("target", dibenam ? "_blank" : "_top");
   }, true);
 
   var push = history.pushState;
