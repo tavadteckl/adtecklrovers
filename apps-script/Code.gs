@@ -52,7 +52,7 @@ function pasang() {
    (tiada)       -> laman utama */
 const TAJUK = { index: "ADTEC KL Rovers", admin: "Admin · ADTEC KL Rovers", hinex: "HINEX CAMP 2027", tinjauan: "Tinjauan · HINEX CAMP 2027" };
 /* Halaman Google Sites yang membenam Web App ini (pautan dalam laman dibenam menghala ke sini) */
-const SITES = "https://sites.google.com/view/adtecklrover";
+const SITES = "https://www.adtecklrovers.my";
 
 function doGet(e) {
   const p = (e && e.parameter) || {};
