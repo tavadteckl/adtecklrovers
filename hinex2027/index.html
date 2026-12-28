@@ -99,6 +99,13 @@
         <p class="countdown__note" id="cdNote"></p>
       </div>
 
+      <div class="wrap" id="tjPromo" hidden>
+        <div class="cta-band">
+          <p><b>Tinjauan Jangkaan Penyertaan</b><br /><span>Maklumkan minat dan jangkaan bilangan peserta daripada Daerah KSM anda.</span></p>
+          <a class="btn btn--gold" href="#tinjauan" data-tinjauan>Isi Tinjauan</a>
+        </div>
+      </div>
+
       <div class="wrap grid-3 quick">
         <a class="card card--link" href="#mengenai" data-tab-link="mengenai">
           <span class="card__ico" aria-hidden="true">✦</span>
@@ -340,8 +347,62 @@
           <div><span class="muted">Status</span><b id="regStatus"></b></div>
         </div>
 
+        <section class="tj" id="tinjauan" aria-labelledby="tjTajuk" hidden>
+          <div class="tj__grid">
+            <div class="tj__info">
+              <p class="eyebrow">Tinjauan awal</p>
+              <h3 id="tjTajuk">Tinjauan Jangkaan Penyertaan</h3>
+              <p>Maklumkan minat dan jangkaan bilangan peserta daripada Daerah KSM anda.</p>
+              <p class="tj__nota"><b>Ini bukan pendaftaran rasmi.</b> <span>Borang ini hanya untuk mengetahui minat menyertai HINEX CAMP Ke-XV 2027.</span></p>
+              <h4>Sediakan maklumat ini</h4>
+              <ul class="tj__list">
+                <li>Alamat e-mel</li>
+                <li>Daerah KSM</li>
+                <li>Nama penuh, jawatan dan nombor telefon PIC</li>
+                <li>Jangkaan bilangan pemimpin dan ahli Kelanasiswa</li>
+              </ul>
+            </div>
+            <div class="tj__main">
+              <h4>Mula di sini</h4>
+              <p class="muted small">Pilihan anda akan terus diisi dalam borang. Anda boleh mengubahnya sebelum menghantar.</p>
+              <div class="tj__field">
+                <label for="tjDaerah">Daerah KSM</label>
+                <select id="tjDaerah"><option value="">Pilih Daerah KSM</option></select>
+                <small><span>Tiada dalam senarai? Maklumkan kepada Setiausaha JK melalui</span> <a id="tjEmel"></a></small>
+              </div>
+              <div class="tj__row">
+                <div class="tj__field">
+                  <label for="tjPemimpin">Pemimpin Kelanasiswa</label>
+                  <div class="tj__step">
+                    <button type="button" data-tj-step="-1" data-for="tjPemimpin" aria-label="Kurangkan bilangan pemimpin">−</button>
+                    <input id="tjPemimpin" type="number" inputmode="numeric" min="0" max="999" step="1" placeholder="0" />
+                    <button type="button" data-tj-step="1" data-for="tjPemimpin" aria-label="Tambah bilangan pemimpin">+</button>
+                  </div>
+                </div>
+                <div class="tj__field">
+                  <label for="tjAhli">Ahli Kelanasiswa</label>
+                  <div class="tj__step">
+                    <button type="button" data-tj-step="-1" data-for="tjAhli" aria-label="Kurangkan bilangan ahli">−</button>
+                    <input id="tjAhli" type="number" inputmode="numeric" min="0" max="999" step="1" placeholder="0" />
+                    <button type="button" data-tj-step="1" data-for="tjAhli" aria-label="Tambah bilangan ahli">+</button>
+                  </div>
+                </div>
+              </div>
+              <p class="tj__total" aria-live="polite"><span>Jumlah jangkaan</span> <b id="tjJumlah">0</b></p>
+              <div class="tj__cta">
+                <a class="btn btn--gold" id="tjBuka" target="_blank" rel="noopener">Teruskan ke borang ↗</a>
+                <button class="btn tj__alt" id="tjSini" type="button" aria-expanded="false" aria-controls="tjBenam">Isi di halaman ini</button>
+              </div>
+            </div>
+          </div>
+          <div class="tj__benam" id="tjBenam" hidden>
+            <p class="tj__load" id="tjLoad" role="status">Memuatkan borang…</p>
+            <p class="muted small">Borang tidak dipaparkan? Gunakan butang “Teruskan ke borang” di atas.</p>
+          </div>
+        </section>
+
         <ol class="steps">
-          <li><b>Daftar minat</b><span>Isi borang minat supaya anda menerima makluman terkini.</span><span data-link="daftarMinat" data-label="Borang Daftar Minat"></span></li>
+          <li><b>Daftar minat</b><span>PIC mengisi tinjauan jangkaan penyertaan bagi Daerah KSM.</span><span data-link="daftarMinat" data-label="Isi Tinjauan"></span></li>
           <li><b>Lantik ketua kontinjen</b><span>Setiap institusi merekodkan ketua kontinjen dan butiran perhubungan.</span><span data-link="pendaftaranKontinjen" data-label="Rekod Kontinjen"></span></li>
           <li><b>Daftar peserta</b><span>Ketua kontinjen mendaftarkan semua peserta secara berkumpulan.</span><span data-link="pendaftaranPeserta" data-label="Pendaftaran Peserta"></span></li>
           <li><b>Semak status</b><span>Sahkan pendaftaran dan bayaran telah diterima.</span><span data-link="semakStatus" data-label="Semak Status"></span></li>
