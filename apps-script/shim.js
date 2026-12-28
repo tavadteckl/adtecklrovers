@@ -42,6 +42,7 @@
   };
 
   function bukaTab(id) {
+    if (id === "tinjauan" && window.bukaTinjauan) return window.bukaTinjauan();
     var b = id && document.querySelector('[role="tab"][data-tab="' + id + '"]');
     if (b && b.getAttribute("aria-selected") !== "true") b.click();
   }

@@ -512,3 +512,43 @@ ul.plain { list-style: none; padding: 0; line-height: 1.8; }
   #penajaList .sponsor--empty { min-height: 110px; padding: .9rem .5rem; }
 }
 @media (max-width: 400px) { .medals__item { width: calc(33.33% - .7rem); } .medals { gap: .7rem; } .medal { width: 84px; } .medal__disc { width: 76px; height: 76px; padding: 7px; } }
+
+/* =========================================================
+   Tinjauan Jangkaan Penyertaan (Google Form)
+   ========================================================= */
+.tj { margin-bottom: 2.5rem; background: var(--white); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; scroll-margin-top: 150px; }
+.tj__grid { display: grid; grid-template-columns: 1fr 1.25fr; }
+.tj__info { background: linear-gradient(150deg, var(--navy), var(--navy-2)); color: #dcd8f3; padding: clamp(1.4rem, 3vw, 2.2rem); }
+.tj__info h3 { color: #fff; font-size: clamp(1.4rem, 2.6vw, 1.85rem); }
+.tj h4 { font: 700 1.05rem var(--head); margin: 0 0 .5rem; }
+.tj__info h4 { color: #fff; }
+.tj__nota { padding: .8rem 1rem; border-radius: 12px; background: rgba(255, 255, 255, .1); font-size: .92rem; }
+.tj__nota b { color: var(--gold-2); }
+.tj__list { margin: 0; padding-left: 1.2rem; font-size: .92rem; }
+.tj__list li { padding: .15rem 0; }
+.tj__list li::marker { color: var(--gold); }
+.tj__main { padding: clamp(1.4rem, 3vw, 2.2rem); display: grid; gap: 1rem; align-content: start; }
+.tj__main h4 { color: var(--navy); font-size: 1.25rem; margin: 0; }
+.tj__main p { margin: 0; }
+.tj__field { display: grid; gap: .35rem; min-width: 0; }
+.tj__field label { font-size: .88rem; font-weight: 700; color: var(--navy); }
+.tj__field small { color: var(--muted); font-size: .82rem; overflow-wrap: anywhere; }
+.tj select, .tj input { font: inherit; font-weight: 600; color: var(--ink); width: 100%; min-width: 0; min-height: 48px; padding: .6rem .9rem; border: 1px solid #8b87a6; border-radius: 12px; background: var(--white); }
+.tj__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.tj__step { display: grid; grid-template-columns: 48px 1fr 48px; gap: .4rem; }
+.tj__step input { text-align: center; padding-inline: .3rem; appearance: textfield; -moz-appearance: textfield; }
+.tj__step input::-webkit-inner-spin-button, .tj__step input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.tj__step button { min-height: 48px; border: 0; border-radius: 12px; background: var(--sky); color: var(--navy); font: 700 1.35rem var(--body); cursor: pointer; transition: background .2s, color .2s; }
+.tj__step button:hover { background: var(--navy); color: #fff; }
+.tj__total { display: flex; align-items: center; justify-content: space-between; padding: .7rem 1rem; border-radius: 12px; background: var(--sky); }
+.tj__total b { font: 800 1.5rem var(--head); color: var(--navy); font-variant-numeric: tabular-nums; }
+.tj__cta { display: flex; flex-wrap: wrap; gap: .7rem; }
+.tj__cta .btn { font: inherit; font-weight: 700; justify-content: center; cursor: pointer; }
+.tj__alt { background: var(--white); color: var(--navy); border-color: var(--navy); }
+.tj__alt:hover { background: var(--sky); }
+.tj__benam { border-top: 1px solid var(--line); padding: 1.2rem clamp(.6rem, 3vw, 2.2rem); scroll-margin-top: 150px; }
+.tj__benam iframe { display: block; width: 100%; height: 720px; border: 0; border-radius: 12px; background: var(--sky); }
+.tj__benam p { margin: .8rem 0 0; text-align: center; }
+.tj__benam .tj__load { margin: 0 0 .8rem; font-weight: 700; color: var(--navy); }
+@media (max-width: 820px) { .tj__grid { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .tj__row { grid-template-columns: 1fr; } .tj__cta .btn { width: 100%; } }
