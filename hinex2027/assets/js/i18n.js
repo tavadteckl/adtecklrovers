@@ -8,7 +8,7 @@
   const EN = {
 "Langkau ke kandungan": "Skip to content",
 "Ekspedisi & Perkhemahan Kebangsaan Institusi Pengajian Tinggi": "National Higher Education Institutions Expedition & Camp",
-"Camp Ke-XV · ADTEC KL": "15th Camp · ADTEC KL",
+"Kali Ke-XV · ADTEC KL": "15th Edition · ADTEC KL",
 "Daftar": "Register",
 "Utama": "Home",
 "Mengenai": "About",
