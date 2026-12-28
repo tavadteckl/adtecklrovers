@@ -234,7 +234,7 @@ figure.is-broken { display: none; }
   .facts dl div { grid-template-columns: 1fr; gap: .1rem; }
 }
 
-/* ---------- Pautan HINEX 2027 ---------- */
+/* ---------- Pautan HINEX CAMP 2027 ---------- */
 .header__actions { display: flex; align-items: center; gap: .6rem; }
 .btn--line { color: var(--navy); border-color: var(--line); background: var(--white); }
 .btn--line:hover { border-color: var(--navy); }

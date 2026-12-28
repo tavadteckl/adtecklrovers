@@ -458,7 +458,7 @@
           return "<li><b>" + e(p[0]) + "</b>" + st + (p[2] ? '<span class="tk__loc">📍 ' + e(p[2]) + "</span>" : "") + "</li>";
         }).join("") + "</ul>" +
         (tba ? "" : '<details class="tk__more"' + (semasa || q ? " open" : "") + "><summary>Butiran</summary><ul>" + ket.map(function (k) { return "<li>" + e(k) + "</li>"; }).join("") + "</ul></details>") +
-        (m[2] ? '<a class="tk__link" href="hinex2027/">Laman HINEX 2027 →</a>' : "") +
+        (m[2] ? '<a class="tk__link" href="hinex2027/">Laman HINEX CAMP 2027 →</a>' : "") +
         "</article>";
     }).join("");
     empty.hidden = shown > 0;

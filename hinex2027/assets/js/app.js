@@ -83,7 +83,7 @@
       if (on) p.classList.remove("in"), void p.offsetWidth, p.classList.add("in");
     });
     if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
-    document.title = `${tabs.find((t) => t.dataset.tab === id).textContent.trim()} · HINEX 2027`;
+    document.title = `${tabs.find((t) => t.dataset.tab === id).textContent.trim()} · HINEX CAMP 2027`;
   }
   tabs.forEach((t, i) => {
     t.addEventListener("click", () => { if (location.hash !== "#" + t.dataset.tab) history.pushState(null, "", "#" + t.dataset.tab); show(t.dataset.tab); });
@@ -131,7 +131,7 @@
       let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
       const v = { d: Math.floor(s / 86400), h: Math.floor((s % 86400) / 3600), m: Math.floor((s % 3600) / 60), s: s % 60 };
       Object.entries(v).forEach(([k, n]) => ($(`[data-cd="${k}"]`).textContent = String(n).padStart(2, "0")));
-      cdNote.textContent = s ? `Menjelang ${fields.tarikh}` : "HINEX 2027 sedang / telah berlangsung.";
+      cdNote.textContent = s ? `Menjelang ${fields.tarikh}` : "HINEX CAMP 2027 sedang / telah berlangsung.";
     };
     tick(); setInterval(tick, 1000);
   } else {
@@ -166,7 +166,7 @@
     : empty("Senarai jawatankuasa penganjur akan diumumkan.");
 
   /* ---------- Logo ---------- */
-  $("#logoSlot").innerHTML = has(D.logo) ? `<img src="${esc(D.logo)}" alt="Logo rasmi HINEX 2027" />` : `<div class="logo-pending">Logo rasmi belum dimuat naik</div>`;
+  $("#logoSlot").innerHTML = has(D.logo) ? `<img src="${esc(D.logo)}" alt="Logo rasmi HINEX CAMP 2027" />` : `<div class="logo-pending">Logo rasmi belum dimuat naik</div>`;
 
   /* ---------- Jadual ---------- */
   need("Jadual / tentatif harian", D.jadual);
@@ -189,7 +189,7 @@
 
   /* ---------- Peta ---------- */
   $("#peta").innerHTML = has(D.petaEmbed)
-    ? `<iframe title="Peta lokasi HINEX 2027" src="${esc(D.petaEmbed)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`
+    ? `<iframe title="Peta lokasi HINEX CAMP 2027" src="${esc(D.petaEmbed)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`
     : empty("Peta lokasi akan dipaparkan selepas tapak disahkan.");
 
   /* ---------- Senarai semak persediaan ---------- */
@@ -240,7 +240,7 @@
     ? D.video.map((v) => `<div class="video card"><iframe title="${esc(v.tajuk)}" src="https://www.youtube-nocookie.com/embed/${esc(v.youtubeId)}" loading="lazy" allowfullscreen></iframe><h3>${esc(v.tajuk)}</h3></div>`).join("")
     : empty("Video rasmi dan lagu tema akan dikongsi di sini.");
   $("#galeri").innerHTML = has(D.galeri)
-    ? D.galeri.map((g) => `<figure><img loading="lazy" src="${esc(g.src)}" alt="${esc(g.alt || "Galeri HINEX 2027")}" /></figure>`).join("")
+    ? D.galeri.map((g) => `<figure><img loading="lazy" src="${esc(g.src)}" alt="${esc(g.alt || "Galeri HINEX CAMP 2027")}" /></figure>`).join("")
     : empty("Galeri foto akan dikemas kini semasa dan selepas program.");
   if (!has(D.galeri)) $("#galeri").classList.remove("gallery");
 
@@ -298,8 +298,8 @@
     }
     return true;
   };
-  const teksMesej = (v) => `${v.jenis} HINEX 2027\nNama: ${v.nama}\nE-mel: ${v.emel}${v.telefon ? "\nTelefon: " + v.telefon : ""}\n\n${v.mesej}`;
-  const mailto = (v) => `mailto:${D.emel}?subject=${encodeURIComponent("[HINEX 2027] " + v.jenis + " – " + v.nama)}&body=${encodeURIComponent(teksMesej(v))}`;
+  const teksMesej = (v) => `${v.jenis} HINEX CAMP 2027\nNama: ${v.nama}\nE-mel: ${v.emel}${v.telefon ? "\nTelefon: " + v.telefon : ""}\n\n${v.mesej}`;
+  const mailto = (v) => `mailto:${D.emel}?subject=${encodeURIComponent("[HINEX CAMP 2027] " + v.jenis + " – " + v.nama)}&body=${encodeURIComponent(teksMesej(v))}`;
 
   function hantarServer(req) {
     const gs = window.google && google.script && google.script.run;

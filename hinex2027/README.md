@@ -1,6 +1,6 @@
-# HINEX 2027
+# HINEX CAMP 2027
 
-Laman acara bertab untuk HINEX 2027. Struktur dirujuk daripada laman jambori kebangsaan
+Laman acara bertab untuk HINEX CAMP 2027. Struktur dirujuk daripada laman jambori kebangsaan
 (Utama · Mengenai · Kehidupan Ekspedisi · Pendaftaran · Media · Penaja · Soalan Lazim · Hubungi),
 gaya visual mengikut laman ADTEC KL Rovers.
 

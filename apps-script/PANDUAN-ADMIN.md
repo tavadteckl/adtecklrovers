@@ -8,7 +8,7 @@ Seluruh laman dihidangkan terus oleh Web App Apps Script yang sama (HtmlService)
 |---|---|
 | Laman utama | `https://script.google.com/macros/s/<DEPLOYMENT_ID>/exec` |
 | Admin | `…/exec?page=admin` |
-| HINEX 2027 | `…/exec?page=hinex` |
+| HINEX CAMP 2027 | `…/exec?page=hinex` |
 | Data JSON (untuk salinan GitHub Pages) | `…/exec?format=json` |
 
 Sumber laman masih disunting di repo (`index.html`, `admin.html`, `hinex2027/`, `assets/`, `data/site.json`).
