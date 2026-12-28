@@ -558,3 +558,21 @@ ul.plain { list-style: none; padding: 0; line-height: 1.8; }
 .solo-tj #pendaftaran > .section > :not(#tinjauan) { display: none !important; }
 .solo-tj #pendaftaran > .section { padding-top: clamp(1.2rem, 3vw, 2rem); }
 .solo-tj .tj { margin-bottom: 0; }
+
+/* Banner pengumuman tinjauan (di bawah pengepala, semua tab) */
+.annc { background: linear-gradient(100deg, #fff6d6, #fff 70%); border-bottom: 1px solid rgba(242, 183, 5, .45); }
+.annc__in { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem 1.4rem; align-items: center; padding-block: 1rem; }
+.annc__ico { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--navy); font-size: 1.4rem; }
+.annc__tag { margin: 0; font: 700 .72rem var(--head); letter-spacing: .12em; text-transform: uppercase; color: #9a6d00; }
+.annc h2 { margin: .1rem 0 .3rem; font-size: clamp(1.05rem, 2.2vw, 1.3rem); color: var(--navy); }
+.annc__txt p { margin: 0; font-size: .93rem; }
+.annc__txt .annc__nota { margin-top: .35rem; font-size: .82rem; font-weight: 600; color: var(--navy); }
+.annc__cta { display: flex; flex-direction: column; align-items: stretch; gap: .45rem; min-width: 210px; text-align: center; }
+.annc__salin { font: 600 .85rem var(--body, inherit); padding: .55rem .9rem; border-radius: 999px; border: 1.5px solid var(--navy); background: #fff; color: var(--navy); cursor: pointer; }
+.annc__salin:hover { background: var(--navy); color: #fff; }
+.annc__url { font-size: .75rem; color: var(--navy); word-break: break-all; }
+@media (max-width: 760px) {
+  .annc__in { grid-template-columns: auto 1fr; }
+  .annc__ico { width: 40px; height: 40px; font-size: 1.15rem; align-self: start; }
+  .annc__cta { grid-column: 1 / -1; min-width: 0; }
+}

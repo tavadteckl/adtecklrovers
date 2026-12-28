@@ -50,6 +50,7 @@ window.HINEX = {
   // `daerah` mesti SAMA TEPAT dengan pilihan "Daerah KSM" dalam borang. Jika borang diubah, kemas kini di sini.
   // Tetapkan `tinjauan: null` dan `daftarMinat: null` untuk menutup bahagian ini.
   tinjauan: {
+    pautanKongsi: "https://www.adtecklrovers.my/hinex2027/tinjauan",   // halaman tinjauan untuk dikongsi kepada PIC
     borang: "https://docs.google.com/forms/d/e/1FAIpQLSff_9b65DRQbdllk_3GrVSc32avi18e7zxA9Bz_xMhvtewkJg/viewform",
     medan: { daerah: "entry.198544715", pemimpin: "entry.1928330956", ahli: "entry.625286103" },
     daerah: ["UniMAP", "KUIPs", "PTSS", "UUM", "POLIMAS", "UniSHAMS", "PTSB", "PBU", "USM", "UiTM TAPAH", "PSAS", "UPSI", "UIAM GOMBAK", "UTM KL", "UM", "PSA", "PBS", "ADTEC KUALA LUMPUR", "UPM SERDANG", "UKM", "UIS", "INTI IU", "KKTM REMBAU", "PPD", "PMM", "UTHM", "PTSN", "UTM JB", "PMS", "UIAM KUANTAN", "POLISAS", "TATiUC", "KKTM KEMAMAN", "UMT", "UniSZA GONG BADAK", "UniSZA BESUT", "UiTM MACHANG", "PKB", "UMK", "PMU"],

@@ -212,7 +212,22 @@
     });
     kemas();
     $("#tinjauan").hidden = false;
-    $("#tjPromo").hidden = false;
+    /* Banner pengumuman: butang isi, dan pautan halaman tinjauan untuk dikongsi */
+    if (!SOLO) {
+      const kongsi = T.pautanKongsi || D.pautan.daftarMinat;
+      const pa = $("#tjPautan"); pa.href = kongsi; pa.textContent = kongsi.replace(/^https?:\/\//, "");
+      $("#tjSalin").addEventListener("click", () => {
+        const ok = () => toast("Pautan tinjauan disalin");
+        const lama = () => {
+          const t = document.createElement("textarea"); t.value = kongsi; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+          document.body.appendChild(t); t.select();
+          let jaya = false; try { jaya = document.execCommand("copy"); } catch (e) { /* tiada */ }
+          t.remove(); jaya ? ok() : toast(kongsi);
+        };
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(kongsi).then(ok, lama); else lama();
+      });
+      $("#tjAnnc").hidden = false;
+    }
   }
 
   /* ---------- Pengumuman ---------- */
