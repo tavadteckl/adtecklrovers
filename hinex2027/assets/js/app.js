@@ -1,6 +1,9 @@
 (() => {
   "use strict";
   const D = window.HINEX;
+  /* Halaman tinjauan berasingan: Apps Script ?page=tinjauan atau hinex2027/?tinjauan */
+  const SOLO = (window.ROVERS_ENV && window.ROVERS_ENV.page === "tinjauan") || /(^|[?&])tinjauan(=|&|$)/.test(location.search);
+  if (SOLO) document.documentElement.classList.add("solo-tj");
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -57,6 +60,10 @@
   Object.entries(linkLabels).forEach(([k, l]) => need(l, D.pautan[k]));
   $$("[data-link]").forEach((el) => {
     const url = D.pautan[el.dataset.link];
+    if (el.dataset.link === "daftarMinat" && has(url) && D.tinjauan) {
+      el.outerHTML = `<a class="btn btn--navy" href="#tinjauan" data-tinjauan>${esc(el.dataset.label)}</a>`;
+      return;
+    }
     const cls = el.hasAttribute("data-dark") ? "btn btn--gold" : "btn btn--navy";
     el.outerHTML = has(url)
       ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${esc(el.dataset.label)} ↗</a>`
@@ -69,7 +76,15 @@
   const ink = $(".tabs__ink");
   const moveInk = (b) => { if (ink && b) { ink.style.width = b.offsetWidth + "px"; ink.style.transform = `translateX(${b.offsetLeft}px)`; } };
 
+  /* Pautan terus #tinjauan: buka tab Pendaftaran dan tatal ke borang tinjauan */
+  function bukaTinjauan() {
+    show("pendaftaran", { scroll: false });
+    const s = $("#tinjauan");
+    if (!s.hidden) requestAnimationFrame(() => s.scrollIntoView({ behavior: "smooth", block: "start" }));
+  }
+  window.bukaTinjauan = bukaTinjauan;
   function show(id, { scroll = true } = {}) {
+    if (id === "tinjauan") return bukaTinjauan();
     if (!ids.includes(id)) id = "utama";
     tabs.forEach((t) => {
       const on = t.dataset.tab === id;
@@ -83,7 +98,7 @@
       if (on) p.classList.remove("in"), void p.offsetWidth, p.classList.add("in");
     });
     if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
-    document.title = `${tabs.find((t) => t.dataset.tab === id).textContent.trim()} · HINEX CAMP 2027`;
+    document.title = `${SOLO ? "Tinjauan" : tabs.find((t) => t.dataset.tab === id).textContent.trim()} · HINEX CAMP 2027`;
   }
   tabs.forEach((t, i) => {
     t.addEventListener("click", () => { if (location.hash !== "#" + t.dataset.tab) history.pushState(null, "", "#" + t.dataset.tab); show(t.dataset.tab); });
@@ -93,6 +108,7 @@
     });
   });
   document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-tinjauan]")) { e.preventDefault(); history.pushState(null, "", "#tinjauan"); bukaTinjauan(); return; }
     const a = e.target.closest("[data-tab-link]");
     if (!a) return;
     e.preventDefault();
@@ -144,6 +160,60 @@
   const open = has(D.pautan.pendaftaranPeserta) || has(D.pautan.pendaftaranKontinjen);
   const closed = has(D.tarikhTutupDaftar) && Date.now() > parseDate(D.tarikhTutupDaftar).getTime() + 864e5;
   reg.innerHTML = closed ? '<span class="dot dot--red"></span>Ditutup' : open ? '<span class="dot dot--green"></span>Dibuka' : '<span class="dot"></span>Belum dibuka';
+
+  /* ---------- Tinjauan jangkaan penyertaan (Google Form) ---------- */
+  const T = D.tinjauan;
+  if (T && has(D.pautan.daftarMinat)) {
+    const daerah = $("#tjDaerah"), pemimpin = $("#tjPemimpin"), ahli = $("#tjAhli");
+    const buka = $("#tjBuka"), sini = $("#tjSini"), benam = $("#tjBenam"), load = $("#tjLoad");
+    let bingkai = null;
+    daerah.insertAdjacentHTML("beforeend", [...T.daerah].sort((a, b) => a.localeCompare(b, "ms", { sensitivity: "base" })).map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join(""));
+    const em = $("#tjEmel"); em.href = "mailto:" + D.emel; em.textContent = D.emel;
+    /* Bilangan sah (0 hingga 999) atau teks kosong */
+    const bil = (el) => (el.value === "" || !Number.isFinite(+el.value) ? "" : Math.min(999, Math.max(0, Math.floor(+el.value))));
+    const url = (dibenam) => {
+      const q = new URLSearchParams({ usp: "pp_url" });
+      if (dibenam) q.set("embedded", "true");
+      if (daerah.value) q.set(T.medan.daerah, daerah.value);
+      if (bil(pemimpin) !== "") q.set(T.medan.pemimpin, bil(pemimpin));
+      if (bil(ahli) !== "") q.set(T.medan.ahli, bil(ahli));
+      return `${T.borang}?${q}`;
+    };
+    const kemas = () => {
+      $("#tjJumlah").textContent = (bil(pemimpin) || 0) + (bil(ahli) || 0);
+      buka.href = url(false);
+    };
+    [daerah, pemimpin, ahli].forEach((el) => el.addEventListener("input", kemas));
+    [pemimpin, ahli].forEach((el) => el.addEventListener("change", () => { el.value = bil(el); kemas(); }));
+    $$("[data-tj-step]").forEach((b) => b.addEventListener("click", () => {
+      const el = $("#" + b.dataset.for);
+      el.value = Math.min(999, Math.max(0, (bil(el) || 0) + Number(b.dataset.tjStep)));
+      kemas();
+    }));
+    sini.addEventListener("click", () => {
+      const papar = benam.hidden;
+      benam.hidden = !papar;
+      sini.setAttribute("aria-expanded", papar);
+      sini.textContent = papar ? "Tutup borang" : "Isi di halaman ini";
+      if (!papar) return;
+      /* Muat semula hanya jika pilihan berubah, supaya jawapan yang sedang ditaip tidak hilang */
+      const u = url(true);
+      if (!bingkai || bingkai.dataset.u !== u) {
+        if (bingkai) bingkai.remove();
+        load.hidden = false;
+        bingkai = document.createElement("iframe");
+        bingkai.title = "Borang Tinjauan Jangkaan Penyertaan";
+        bingkai.dataset.u = u;
+        bingkai.addEventListener("load", () => { load.hidden = true; });
+        bingkai.src = u;
+        load.after(bingkai);
+      }
+      benam.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    kemas();
+    $("#tinjauan").hidden = false;
+    $("#tjPromo").hidden = false;
+  }
 
   /* ---------- Pengumuman ---------- */
   need("Pengumuman / siaran rasmi", D.pengumuman);
@@ -343,5 +413,9 @@
   }
   window.HINEX_MISSING = missing;
 
-  show(location.hash.slice(1), { scroll: false });
+  if (SOLO) {
+    /* Pautan tab lain membuka laman penuh HINEX CAMP 2027 */
+    $$("[data-tab-link]").forEach((a) => { a.href = "../hinex2027/#" + a.dataset.tabLink; a.removeAttribute("data-tab-link"); });
+    show("pendaftaran", { scroll: false });
+  } else show(location.hash.slice(1), { scroll: false });
 })();
