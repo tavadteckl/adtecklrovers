@@ -8,12 +8,22 @@
   var base = E.base || "";
   var gs = window.google && google.script;
 
+  var dibenam = false;
+  try { dibenam = window.parent !== window.top; } catch (err) { dibenam = true; }
+
   function map(h) {
     if (!h || /^(#|mailto:|tel:|javascript:|https?:)/i.test(h)) return null;
     var parts = h.split("#");
-    var p = parts[0].replace(/^(\.\.?\/)+/, "").replace(/\/?index\.html$/i, "").replace(/\/$/, "");
+    var path = parts[0].split("?");
+    var p = path[0].replace(/^(\.\.?\/)+/, "").replace(/\/?index\.html$/i, "").replace(/\/$/, "");
     var hash = parts[1] ? "#" + parts[1] : "";
-    if (/^hinex2027$/i.test(p)) return base + "?page=hinex" + hash;
+    var tinjauan = /(^|&)tinjauan(=|&|$)/.test(path[1] || "") || hash === "#tinjauan";
+    /* Dalam Google Sites: buka halaman Sites yang sepadan (hinex2027, hinex2027/tinjauan, index) */
+    if (dibenam && E.sites) {
+      if (/^hinex2027$/i.test(p)) return E.sites + "/hinex2027" + (tinjauan ? "/tinjauan" : "");
+      if ((p === "" || p === "..") && !hash) return E.sites + "/index";
+    }
+    if (/^hinex2027$/i.test(p)) return base + "?page=" + (tinjauan ? "tinjauan" : "hinex") + (tinjauan ? "" : hash);
     if (/^admin(\.html)?$/i.test(p)) return base + "?page=admin";
     if (p === "" || p === "..") return base + hash;
     return null;
@@ -24,11 +34,9 @@
     if (!a) return;
     var u = map(a.getAttribute("href"));
     if (u) a.setAttribute("href", u);
-    /* Berdiri sendiri: buka di tetingkap atas. Dibenam (cth. Google Sites): buka tab baharu,
-       kerana iframe Apps Script tidak boleh menukar halaman Google Sites. */
-    var dibenam = false;
-    try { dibenam = window.parent !== window.top; } catch (err) { dibenam = true; }
-    if (/^https?:/i.test(a.getAttribute("href")) && !a.getAttribute("target")) a.setAttribute("target", dibenam ? "_blank" : "_top");
+    var ke = a.getAttribute("href");
+    /* Halaman Google Sites sendiri dibuka di tetingkap atas; pautan lain di tab baharu jika dibenam */
+    if (/^https?:/i.test(ke) && !a.getAttribute("target")) a.setAttribute("target", !dibenam || (E.sites && ke.indexOf(E.sites) === 0) ? "_top" : "_blank");
   }, true);
 
   var push = history.pushState;

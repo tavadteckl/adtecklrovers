@@ -1,6 +1,9 @@
 (() => {
   "use strict";
   const D = window.HINEX;
+  /* Halaman tinjauan berasingan: Apps Script ?page=tinjauan atau hinex2027/?tinjauan */
+  const SOLO = (window.ROVERS_ENV && window.ROVERS_ENV.page === "tinjauan") || /(^|[?&])tinjauan(=|&|$)/.test(location.search);
+  if (SOLO) document.documentElement.classList.add("solo-tj");
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -95,7 +98,7 @@
       if (on) p.classList.remove("in"), void p.offsetWidth, p.classList.add("in");
     });
     if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
-    document.title = `${tabs.find((t) => t.dataset.tab === id).textContent.trim()} · HINEX CAMP 2027`;
+    document.title = `${SOLO ? "Tinjauan" : tabs.find((t) => t.dataset.tab === id).textContent.trim()} · HINEX CAMP 2027`;
   }
   tabs.forEach((t, i) => {
     t.addEventListener("click", () => { if (location.hash !== "#" + t.dataset.tab) history.pushState(null, "", "#" + t.dataset.tab); show(t.dataset.tab); });
@@ -410,5 +413,9 @@
   }
   window.HINEX_MISSING = missing;
 
-  show(location.hash.slice(1), { scroll: false });
+  if (SOLO) {
+    /* Pautan tab lain membuka laman penuh HINEX CAMP 2027 */
+    $$("[data-tab-link]").forEach((a) => { a.href = "../hinex2027/#" + a.dataset.tabLink; a.removeAttribute("data-tab-link"); });
+    show("pendaftaran", { scroll: false });
+  } else show(location.hash.slice(1), { scroll: false });
 })();

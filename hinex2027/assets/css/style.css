@@ -552,3 +552,9 @@ ul.plain { list-style: none; padding: 0; line-height: 1.8; }
 .tj__benam .tj__load { margin: 0 0 .8rem; font-weight: 700; color: var(--navy); }
 @media (max-width: 820px) { .tj__grid { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .tj__row { grid-template-columns: 1fr; } .tj__cta .btn { width: 100%; } }
+
+/* Halaman tinjauan berasingan (?page=tinjauan): hanya borang tinjauan dipaparkan */
+.solo-tj .tabs, .solo-tj .header__cta, .solo-tj #pendaftaran > .pagehead,
+.solo-tj #pendaftaran > .section > :not(#tinjauan) { display: none !important; }
+.solo-tj #pendaftaran > .section { padding-top: clamp(1.2rem, 3vw, 2rem); }
+.solo-tj .tj { margin-bottom: 0; }

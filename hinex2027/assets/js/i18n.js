@@ -15,6 +15,7 @@
 "Kehidupan Ekspedisi": "Expedition Life",
 "Program": "Programme",
 "Pendaftaran": "Registration",
+"Tinjauan": "Survey",
 "Media": "Media",
 "Penaja": "Sponsors",
 "Soalan Lazim": "FAQ",
