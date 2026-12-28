@@ -41,6 +41,7 @@
           <button role="tab" id="tab-pendaftaran" aria-controls="pendaftaran" data-tab="pendaftaran">Pendaftaran</button>
           <button role="tab" id="tab-media" aria-controls="media" data-tab="media">Media</button>
           <button role="tab" id="tab-penaja" aria-controls="penaja" data-tab="penaja">Penaja</button>
+          <button role="tab" id="tab-muatturun" aria-controls="muatturun" data-tab="muatturun">Muat Turun</button>
           <button role="tab" id="tab-faq" aria-controls="faq" data-tab="faq">Soalan Lazim</button>
           <button role="tab" id="tab-hubungi" aria-controls="hubungi" data-tab="hubungi">Hubungi</button>
           <span class="tabs__ink" aria-hidden="true"></span>
@@ -187,7 +188,6 @@
           <button class="subtab" role="tab" data-sub="anjuran" aria-selected="false">Anjuran</button>
           <button class="subtab" role="tab" data-sub="jk" aria-selected="false">Jawatankuasa</button>
           <button class="subtab" role="tab" data-sub="logo" aria-selected="false">Logo Rasmi</button>
-          <button class="subtab" role="tab" data-sub="kit" aria-selected="false">Kit Informasi</button>
         </div>
 
         <div class="subpanel" data-subpanel="ringkasan">
@@ -216,7 +216,6 @@
                 <div><dt>Majlis Penutupan</dt><dd>KPN</dd></div>
                 <div><dt>Acara Bakti Siswa</dt><dd>YB Ahli Parlimen Seputeh</dd></div>
               </dl>
-              <p class="facts__doc"><span data-link="kertasKerja" data-label="Baca Kertas Kerja"></span></p>
             </aside>
           </div>
         </div>
@@ -286,22 +285,6 @@
           </div>
         </div>
 
-        <div class="subpanel" data-subpanel="kit" hidden>
-          <div class="card cta-card">
-            <div>
-              <h3>Kertas Kerja Program</h3>
-              <p class="muted">Kertas kerja HINEX CAMP Ke-XV (Umum): penganjur, matlamat, objektif, pengisian program, kumpulan sasaran dan yuran.</p>
-            </div>
-            <span data-link="kertasKerja" data-label="Baca Kertas Kerja"></span>
-          </div>
-          <div class="card cta-card">
-            <div>
-              <h3>Kit Informasi &amp; Surat Edaran</h3>
-              <p class="muted">Dokumen rasmi yang mengandungi syarat penyertaan, tentatif dan maklumat logistik.</p>
-            </div>
-            <span data-link="kitInformasi" data-label="Muat turun Kit Informasi"></span>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -485,6 +468,22 @@
         <div class="cta-band">
           <p><b>Berminat menaja?</b> Hubungi urus setia untuk pakej penajaan.</p>
           <a class="btn btn--gold" href="#hubungi" data-tab-link="hubungi">Hubungi Kami</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MUAT TURUN ================= -->
+    <section role="tabpanel" id="muatturun" aria-labelledby="tab-muatturun" class="panel" hidden>
+      <div class="pagehead"><div class="wrap">
+        <p class="eyebrow">Muat Turun</p>
+        <h2>Dokumen Rasmi</h2>
+        <p class="pagehead__lead">Kertas kerja dan lampiran HINEX CAMP 2027 untuk dimuat turun.</p>
+      </div></div>
+      <div class="wrap section">
+        <div class="docs" id="dokumenList"></div>
+        <div class="card mtkongsi" id="mtKongsi" hidden>
+          <p><b>Kongsi ruangan muat turun:</b> <a id="mtPautan" href="#" target="_blank" rel="noopener"></a></p>
+          <button type="button" class="btn btn--line" id="mtSalin">Salin pautan</button>
         </div>
       </div>
     </section>

@@ -50,14 +50,14 @@ function pasang() {
    ?page=admin   -> panel admin
    ?page=hinex   -> laman HINEX CAMP 2027
    (tiada)       -> laman utama */
-const TAJUK = { index: "ADTEC KL Rovers", admin: "Admin · ADTEC KL Rovers", hinex: "HINEX CAMP 2027", tinjauan: "Tinjauan · HINEX CAMP 2027" };
+const TAJUK = { index: "ADTEC KL Rovers", admin: "Admin · ADTEC KL Rovers", hinex: "HINEX CAMP 2027", tinjauan: "Tinjauan · HINEX CAMP 2027", muatturun: "Muat Turun · HINEX CAMP 2027" };
 /* Halaman Google Sites yang membenam Web App ini (pautan dalam laman dibenam menghala ke sini) */
 const SITES = "https://www.adtecklrovers.my";
 
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.format === "json") return json_({ ok: true, data: baca_() });
-  const page = { admin: "admin", hinex: "hinex", hinex2027: "hinex", tinjauan: "tinjauan" }[p.page] || "index";
+  const page = { admin: "admin", hinex: "hinex", hinex2027: "hinex", tinjauan: "tinjauan", muatturun: "muatturun", "muat-turun": "muatturun" }[p.page] || "index";
   return halaman_(page);
 }
 
@@ -89,7 +89,7 @@ function dataLaman_() {
 }
 
 function halaman_(page) {
-  const t = HtmlService.createTemplateFromFile("web/page_" + (page === "tinjauan" ? "hinex" : page));
+  const t = HtmlService.createTemplateFromFile("web/page_" + (page === "tinjauan" || page === "muatturun" ? "hinex" : page));
   /* URL awam tanpa /a/<domain>/ supaya pelawat luar organisasi tidak diminta log masuk */
   const base = ScriptApp.getService().getUrl().replace(/\/a\/(macros\/)?[^/]+\/macros\//, "/macros/");
   t.env = selamat_({ base: base, page: page, sites: SITES });

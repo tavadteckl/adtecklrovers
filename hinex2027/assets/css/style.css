@@ -576,6 +576,32 @@ ul.plain { list-style: none; padding: 0; line-height: 1.8; }
   .annc__ico { width: 40px; height: 40px; font-size: 1.15rem; align-self: start; }
   .annc__cta { grid-column: 1 / -1; min-width: 0; }
 }
-.facts__doc { margin: 1rem 0 0; }
 .matlamat ul { margin: .4rem 0 0; padding-left: 1.2rem; }
 .matlamat h3 + ul li { margin-bottom: .4rem; }
+/* Muat turun dokumen */
+.docs { display: grid; gap: 1rem; }
+.doc { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.doc__ico { font-size: 1.8rem; line-height: 1; }
+.doc__txt { flex: 1 1 260px; }
+.doc__txt h3 { margin: 0 0 .2rem; font-size: 1.05rem; }
+.doc__txt p { margin: 0; }
+.doc__btn { display: flex; gap: .5rem; flex-wrap: wrap; }
+.mtkongsi { margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; }
+.mtkongsi p { margin: 0; overflow-wrap: anywhere; }
+.solo-mt .tabs, .solo-mt .header__cta, .solo-mt #tjAnnc { display: none !important; }
+/* Jawatankuasa kecil */
+.jktable { margin-top: 1rem; }
+.jktable__wrap { overflow-x: auto; }
+.jktable table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.jktable th, .jktable td { text-align: left; padding: .6rem .7rem; border-top: 1px solid var(--line); vertical-align: top; }
+.jktable th { color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; border-top: 0; }
+.jktable td:first-child { color: var(--muted); width: 3rem; }
+.jktable p { margin: .8rem 0 0; }
+.jk__lbl { display: none; }
+@media (max-width: 640px) {
+  .jktable thead { display: none; }
+  .jktable tr { display: grid; grid-template-columns: 2.2rem 1fr; padding: .7rem 0; border-top: 1px solid var(--line); }
+  .jktable td { border: 0; padding: .1rem 0; }
+  .jktable td:first-child { grid-row: span 3; width: auto; }
+  .jk__lbl { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-top: .35rem; }
+}

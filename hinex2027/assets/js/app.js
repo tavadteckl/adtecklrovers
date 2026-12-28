@@ -1,9 +1,12 @@
 (() => {
   "use strict";
   const D = window.HINEX;
-  /* Halaman tinjauan berasingan: Apps Script ?page=tinjauan atau hinex2027/?tinjauan */
-  const SOLO = (window.ROVERS_ENV && window.ROVERS_ENV.page === "tinjauan") || /(^|[?&])tinjauan(=|&|$)/.test(location.search);
+  /* Halaman berasingan: Apps Script ?page=tinjauan / ?page=muatturun, atau hinex2027/?tinjauan / ?muat-turun */
+  const PG = window.ROVERS_ENV && window.ROVERS_ENV.page;
+  const SOLO = PG === "tinjauan" || /(^|[?&])tinjauan(=|&|$)/.test(location.search);
+  const SOLO_MT = !SOLO && (PG === "muatturun" || /(^|[?&])muat-?turun(=|&|$)/.test(location.search));
   if (SOLO) document.documentElement.classList.add("solo-tj");
+  if (SOLO_MT) document.documentElement.classList.add("solo-mt");
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -56,7 +59,7 @@
   });
 
   /* ---------- Pautan borang ---------- */
-  const linkLabels = { daftarMinat: "Borang daftar minat", pendaftaranKontinjen: "Borang rekod kontinjen", pendaftaranPeserta: "Borang pendaftaran peserta", sukarelawan: "Borang sukarelawan", semakStatus: "Pautan semak status", kitInformasi: "Kit informasi (PDF)", kertasKerja: "Kertas kerja program" };
+  const linkLabels = { daftarMinat: "Borang daftar minat", pendaftaranKontinjen: "Borang rekod kontinjen", pendaftaranPeserta: "Borang pendaftaran peserta", sukarelawan: "Borang sukarelawan", semakStatus: "Pautan semak status", kitInformasi: "Kit informasi (PDF)" };
   Object.entries(linkLabels).forEach(([k, l]) => need(l, D.pautan[k]));
   $$("[data-link]").forEach((el) => {
     const url = D.pautan[el.dataset.link];
@@ -98,7 +101,7 @@
       if (on) p.classList.remove("in"), void p.offsetWidth, p.classList.add("in");
     });
     if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
-    document.title = `${SOLO ? "Tinjauan" : tabs.find((t) => t.dataset.tab === id).textContent.trim()} · HINEX CAMP 2027`;
+    document.title = `${SOLO ? "Tinjauan" : SOLO_MT ? "Muat Turun" : tabs.find((t) => t.dataset.tab === id).textContent.trim()} · HINEX CAMP 2027`;
   }
   tabs.forEach((t, i) => {
     t.addEventListener("click", () => { if (location.hash !== "#" + t.dataset.tab) history.pushState(null, "", "#" + t.dataset.tab); show(t.dataset.tab); });
@@ -161,6 +164,18 @@
   const closed = has(D.tarikhTutupDaftar) && Date.now() > parseDate(D.tarikhTutupDaftar).getTime() + 864e5;
   reg.innerHTML = closed ? '<span class="dot dot--red"></span>Ditutup' : open ? '<span class="dot dot--green"></span>Dibuka' : '<span class="dot"></span>Belum dibuka';
 
+  /* Salin pautan ke papan keratan, dengan cara lama sebagai sandaran */
+  function salin(teks, mesej) {
+    const ok = () => toast(mesej);
+    const lama = () => {
+      const t = document.createElement("textarea"); t.value = teks; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      let jaya = false; try { jaya = document.execCommand("copy"); } catch (e) { /* tiada */ }
+      t.remove(); jaya ? ok() : toast(teks);
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(teks).then(ok, lama); else lama();
+  }
+
   /* ---------- Tinjauan jangkaan penyertaan (Google Form) ---------- */
   const T = D.tinjauan;
   if (T && has(D.pautan.daftarMinat)) {
@@ -216,17 +231,8 @@
     if (!SOLO) {
       const kongsi = T.pautanKongsi || D.pautan.daftarMinat;
       const pa = $("#tjPautan"); pa.href = kongsi; pa.textContent = kongsi.replace(/^https?:\/\//, "");
-      $("#tjSalin").addEventListener("click", () => {
-        const ok = () => toast("Pautan tinjauan disalin");
-        const lama = () => {
-          const t = document.createElement("textarea"); t.value = kongsi; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
-          document.body.appendChild(t); t.select();
-          let jaya = false; try { jaya = document.execCommand("copy"); } catch (e) { /* tiada */ }
-          t.remove(); jaya ? ok() : toast(kongsi);
-        };
-        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(kongsi).then(ok, lama); else lama();
-      });
-      $("#tjAnnc").hidden = false;
+      $("#tjSalin").addEventListener("click", () => salin(kongsi, "Pautan tinjauan disalin"));
+      if (!SOLO_MT) $("#tjAnnc").hidden = false;
     }
   }
 
@@ -246,9 +252,36 @@
   const initials = (n) => n.split(/\s+/).filter((w) => /^[A-Za-z]/.test(w) && !/^(bin|binti|bt|b|a\/l|a\/p)$/i.test(w)).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
   $("#jawatankuasa").innerHTML = has(D.jawatankuasa)
     ? D.jawatankuasa.map((p, i) => `
-      <div class="person${i === 0 ? " person--lead" : ""}"><span class="avatar">${esc(initials(p.nama) || "•")}</span>
-        <div><p class="person__role">${esc(p.jawatan)}</p><h3>${esc(p.nama)}</h3></div></div>`).join("")
+      <div class="person"><span class="avatar">${esc(initials(p.nama) || "•")}</span>
+        <div><p class="person__role">${esc(p.jawatan)}</p><h3>${esc(p.nama)}</h3>${p.pengakap ? `<p class="muted">${esc(p.pengakap)}</p>` : ""}</div></div>`).join("")
     : empty("Senarai jawatankuasa penganjur akan diumumkan.");
+  if (has(D.jkKecil)) $("#jawatankuasa").insertAdjacentHTML("afterend", `
+    <div class="jktable card"><h3>Jawatankuasa Kecil</h3>
+      <div class="jktable__wrap"><table>
+        <thead><tr><th>Bil.</th><th>Jawatankuasa</th><th>Pengerusi</th><th>Timbalan Pengerusi</th></tr></thead>
+        <tbody>${D.jkKecil.map((r, i) => `<tr><td>${i + 9}</td><td><b>${esc(r[0])}</b></td><td><span class="jk__lbl">Pengerusi</span>${esc(r[1])}</td><td><span class="jk__lbl">Timbalan Pengerusi</span>${esc(r[2])}</td></tr>`).join("")}</tbody>
+      </table></div>
+      ${D.jkAhli ? `<p class="muted">Ahli setiap jawatankuasa kecil: <span>${esc(D.jkAhli)}</span>.</p>` : ""}
+    </div>`);
+
+  /* ---------- Muat turun dokumen ---------- */
+  const MT = D.muatTurun || {};
+  $("#dokumenList").innerHTML = has(MT.dokumen)
+    ? MT.dokumen.map((d) => `
+      <article class="card doc">
+        <span class="doc__ico" aria-hidden="true">📄</span>
+        <div class="doc__txt"><h3>${esc(d.nama)}</h3><p class="muted">${esc(d.ket || "")}${d.jenis ? ` · ${esc(d.jenis)}` : ""}</p></div>
+        <div class="doc__btn">
+          ${d.lihat ? `<a class="btn btn--line" href="${esc(d.lihat)}" target="_blank" rel="noopener">Lihat</a>` : ""}
+          ${d.muatTurun ? `<a class="btn btn--navy" href="${esc(d.muatTurun)}" target="_blank" rel="noopener" download>Muat Turun</a>` : ""}
+        </div>
+      </article>`).join("")
+    : empty("Dokumen akan dimuat naik.");
+  if (MT.pautanKongsi) {
+    const pa = $("#mtPautan"); pa.href = MT.pautanKongsi; pa.textContent = MT.pautanKongsi.replace(/^https?:\/\//, "");
+    $("#mtSalin").addEventListener("click", () => salin(MT.pautanKongsi, "Pautan muat turun disalin"));
+    $("#mtKongsi").hidden = false;
+  }
 
   /* ---------- Logo ---------- */
   $("#logoSlot").innerHTML = has(D.logo) ? `<img src="${esc(D.logo)}" alt="Logo rasmi HINEX CAMP 2027" />` : `<div class="logo-pending">Logo rasmi belum dimuat naik</div>`;
@@ -428,9 +461,9 @@
   }
   window.HINEX_MISSING = missing;
 
-  if (SOLO) {
+  if (SOLO || SOLO_MT) {
     /* Pautan tab lain membuka laman penuh HINEX CAMP 2027 */
     $$("[data-tab-link]").forEach((a) => { a.href = "../hinex2027/#" + a.dataset.tabLink; a.removeAttribute("data-tab-link"); });
-    show("pendaftaran", { scroll: false });
+    show(SOLO ? "pendaftaran" : "muatturun", { scroll: false });
   } else show(location.hash.slice(1), { scroll: false });
 })();

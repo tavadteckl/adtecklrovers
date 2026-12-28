@@ -42,7 +42,6 @@ window.HINEX = {
     sukarelawan: null,        // permohonan urus setia / sukarelawan
     semakStatus: null,
     kitInformasi: null,       // PDF kit informasi / surat edaran
-    kertasKerja: "https://docs.google.com/document/d/1KF_i8mwdEdu8kAWMdGQhQXcCWQO3otm3R5aiPh-aLjs/view",   // Kertas Kerja HINEX CAMP Ke-XV (Umum)
     maklumBalas: null,
   },
 
@@ -55,6 +54,23 @@ window.HINEX = {
     borang: "https://docs.google.com/forms/d/e/1FAIpQLSff_9b65DRQbdllk_3GrVSc32avi18e7zxA9Bz_xMhvtewkJg/viewform",
     medan: { daerah: "entry.198544715", pemimpin: "entry.1928330956", ahli: "entry.625286103" },
     daerah: ["UniMAP", "KUIPs", "PTSS", "UUM", "POLIMAS", "UniSHAMS", "PTSB", "PBU", "USM", "UiTM TAPAH", "PSAS", "UPSI", "UIAM GOMBAK", "UTM KL", "UM", "PSA", "PBS", "ADTEC KUALA LUMPUR", "UPM SERDANG", "UKM", "UIS", "INTI IU", "KKTM REMBAU", "PPD", "PMM", "UTHM", "PTSN", "UTM JB", "PMS", "UIAM KUANTAN", "POLISAS", "TATiUC", "KKTM KEMAMAN", "UMT", "UniSZA GONG BADAK", "UniSZA BESUT", "UiTM MACHANG", "PKB", "UMK", "PMU"],
+  },
+
+  // ---------- Muat turun (tab "Muat Turun" dan halaman /hinex2027/muat-turun) ----------
+  // Untuk fail baharu di Google Drive, guna "Urus versi" supaya pautan kekal sama.
+  muatTurun: {
+    pautanKongsi: "https://www.adtecklrovers.my/hinex2027/muat-turun",
+    dokumen: [
+      { nama: "Kertas Kerja HINEX CAMP Ke-XV KSM 2027", ket: "Kertas kerja program (umum)", jenis: "PDF",
+        lihat: "https://docs.google.com/document/d/1KF_i8mwdEdu8kAWMdGQhQXcCWQO3otm3R5aiPh-aLjs/view",
+        muatTurun: "https://docs.google.com/document/d/1KF_i8mwdEdu8kAWMdGQhQXcCWQO3otm3R5aiPh-aLjs/export?format=pdf" },
+      { nama: "Lampiran A: Jawatankuasa Pelaksana", ket: "JK Pelaksana HCXV v28.12.2026", jenis: "PDF",
+        lihat: "https://drive.google.com/file/d/13ZaMxCPcdH_ZSs52PWNJ38mlzeBn9i-W/view",
+        muatTurun: "https://drive.google.com/uc?export=download&id=13ZaMxCPcdH_ZSs52PWNJ38mlzeBn9i-W" },
+      { nama: "Lampiran B: Tentatif Program", ket: "Tentatif Program HCXV v28.12.2026", jenis: "PDF",
+        lihat: "https://drive.google.com/file/d/1CfdTGB6hxx3lX29o9VCXEk7ri1ot9bjg/view",
+        muatTurun: "https://drive.google.com/uc?export=download&id=1CfdTGB6hxx3lX29o9VCXEk7ri1ot9bjg" },
+    ],
   },
 
   // ---------- Hubungan ----------
@@ -88,8 +104,39 @@ window.HINEX = {
   ],
 
   // ---------- Organisasi ----------
-  // [{ jawatan: "Pengarah Program", nama: "" }]
-  jawatankuasa: [],
+  // Sumber: Lampiran A, JK Pelaksana HCXV v28.12.2026
+  jawatankuasa: [
+    { jawatan: "Penasihat", nama: "Lt. Kol. Bersekutu (PA) Ts. Hj. Mohd Raris bin Mohamed Yusof", pengakap: "Yang Dipertua Majlis Pengakap Daerah" },
+    { jawatan: "Penasihat", nama: "Ts. Hj. Wan Shaiful Hasrizam bin Wan Muda", pengakap: "Naib Yang Dipertua Majlis Pengakap Daerah" },
+    { jawatan: "Pengerusi Program", nama: "Ts. Dr. Mohamad Asrofi bin Muslim", pengakap: "Pengerusi Majlis Pengakap Daerah" },
+    { jawatan: "Timbalan Pengerusi Program (I)", nama: "Ts. Abdul Shokor bin Abd Talib", pengakap: "Naib Pengerusi Majlis Pengakap Daerah" },
+    { jawatan: "Timbalan Pengerusi Program (II)", nama: "Pn. Nur Adlina binti Saary", pengakap: "Naib Pengerusi Majlis Pengakap Daerah" },
+    { jawatan: "Setiausaha Program / Ketua Perkhemahan", nama: "Ts. Dr. Affendy Zabkha bin Mohamad Zain", pengakap: "Pesuruhjaya Pengakap Daerah" },
+    { jawatan: "Penolong Setiausaha Program / Timbalan Ketua Perkhemahan", nama: "Pn. Juselin Anak Barit", pengakap: "Penolong Pesuruhjaya Pengakap Daerah" },
+    { jawatan: "Bendahari Program", nama: "Pn. Umi Selamah binti Abd Rashid", pengakap: "Bendahari Kehormat Majlis Pengakap Daerah" },
+  ],
+  // Jawatankuasa kecil: [nama, pengerusi, timbalan pengerusi]. Ahli: Kelana (Ahli Kelanasiswa SPKD & SPKN).
+  jkAhli: "Ahli Kelanasiswa SPKD & SPKN",
+  jkKecil: [
+    ["Jawatankuasa Urusetia & Pendaftaran", "Pn. Nur Adlina binti Saary", "Pn. Hairunisak binti Mohamed"],
+    ["Jawatankuasa Penajaan & Promosi", "Ts. Abdul Shokor bin Abd Talib", "Ts. Dr. Affendy Zabkha bin Mohamad Zain"],
+    ["Jawatankuasa Sambutan & Kebajikan", "En. Fauzi Naim bin Keria", "En. Muhammad Sayuti bin Mat Salleh"],
+    ["Jawatankuasa Protokol & Majlis", "Pn. Norishidah binti Dahlan", "Ts. Asmawati binti Said"],
+    ["Jawatankuasa Pengangkutan & Peralatan Aktiviti", "En. Muhamad Zamin bin Dzulkifli", "En. Muhamad Jasni bin Aziz"],
+    ["Jawatankuasa Prasarana & Logistik", "En. Wan Andro Faizan bin Wan Mahmood", "En. Mohamad Amirul Tahfiz bin Mohd Abdul Aziz"],
+    ["Jawatankuasa Keselamatan & Kesihatan", "En. Mohd Syifauddin bin Asmat", "En. Hasnul Azrain bin Ariffin"],
+    ["Jawatankuasa Makanan & Jamuan", "Pn. Nor Rasyidah binti Md Saleh@Abu Bakar", "Pn. Umi Selamah Binti Abd Rashid"],
+    ["Jawatankuasa Cenderahati & Sijil", "Pn. Hasnah binti Patang Nagari", "Pn. Juselin Anak Barit"],
+    ["Jawatankuasa Teknikal & Komunikasi", "En. Mohd Noor bin Pun", "Pn. Siti Hadijah binti Mohammad"],
+    ["Jawatankuasa Ruang & Bekalan", "En. Mohamad Sufian bin Ngah Mat Noh", "En. Nur Syahirunniza bin Nur Dzainuddin"],
+    ["Jawatankuasa Aktiviti Youth Forum", "Pn. Salamiyah binti Ismail", "Pn. Nur Syazwiena binti Azhar"],
+    ["Jawatankuasa Aktiviti Kemahiran Teknologi & Pameran", "En. Mohd Fadli bin Mohd Tahir", "En. Afdiman bin Anuar"],
+    ["Jawatankuasa Aktiviti Juadah Silang Budaya", "En. Iskandar Zulkanain bin Senin", "Pn. Siti Wan Zunita Binti Wan Mohd"],
+    ["Jawatankuasa Aktiviti Ekspedisi Siswa", "En. Muhammad Yazli bin Yaakub", "-"],
+    ["Jawatankuasa Aktiviti Bakti Siswa", "Pn. Ainon binti Musa", "Pn. Noorazlinah binti Abu Bakar"],
+    ["Jawatankuasa Aktiviti Town Hall", "En. Shamsiemon bin Mukhtar", "En. Harisfadzilah bin Hashim"],
+    ["Jawatankuasa Aktiviti Malam Pengakap Silang Budaya", "Pn. Anis Marhainy binti Mohd", "En. Ahmad Syamim bin Mohamad Rozali"],
+  ],
 
   // ---------- Penaja ----------
   // [{ nama: "", peringkat: "Platinum|Emas|Perak|Rakan", logo: "", url: "" }]

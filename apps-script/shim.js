@@ -18,12 +18,13 @@
     var p = path[0].replace(/^(\.\.?\/)+/, "").replace(/\/?index\.html$/i, "").replace(/\/$/, "");
     var hash = parts[1] ? "#" + parts[1] : "";
     var tinjauan = /(^|&)tinjauan(=|&|$)/.test(path[1] || "") || hash === "#tinjauan";
+    var muat = /(^|&)muat-?turun(=|&|$)/.test(path[1] || "");
     /* Dalam Google Sites: buka halaman Sites yang sepadan (hinex2027, hinex2027/tinjauan, index) */
     if (dibenam && E.sites) {
-      if (/^hinex2027$/i.test(p)) return E.sites + "/hinex2027" + (tinjauan ? "/tinjauan" : "");
+      if (/^hinex2027$/i.test(p)) return E.sites + "/hinex2027" + (tinjauan ? "/tinjauan" : muat ? "/muat-turun" : "");
       if ((p === "" || p === "..") && !hash) return E.sites + "/";
     }
-    if (/^hinex2027$/i.test(p)) return base + "?page=" + (tinjauan ? "tinjauan" : "hinex") + (tinjauan ? "" : hash);
+    if (/^hinex2027$/i.test(p)) return base + "?page=" + (tinjauan ? "tinjauan" : muat ? "muatturun" : "hinex") + (tinjauan || muat ? "" : hash);
     if (/^admin(\.html)?$/i.test(p)) return base + "?page=admin";
     if (p === "" || p === "..") return base + hash;
     return null;
