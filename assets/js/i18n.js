@@ -7,7 +7,7 @@
   const EN = {
 "Langkau ke kandungan": "Skip to content",
 "Kelanasiswa Malaysia · Persekutuan Pengakap Malaysia · Reg. M-017": "Kelanasiswa Malaysia · Scouts Association of Malaysia · Reg. M-017",
-"HINEX 2027": "HINEX 2027",
+"HINEX CAMP 2027": "HINEX CAMP 2027",
 "Cari dalam laman": "Search the site",
 "Menu": "Menu",
 "Utama": "Home",

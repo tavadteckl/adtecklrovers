@@ -10,7 +10,7 @@ Laman web rasmi **Kelanasiswa Malaysia ADTEC KL** (ADTEC KL Rovers), dibina semu
 - `assets/js/config.js`: URL Web App Apps Script. Jika kosong, laman menggunakan `data/site.json` sahaja.
 - `assets/js/boot.js`: memuatkan data (Google Sheets dahulu, kemudian site.json) dan menjalankan `app.js`.
 - `apps-script/`: backend Google Apps Script (projek clasp) yang terikat pada Google Sheet pangkalan data. Rujuk [apps-script/PANDUAN-ADMIN.md](apps-script/PANDUAN-ADMIN.md).
-- `hinex2027/`: laman HINEX 2027.
+- `hinex2027/`: laman HINEX CAMP 2027.
 - `assets/img/`: letakkan logo rasmi di sini (`logo-pengakap-laut.png`, `logo-pengakap-udara.png`).
 
 ## Paparan

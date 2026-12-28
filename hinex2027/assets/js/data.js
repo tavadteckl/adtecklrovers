@@ -1,5 +1,5 @@
 /*
- * HINEX 2027 — DATA LAMAN
+ * HINEX CAMP 2027 — DATA LAMAN
  * ------------------------------------------------------------------
  * Semua maklumat acara diisi DI SINI SAHAJA. Nilai `null` atau senarai
  * kosong akan dipaparkan sebagai "Akan diumumkan" di laman.
@@ -8,7 +8,7 @@
  */
 window.HINEX = {
   // ---------- Identiti ----------
-  singkatan: "HINEX 2027",
+  singkatan: "HINEX CAMP 2027",
   // Sumber: "Butiran Program" HINEX CAMP Ke-XV (penganjur, Dis 2026)
   namaProgram: "HINEX CAMP KE-XV KELANASISWA MALAYSIA @ADTEC KL 2027",
   namaPenuh: "Higher Institution Expedition Camp",
@@ -51,7 +51,7 @@ window.HINEX = {
   pegawaiPerhubungan: "Dr Fen",
   alamat: ["Bahagian Pengurusan Pelajar", "ADTEC JTM KL", "Jalan Kuchai Lama", "58200 Kuala Lumpur"],
   whatsapp: "60193538585",  // nombor WhatsApp (format antarabangsa, tanpa + atau sengkang)
-  whatsappTeks: "Salam, saya ingin bertanya tentang HINEX 2027",
+  whatsappTeks: "Salam, saya ingin bertanya tentang HINEX CAMP 2027",
   // URL Web App Apps Script untuk borang aduan & maklum balas (dihantar ke e-mel di atas)
   backend: "https://script.google.com/macros/s/AKfycbxyFrYod7Zf-ed-w4HoevAYWAtC5ea1ZCJk5rO0hU7udqhhJy95lVRmbhz5JUwMHq498A/exec",
   mediaSosial: [],          // [{ nama: "Instagram", url: "https://..." }]
@@ -91,7 +91,7 @@ window.HINEX = {
   // ---------- Soalan lazim ----------
   // Soalan sahaja disediakan; jawapan `null` dipaparkan sebagai "Jawapan akan dikemas kini".
   faq: [
-    { s: "Siapakah yang layak menyertai HINEX 2027?", j: null },
+    { s: "Siapakah yang layak menyertai HINEX CAMP 2027?", j: null },
     { s: "Bilakah tarikh tutup pendaftaran?", j: null },
     { s: "Berapakah yuran penyertaan dan apa yang termasuk?", j: "Peserta dalam negara: RM150 seorang, termasuk makan, kit dan sebagainya. Yuran peserta luar negara belum dimuktamadkan." },
     { s: "Bagaimanakah cara membuat pendaftaran secara berkumpulan (kontinjen)?", j: null },

@@ -48,9 +48,9 @@ function pasang() {
 /* Laman awam, admin dan HINEX dihidangkan terus oleh Web App ini (HtmlService).
    ?format=json  -> data laman dalam JSON (untuk salinan GitHub Pages)
    ?page=admin   -> panel admin
-   ?page=hinex   -> laman HINEX 2027
+   ?page=hinex   -> laman HINEX CAMP 2027
    (tiada)       -> laman utama */
-const TAJUK = { index: "ADTEC KL Rovers", admin: "Admin · ADTEC KL Rovers", hinex: "HINEX 2027" };
+const TAJUK = { index: "ADTEC KL Rovers", admin: "Admin · ADTEC KL Rovers", hinex: "HINEX CAMP 2027" };
 
 function doGet(e) {
   const p = (e && e.parameter) || {};
@@ -116,7 +116,7 @@ function doPost(e) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Borang aduan & maklum balas HINEX 2027 (awam, tanpa kata laluan).
+/* Borang aduan & maklum balas HINEX CAMP 2027 (awam, tanpa kata laluan).
    Dipanggil melalui google.script.run (laman Apps Script) atau doPost (GitHub Pages).
    Perlu kebenaran script.send_mail: pemilik skrip jalankan mana-mana fungsi sekali di editor. */
 const EMEL_URUS_SETIA_HINEX = "adtecklrovers@gmail.com";
@@ -147,12 +147,12 @@ function maklumBalas(req) {
   const masa = Utilities.formatDate(new Date(), "Asia/Kuala_Lumpur", "d/M/yyyy HH:mm");
   const badan = [
     "Jenis   : " + v.jenis, "Nama    : " + v.nama, "E-mel   : " + v.emel,
-    "Telefon : " + (v.telefon || "-"), "Masa    : " + masa, "", v.mesej, "", "--", "Dihantar melalui borang laman HINEX 2027" + (v.halaman ? " (" + v.halaman + ")" : "")
+    "Telefon : " + (v.telefon || "-"), "Masa    : " + masa, "", v.mesej, "", "--", "Dihantar melalui borang laman HINEX CAMP 2027" + (v.halaman ? " (" + v.halaman + ")" : "")
   ].join("\n");
   try {
     MailApp.sendEmail({
-      to: EMEL_URUS_SETIA_HINEX, replyTo: v.emel, name: "Laman HINEX 2027",
-      subject: "[HINEX 2027] " + v.jenis + " – " + v.nama, body: badan
+      to: EMEL_URUS_SETIA_HINEX, replyTo: v.emel, name: "Laman HINEX CAMP 2027",
+      subject: "[HINEX CAMP 2027] " + v.jenis + " – " + v.nama, body: badan
     });
   } catch (err) {
     return { ok: false, ralat: "E-mel tidak dapat dihantar: " + (err && err.message || err) };

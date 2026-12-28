@@ -1,4 +1,4 @@
-/* Pilihan bahasa laman HINEX 2027 (enjin sama seperti assets/js/i18n.js portal utama; kamus berbeza).
+/* Pilihan bahasa laman HINEX CAMP 2027 (enjin sama seperti assets/js/i18n.js portal utama; kamus berbeza).
    Lirik lagu tema (.lirik__cols) sengaja tidak diterjemah.
    Teks dalam HTML ialah Bahasa Melayu; fail ini menterjemah nod teks dan atribut
    yang sepadan dengan kamus EN di bawah, termasuk kandungan yang dijana oleh app.js.
@@ -8,7 +8,7 @@
   const EN = {
 "Langkau ke kandungan": "Skip to content",
 "Ekspedisi & Perkhemahan Kebangsaan Institusi Pengajian Tinggi": "National Higher Education Institutions Expedition & Camp",
-"Camp Ke-XV · ADTEC KL": "15th Camp · ADTEC KL",
+"Kali Ke-XV · ADTEC KL": "15th Edition · ADTEC KL",
 "Daftar": "Register",
 "Utama": "Home",
 "Mengenai": "About",
@@ -45,7 +45,7 @@
 "Lagu Tema: “Jom Teamwork, Together”": "Theme Song: “Jom Teamwork, Together”",
 "Tonton di YouTube ↗": "Watch on YouTube ↗",
 "Idea & Lirik: DrFen · Susunan Lirik: Lynn": "Idea & Lyrics: DrFen · Lyric arrangement: Lynn",
-"Tentang HINEX 2027": "About HINEX 2027",
+"Tentang HINEX CAMP 2027": "About HINEX CAMP 2027",
 "Latar belakang program, penganjur dan identiti rasmi.": "Programme background, organisers and official identity.",
 "Ringkasan": "Overview",
 "Objektif & Matlamat": "Objectives & Goals",
@@ -98,7 +98,7 @@
 "Agensi Kerajaan": "Government agencies",
 "Komuniti Setempat": "Local community",
 "Senarai jawatankuasa penganjur akan diumumkan.": "The organising committee list will be announced.",
-"Logo Rasmi HINEX 2027": "HINEX 2027 Official Logo",
+"Logo Rasmi HINEX CAMP 2027": "HINEX CAMP 2027 Official Logo",
 "Maksud logo akan diterangkan di sini.": "The meaning of the logo will be explained here.",
 "Kit Informasi & Surat Edaran": "Information Kit & Circulars",
 "Dokumen rasmi yang mengandungi syarat penyertaan, tentatif dan maklumat logistik.": "Official documents containing participation requirements, tentative schedule and logistics information.",
@@ -167,7 +167,7 @@
 "Penghalau serangga": "Insect repellent",
 "Pelindung matahari": "Sunscreen",
 "Kit kebersihan diri": "Personal hygiene kit",
-"Sertai HINEX 2027": "Join HINEX 2027",
+"Sertai HINEX CAMP 2027": "Join HINEX CAMP 2027",
 "Ikuti langkah di bawah. Pautan borang akan diaktifkan apabila pendaftaran dibuka.": "Follow the steps below. Form links will be activated when registration opens.",
 "Tarikh tutup pendaftaran": "Registration closing date",
 "Akan diumumkan": "To be announced",
@@ -203,7 +203,7 @@
 "Lagu Tema HINEX CAMP XV: Jom Teamwork, Together": "HINEX CAMP XV Theme Song: Jom Teamwork, Together",
 "Galeri foto akan dikemas kini semasa dan selepas program.": "The photo gallery will be updated during and after the programme.",
 "Rakan & Penaja": "Partners & Sponsors",
-"Penghargaan kepada organisasi yang menyokong HINEX 2027.": "With thanks to the organisations supporting HINEX 2027.",
+"Penghargaan kepada organisasi yang menyokong HINEX CAMP 2027.": "With thanks to the organisations supporting HINEX CAMP 2027.",
 "Platinum": "Platinum",
 "Slot penaja": "Sponsor slot",
 "Emas": "Gold",
@@ -217,7 +217,7 @@
 "Ada soalan?": "Got questions?",
 "Taip kata kunci untuk mencari jawapan dengan pantas.": "Type a keyword to find answers quickly.",
 "Cari soalan": "Search questions",
-"Siapakah yang layak menyertai HINEX 2027?": "Who is eligible to join HINEX 2027?",
+"Siapakah yang layak menyertai HINEX CAMP 2027?": "Who is eligible to join HINEX CAMP 2027?",
 "Jawapan akan dikemas kini oleh urus setia.": "The answer will be updated by the secretariat.",
 "Bilakah tarikh tutup pendaftaran?": "When does registration close?",
 "Berapakah yuran penyertaan dan apa yang termasuk?": "How much is the fee and what does it include?",
@@ -229,7 +229,7 @@
 "Bolehkah pelawat harian hadir?": "Can day visitors attend?",
 "Siapakah yang perlu dihubungi jika ada pertanyaan?": "Who should I contact with questions?",
 "Tiada soalan sepadan. Cuba kata kunci lain atau hubungi urus setia.": "No matching questions. Try another keyword or contact the secretariat.",
-"Urus Setia HINEX 2027": "HINEX 2027 Secretariat",
+"Urus Setia HINEX CAMP 2027": "HINEX CAMP 2027 Secretariat",
 "Pertanyaan, maklum balas atau aduan.": "Enquiries, feedback or complaints.",
 "Saluran Rasmi": "Official Channels",
 "E-mel": "Email",
@@ -267,9 +267,9 @@
 "Navigasi utama": "Main navigation",
 "Bahagian laman": "Site sections",
 "Pautan belum tersedia": "Link not yet available",
-"Peta lokasi HINEX 2027": "HINEX 2027 location map",
+"Peta lokasi HINEX CAMP 2027": "HINEX CAMP 2027 location map",
 "Cari… (cth: yuran, pengangkutan)": "Search… (e.g. fee, transport)",
-"Logo rasmi HINEX 2027": "HINEX 2027 official logo",
+"Logo rasmi HINEX CAMP 2027": "HINEX CAMP 2027 official logo",
 "Pilih bahasa": "Choose language",
 "Kembali ke portal ADTEC KL Rovers": "Back to the ADTEC KL Rovers portal"
 };
@@ -284,7 +284,7 @@
     [/^Dalam (.+)$/, (_, x) => `In ${t1(x)}`],
     [/^⏱ (\d+) min baca$/, "⏱ $1 min read"],
     [/^Tiada hasil untuk “(.*)”\. Cuba kata kunci lain\.$/, "No results for “$1”. Try another keyword."],
-    [/^(.+) · HINEX 2027$/, (_, x) => `${t1(x)} · HINEX 2027`],
+    [/^(.+) · HINEX CAMP 2027$/, (_, x) => `${t1(x)} · HINEX CAMP 2027`],
     [/^Belum diisi: (.+)$/, (_, x) => `Not yet filled: ${t1(x)}`],
     [/^(\d{1,2}) (Januari|Februari|Mac|April|Mei|Jun|Julai|Ogos|September|Oktober|November|Disember) (\d{4})$/, (_, d, m, y) => `${d} ${BULAN[m]} ${y}`],
     [/^(Januari|Februari|Mac|April|Mei|Jun|Julai|Ogos|September|Oktober|November|Disember) (\d{4})$/, (_, m, y) => `${BULAN[m]} ${y}`]
@@ -351,13 +351,13 @@
 
   const meta = document.querySelector('meta[name="description"]');
   const metaMs = meta && meta.content;
-  const META_EN = "Official HINEX 2027 site: programme information, registration, preparation and FAQ for the higher education institutions expedition and camp.";
+  const META_EN = "Official HINEX CAMP 2027 site: programme information, registration, preparation and FAQ for the higher education institutions expedition and camp.";
 
   function apply() {
     busy = true;
     document.documentElement.lang = lang === "en" ? "en" : "ms";
     walk(document.body);
-    const tt = lang === "en" ? tr(document.title) : (REV[document.title.replace(/ · HINEX 2027$/, "")] ? REV[document.title.replace(/ · HINEX 2027$/, "")] + " · HINEX 2027" : null);
+    const tt = lang === "en" ? tr(document.title) : (REV[document.title.replace(/ · HINEX CAMP 2027$/, "")] ? REV[document.title.replace(/ · HINEX CAMP 2027$/, "")] + " · HINEX CAMP 2027" : null);
     if (tt) document.title = tt;
     if (meta) meta.content = lang === "en" ? META_EN : metaMs;
     document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
