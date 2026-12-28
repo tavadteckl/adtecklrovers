@@ -56,7 +56,7 @@
   });
 
   /* ---------- Pautan borang ---------- */
-  const linkLabels = { daftarMinat: "Borang daftar minat", pendaftaranKontinjen: "Borang rekod kontinjen", pendaftaranPeserta: "Borang pendaftaran peserta", sukarelawan: "Borang sukarelawan", semakStatus: "Pautan semak status", kitInformasi: "Kit informasi (PDF)" };
+  const linkLabels = { daftarMinat: "Borang daftar minat", pendaftaranKontinjen: "Borang rekod kontinjen", pendaftaranPeserta: "Borang pendaftaran peserta", sukarelawan: "Borang sukarelawan", semakStatus: "Pautan semak status", kitInformasi: "Kit informasi (PDF)", kertasKerja: "Kertas kerja program" };
   Object.entries(linkLabels).forEach(([k, l]) => need(l, D.pautan[k]));
   $$("[data-link]").forEach((el) => {
     const url = D.pautan[el.dataset.link];

@@ -576,3 +576,6 @@ ul.plain { list-style: none; padding: 0; line-height: 1.8; }
   .annc__ico { width: 40px; height: 40px; font-size: 1.15rem; align-self: start; }
   .annc__cta { grid-column: 1 / -1; min-width: 0; }
 }
+.facts__doc { margin: 1rem 0 0; }
+.matlamat ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+.matlamat h3 + ul li { margin-bottom: .4rem; }

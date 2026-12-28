@@ -9,8 +9,8 @@
 window.HINEX = {
   // ---------- Identiti ----------
   singkatan: "HINEX CAMP 2027",
-  // Sumber: "Butiran Program" HINEX CAMP Ke-XV (penganjur, Dis 2026)
-  namaProgram: "HINEX CAMP KE-XV KELANASISWA MALAYSIA @ADTEC KL 2027",
+  // Sumber: Kertas Kerja HINEX CAMP Ke-XV KSM 2027 (Umum), Bil. 70 – D22/2026 (pautan.kertasKerja)
+  namaProgram: "HINEX CAMP KE-XV KELANASISWA MALAYSIA @ADTEC JTM KAMPUS KUALA LUMPUR 2027",
   namaPenuh: "Higher Institution Expedition Camp",
   edisi: "HINEX CAMP Ke-XV",              // cth. "Edisi ke-1" — jika ini bukan edisi pertama
   tema: "Jom Teamwork, Together",
@@ -22,7 +22,7 @@ window.HINEX = {
   tarikhMula: "2027-04-22",   // Khamis
   tarikhTamat: "2027-04-25",  // Ahad
   tarikhTutupDaftar: null,  // format "2027-MM-DD"
-  lokasi: "ADTEC JTM Kampus Kuala Lumpur",             // nama tapak perkhemahan / kawasan ekspedisi
+  lokasi: "ADTEC JTM Kampus Kuala Lumpur dan sekitarnya",             // nama tapak perkhemahan / kawasan ekspedisi
   negeri: "Wilayah Persekutuan Kuala Lumpur",
   petaEmbed: "https://maps.google.com/maps?q=ADTEC%20JTM%20Kampus%20Kuala%20Lumpur&output=embed", // URL "embed" Google Maps
 
@@ -30,7 +30,7 @@ window.HINEX = {
   sasaranPeserta: 360,       // 60 kontinjen × 6 orang (1 pemimpin + 5 kelana)
   kelayakan: [],            // ["Ahli Kelanasiswa berdaftar di IPT", ...]
   yuran: [
-    { kategori: "Peserta dalam negara", amaun: "RM150 / pax", nota: "Termasuk makan, kit dan sebagainya" },
+    { kategori: "Peserta dalam negara", amaun: "RM150 / pax", nota: "Meliputi kit peserta, makan minum, sijil dan sebagainya" },
     { kategori: "Peserta luar negara", amaun: "Belum dimuktamadkan", nota: "" },
   ],
 
@@ -42,6 +42,7 @@ window.HINEX = {
     sukarelawan: null,        // permohonan urus setia / sukarelawan
     semakStatus: null,
     kitInformasi: null,       // PDF kit informasi / surat edaran
+    kertasKerja: "https://docs.google.com/document/d/1KF_i8mwdEdu8kAWMdGQhQXcCWQO3otm3R5aiPh-aLjs/view",   // Kertas Kerja HINEX CAMP Ke-XV (Umum)
     maklumBalas: null,
   },
 
@@ -79,11 +80,11 @@ window.HINEX = {
   modul: [
     { ico: "🗣️", nama: "Youth Forum", sah: true, ket: ["Melibatkan peserta dalam dan luar negara secara hibrid"] },
     { ico: "🛠️", nama: "Kemahiran Teknologi \"Berani Mencuba\" & Pameran", sah: true, ket: ["Melibatkan 7 kursus dalam ADTEC JTM Kampus KL dan termasuk kursus pengendalian drone", "Melibatkan agensi kerajaan berkaitan"] },
-    { ico: "🏛️", nama: "Town Hall: Santai Bersama Kepimpinan Pengakap Malaysia \"Jom Teamwork Together\"", sah: true, ket: ["Sembang bersama Kepimpinan PPM, KSM & Alumni KSM"] },
+    { ico: "🏛️", nama: "Town Hall: Santai Bersama Kepimpinan Pengakap Malaysia \"Jom Teamwork Together\"", sah: true, ket: ["Bicara bersama Tokoh Kepimpinan PPM, KSM, Belia & Alumni KSM", "Dari luar negara secara hibrid"] },
     { ico: "🧭", nama: "XPDC Siswa \"Jom Teamwork Together\"", sah: true, ket: ["Peserta akan dipecahkan kepada kumpulan pelbagai IPT", "Peserta dapat menghayati dan mencintai alam dan kemahiran melalui ekspedisi ini dengan aktiviti 'kempen alam sekitar, Pengakap & TVET' seperti mempromosi kepada orang awam di sepanjang perjalanan"] },
-    { ico: "🤝", nama: "Bakti Siswa \"Jom Teamwork Together\"", sah: true, ket: ["Peserta akan dipecahkan kepada kumpulan pelbagai IPT", "Peserta akan menjalankan aktiviti persahabatan dan aktiviti khidmat bakti pada komuniti setempat"] },
-    { ico: "🍲", nama: "Juadah Silang Budaya \"Jom Teamwork Together\"", sah: true, ket: ["Peserta akan dipecahkan kepada kumpulan pelbagai IPT", "Peserta akan menyediakan juadah ringan berdasarkan tema budaya negeri/negara yang dipilih"] },
-    { ico: "🎭", nama: "Malam Pengakap \"Silang Budaya\"", sah: true, ket: ["Terbuka kepada kontinjen yang ingin mengambil bahagian persembahan kebudayaan dari negeri/negara masing-masing"] },
+    { ico: "🤝", nama: "Bakti Siswa \"Jom Teamwork Together\"", sah: true, ket: ["Peserta akan dipecahkan kepada kumpulan pelbagai IPT", "Peserta akan menjalankan aktiviti persahabatan dan aktiviti khidmat bakti kepada komuniti setempat"] },
+    { ico: "🍲", nama: "Juadah Silang Budaya \"Jom Teamwork Together\"", sah: true, ket: ["Peserta akan dipecahkan kepada kumpulan pelbagai IPT", "Peserta akan menyediakan juadah ringan berdasarkan tema budaya negeri yang dipilih"] },
+    { ico: "🎭", nama: "Malam Pengakap \"Silang Budaya\"", sah: true, ket: ["Terbuka kepada kontinjen yang ingin mengambil bahagian persembahan kebudayaan dari negeri/negara masing-masing", "Dari luar negara secara hibrid"] },
   ],
 
   // ---------- Organisasi ----------
@@ -102,9 +103,9 @@ window.HINEX = {
   // ---------- Soalan lazim ----------
   // Soalan sahaja disediakan; jawapan `null` dipaparkan sebagai "Jawapan akan dikemas kini".
   faq: [
-    { s: "Siapakah yang layak menyertai HINEX CAMP 2027?", j: null },
+    { s: "Siapakah yang layak menyertai HINEX CAMP 2027?", j: "Sasaran penyertaan ialah 60 kontinjen dari pelbagai daerah KSM dan kumpulan kelana. Setiap kontinjen terdiri daripada 6 orang (1 pemimpin + 5 kelana)." },
     { s: "Bilakah tarikh tutup pendaftaran?", j: null },
-    { s: "Berapakah yuran penyertaan dan apa yang termasuk?", j: "Peserta dalam negara: RM150 seorang, termasuk makan, kit dan sebagainya. Yuran peserta luar negara belum dimuktamadkan." },
+    { s: "Berapakah yuran penyertaan dan apa yang termasuk?", j: "RM150.00 seorang, meliputi kit peserta, makan minum, sijil dan sebagainya. Yuran peserta luar negara belum dimuktamadkan." },
     { s: "Bagaimanakah cara membuat pendaftaran secara berkumpulan (kontinjen)?", j: null },
     { s: "Adakah pengangkutan ke tapak disediakan?", j: null },
     { s: "Apakah barang yang wajib dibawa?", j: null },
