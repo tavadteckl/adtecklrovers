@@ -1,7 +1,9 @@
 # ADTEC KL Rovers
 
-Laman web rasmi **Kelanasiswa Malaysia ADTEC KL** (ADTEC KL Rovers), dibina semula daripada laman Google Sites asal
-(<https://sites.google.com/view/adtecklrovers>) sebagai laman statik berasaskan tab.
+Laman web rasmi **Kelanasiswa Malaysia ADTEC KL** (ADTEC KL Rovers), dibina semula daripada laman Google Sites asal sebagai laman statik berasaskan tab.
+
+**Alamat rasmi:** <https://www.adtecklrovers.my> (juga `adtecklrovers.my`), HINEX CAMP 2027 di
+<https://www.adtecklrovers.my/hinex2027> dan borang tinjauan di <https://www.adtecklrovers.my/hinex2027/tinjauan>.
 
 ## Struktur
 - `index.html`: tujuh tab, iaitu Utama, Aktiviti, Organisasi, Acara, Mengenai, Galeri, dan Sertai & Hubungi. Setiap tab boleh dipaut terus, contohnya `#galeri`.

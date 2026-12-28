@@ -21,7 +21,7 @@
     /* Dalam Google Sites: buka halaman Sites yang sepadan (hinex2027, hinex2027/tinjauan, index) */
     if (dibenam && E.sites) {
       if (/^hinex2027$/i.test(p)) return E.sites + "/hinex2027" + (tinjauan ? "/tinjauan" : "");
-      if ((p === "" || p === "..") && !hash) return E.sites + "/index";
+      if ((p === "" || p === "..") && !hash) return E.sites + "/";
     }
     if (/^hinex2027$/i.test(p)) return base + "?page=" + (tinjauan ? "tinjauan" : "hinex") + (tinjauan ? "" : hash);
     if (/^admin(\.html)?$/i.test(p)) return base + "?page=admin";
