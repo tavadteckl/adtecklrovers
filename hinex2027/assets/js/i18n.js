@@ -7,7 +7,6 @@
   "use strict";
   const EN = {
 "Langkau ke kandungan": "Skip to content",
-"Kem Ekspedisi Institusi Pengajian Tinggi": "Higher Institution Expedition Camp",
 "Kali Ke-XV · ADTEC KL": "15th Edition · ADTEC KL",
 "Daftar": "Register",
 "Utama": "Home",
@@ -423,7 +422,7 @@
 
   const meta = document.querySelector('meta[name="description"]');
   const metaMs = meta && meta.content;
-  const META_EN = "Official HINEX CAMP 2027 site: programme information, registration, preparation and FAQ for the higher education institutions expedition and camp.";
+  const META_EN = "Official HINEX CAMP 2027 site: programme information, registration, preparation and FAQ for the Higher Institution Expedition Camp.";
 
   function apply() {
     busy = true;

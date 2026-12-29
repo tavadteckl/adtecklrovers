@@ -54,7 +54,7 @@
 "Jenis aktiviti": "Activity types",
 "Barisan Majlis Pengakap Daerah": "District Scout Council members",
 "Acara Akan Datang": "Upcoming Event",
-"Higher Institutions National Expedition and Camping. Maklumat program, pendaftaran dan soalan lazim.": "Higher Institutions National Expedition and Camping. Programme details, registration and FAQ.",
+"Higher Institution Expedition Camp. Maklumat program, pendaftaran dan soalan lazim.": "Higher Institution Expedition Camp. Programme details, registration and FAQ.",
 "Lawati laman": "Visit site",
 "Kuiz 30 saat": "30-second quiz",
 "Apa": "What's your",

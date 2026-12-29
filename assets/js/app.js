@@ -414,7 +414,7 @@
       [[["Promosi & Pendaftaran 3.0"], ["Mesyuarat Majlis Pengakap Daerah 3.0"], ["PERKASA 3.0"]], ["Promosi & Pendaftaran Keahlian Pelajar Sem 1", "Mesyuarat Pemimpin", "Perkhemahan untuk Kelana & Pemimpin", "Penjelajahan Lasak ARPRM Gangsa & Perak"]],
       [[["CSR: Prihatin 2.0"]], ["Edaran bubur lambuk", "Berbuka puasa bersama anak-anak yatim/asnaf"]],
       [[["Bengkel Pengurusan Acara & ARPRM 4.0"]], ["Bengkel untuk semua Pemimpin & Kelana K02, K03 & K04", "Simulasi HINEX CAMP"]],
-      [[["Higher Institution Expedition & Camping (HINEX CAMP) Ke-XV Peringkat PPM Negeri Kelanasiswa Malaysia @ADTEC JTM Kampus Kuala Lumpur"]], ["Perhimpunan Kelanasiswa Peringkat Negeri", "International Youth Forum", "CSR", "Kemahiran Berani Mencuba", "Silang Budaya", "Ekspedisi"], "hinex"],
+      [[["Higher Institution Expedition Camp (HINEX CAMP) Ke-XV Peringkat PPM Negeri Kelanasiswa Malaysia @ADTEC JTM Kampus Kuala Lumpur"]], ["Perhimpunan Kelanasiswa Peringkat Negeri", "International Youth Forum", "CSR", "Kemahiran Berani Mencuba", "Silang Budaya", "Ekspedisi"], "hinex"],
       [[["TBA"]], ["TBA"]],
       [[["Scuba: Advanced Open Water Diving"]], ["Lesen & Leisure @Pulau Mabul"]],
       [[["Promosi & Pendaftaran 4.0"], ["Mesyuarat Majlis Pengakap Daerah 4.0"], ["Bengkel Pengurusan Acara & ARPRM 5.0"], ["White Water Rafting 2.0"]], ["Promosi & Pendaftaran Keahlian Pelajar Sem 1", "Mesyuarat Pemimpin", "Bengkel untuk Kelana K04 & K05", "Rafting"]],
