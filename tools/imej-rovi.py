@@ -354,9 +354,10 @@ teduh = np.roll(cv2.GaussianBlur(TALI, (0, 0), 7), (5, 3), axis=(0, 1)).astype(n
 w = TALI.astype(np.float32)[..., None] / 255
 a = a * (1 - .32 * teduh) * (1 - w) + beg_tali * w
 im = Image.fromarray(a.astype(np.uint8)).convert("RGBA"); 
-# Tali rambu merah di bahu kiri (contoh: maskot TIJ): tali berpintal keluar dari bawah epolet, di hadapan tali beg,
-# turun di sisi luar poket supaya lencana Keahlian tidak terlindung, dengan gelang perak dan jumbai di bawah tali pinggang.
-b = (1140, 800, 1240, 1320); uk = ((b[2] - b[0]) * S, (b[3] - b[1]) * S); rb = np.zeros((uk[1], uk[0], 4), np.float32); MERAH = np.float32([206, 24, 38])
+# Tali rambu merah di bahu kiri. Bentuk, tebal dan panjang diukur daripada maskot TIJ (Awang Nelang), hanya warnanya merah:
+# tebal 7.7% lebar baju, gelung kecil, gelang perak bulat di paras tali pinggang, dan lima utas jumbai sepanjang 24% lebar baju.
+# Tali keluar dari bawah epolet, di hadapan tali beg, di sisi luar poket supaya lencana Keahlian tidak terlindung.
+b = (1125, 800, 1255, 1330); uk = ((b[2] - b[0]) * S, (b[3] - b[1]) * S); rb = np.zeros((uk[1], uk[0], 4), np.float32); MERAH = np.float32([206, 24, 38])
 gy, gx = np.mgrid[:uk[1], :uk[0]].astype(np.float32)
 def helai(x, y, pj, lb, sd, warna=MERAH, serat=1.0):
     """Satu helai tali: elips berbentuk gelendong dengan bayang silinder dan serat benang."""
@@ -371,22 +372,33 @@ def helai(x, y, pj, lb, sd, warna=MERAH, serat=1.0):
 def laluan(ts, langkah):
     ts = np.float32(ts); q = np.r_[0, np.cumsum(np.hypot(*np.diff(ts, axis=0).T))]; n = int(q[-1] / langkah); h = np.linspace(0, q[-1], n)
     x, y = (np.polyval(np.polyfit(q, ts[:, i], 5), h) for i in (0, 1)); return x, y, np.arctan2(np.gradient(y), np.gradient(x))
-xs, ys, sds = laluan([(1154, 822), (1167, 855), (1185, 905), (1198, 955), (1204, 1015), (1205, 1080), (1204, 1145), (1202, 1200)], 3.6)
-for i, (x, y, sd) in enumerate(zip(xs, ys, sds)):  # pintalan: helai kiri dan kanan bersilih ganti
-    g = 1 if i % 2 else -1
-    helai(x - b[0] - g * 3.0 * math.sin(sd), y - b[1] + g * 3.0 * math.cos(sd), 6.6, 3.0, sd - g * .62)
+xs, ys, sds = laluan([(1153, 812), (1164, 850), (1184, 900), (1202, 950), (1212, 1010), (1213, 1070), (1207, 1120), (1201, 1160)], 4.1)
+for i, (x, y, sd) in enumerate(zip(xs, ys, sds)):  # pintalan tebal: utas kiri dan kanan bersilih ganti
+    g = 1 if i % 2 else -1; jr = 6.7 if i < len(xs) - 3 else 5.2
+    helai(x - b[0] - g * jr * math.sin(sd), y - b[1] + g * jr * math.cos(sd), 10.6, 4.9, sd - g * .66)
 x0, y0 = xs[-1] - b[0], ys[-1] - b[1]
-for i, t in enumerate(np.random.default_rng(4).permutation(np.linspace(-1, 1, 13))):  # jumbai
-    for q in np.linspace(0, 1, 22): helai(x0 + t * (3.6 + 5.6 * q ** .8), y0 + 14 + q * (54 + 3 * math.cos(i * 2.1)), 3.2, 1.35, math.pi / 2 - t * .1, MERAH * (.86 + .16 * (i % 3) / 2), .5)
-helai(x0, y0 + 2, 6.2, 5.2, 0)  # simpul di atas gelang
-dx, dy = gx / S - x0, gy / S - (y0 + 10.5); j = np.sqrt((dx / 8.2) ** 2 + (dy / 6.6) ** 2); al = np.clip((1 - j) * 24, 0, 1)[..., None]
-h = np.sqrt(np.clip(1 - np.minimum(j, 1) ** 2, 0, 1)); t = dy / 6.6
-c = 92 + 105 * h - 55 * np.exp(-((t - .28) / .16) ** 2) + 95 * np.exp(-(((dx + 2.6) / 3.2) ** 2 + ((dy + 2.6) / 1.7) ** 2)) + 35 * np.exp(-((t - .72) / .14) ** 2)
-rb = rb * (1 - al) + np.dstack([np.clip(c[..., None] * np.float32([.98, 1, 1.03]), 0, 255), np.full(h.shape, 255.)]) * al
+def utas(x1, x2, ya, yb, lb, gelap_):
+    """Satu utas jumbai: tiub lurus yang mengembang ke bawah, hujungnya dipotong rata."""
+    global rb
+    t = np.clip((gy / S - ya) / (yb - ya), 0, 1); v = (gx / S - (x1 + (x2 - x1) * t)) / (lb * (.82 + .18 * t))
+    al = np.clip((1 - np.abs(v)) * lb * S * .8, 0, 1) * np.clip((gy / S - ya) * S, 0, 1) * np.clip((yb - 1.1 * v ** 2 - gy / S) * S, 0, 1)
+    c = .46 + .6 * np.sqrt(np.clip(1 - v ** 2, 0, 1)) - .12 * v + .035 * np.sin(v * 11 + gy * .05); c *= gelap_ * (.72 + .28 * np.clip(t * 5, 0, 1))
+    kilat = np.exp(-((v + .3) / .22) ** 2) * 34 + 30 * np.clip((t - .975) / .025, 0, 1)
+    al = al[..., None]; rb = rb * (1 - al) + np.dstack([np.clip(MERAH * c[..., None] + kilat[..., None], 0, 255), np.full(t.shape, 255.)]) * al
+ym = y0 + 48
+for x1, x2, yb, g in ((-5, -10, 87, .8), (6, 11.5, 86, .8), (-9, -18.5, 85, .97), (9.5, 21, 84, .95), (0, 1, 89, 1.04)): utas(x0 + x1, x0 + x2, ym, ym + yb, 4.9, g)
+for q in np.linspace(0, math.tau, 26): helai(x0 + 8.3 * math.sin(q), y0 + 19.5 - 9.6 * math.cos(q), 4.6, 4.2, q, serat=.5)  # gelung kecil di atas gelang
+dx, dy = gx / S - x0, gy / S - (y0 + 40.5); j = np.sqrt((dx / 15.6) ** 2 + (dy / 13.2) ** 2); al = np.clip((1 - j) * 48, 0, 1)[..., None]
+h = np.sqrt(np.clip(1 - np.minimum(j, 1) ** 2, 0, 1)); t = dy / 13.2; gs = lambda x_, y_, r_, k_: np.exp(-(((dx - x_) / r_) ** 2 + ((dy - y_) / k_) ** 2))
+c = 78 + 118 * h - 62 * np.exp(-((t - .22) / .2) ** 2) * h + 30 * np.exp(-((t - .72) / .16) ** 2) + 150 * gs(3.5, -4.5, 4.4, 3.4) + 85 * gs(-6.5, -5.5, 3, 3.4) - 45 * gs(-1.8, -4, 1.7, 5)
+pantul = np.clip(np.exp(-((t - .8) / .2) ** 2), 0, 1)[..., None] * .28  # pantulan merah jumbai pada gelang
+c = np.clip(c[..., None] * np.float32([.99, 1, 1.02]), 0, 255); c = c * (1 - pantul) + MERAH * pantul
+rb = rb * (1 - al) + np.dstack([c, np.full(h.shape, 255.)]) * al
 ep = cv2.resize(siluet_epolet[b[1]:b[3], b[0]:b[2]], uk, interpolation=cv2.INTER_CUBIC).astype(np.float32) / 255; ep[80 * S:] = 0
 al = rb[..., 3] * (1 - ep); rb[..., :3] /= np.maximum(rb[..., 3:] / 255, .01); rb[..., 3] = al
 sh = np.zeros_like(rb); sh[..., :3] = (16, 34, 42); sh[..., 3] = np.roll(cv2.GaussianBlur(al, (0, 0), 9), (10, -9), (0, 1)) * .55 * (1 - ep); sh[:12] = 0; sh[:, -10:] = 0
 for x in (sh, rb): tampal(im, Image.fromarray(np.clip(x, 0, 255).astype(np.uint8)), b)
+siluet_rambu = np.zeros((2048, 2048), np.uint8); siluet_rambu[b[1]:b[3], b[0]:b[2]] = cv2.resize(np.clip(al, 0, 255).astype(np.uint8), (b[2] - b[0], b[3] - b[1]), interpolation=cv2.INTER_AREA)
 # Celah putih kecil (ketiak, kolar) jelas kelihatan di hadapan beg gelap: keluarkan daripada siluet
 c = np.zeros((2048, 2048), np.uint8)
 for x0, y0, x1, y1 in ((765, 1040, 865, 1125), (870, 740, 908, 792), (1130, 740, 1180, 800)): c[y0:y1, x0:x1] = 255
@@ -394,7 +406,7 @@ c[(asal_a.min(axis=2) < 215) | (T_KEPALA_KASAR > 0)] = 0
 terang_im = np.array(im.convert("RGB")).min(axis=2)
 for x0, y0, x1, y1, had in ((815, 1120, 838, 1245, 175),): c[y0:y1, x0:x1] = np.where(terang_im[y0:y1, x0:x1] > had, 255, c[y0:y1, x0:x1])
 siluet = np.minimum(siluet, 255 - cv2.GaussianBlur(cv2.dilate(c, np.ones((3, 3))), (0, 0), 1))
-siluet = np.maximum(np.maximum(siluet, TALI), siluet_epolet)
+siluet = np.maximum(np.maximum(np.maximum(siluet, TALI), siluet_epolet), siluet_rambu)
 
 # ---------- Lapisan ----------
 rgb = np.array(im.convert("RGB"))
