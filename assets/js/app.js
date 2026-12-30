@@ -425,6 +425,7 @@
       [[["TBA"]], ["TBA"]]
     ]
   };
+  if (window.__rovers) window.__rovers.takwim = T; /* dibaca oleh rovi.js */
   var BULAN = ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos", "September", "Oktober", "November", "Disember"];
   var now = new Date(), thisY = now.getFullYear(), thisM = now.getMonth();
   var tahun = T[thisY] ? thisY : 2026, tapis = "";

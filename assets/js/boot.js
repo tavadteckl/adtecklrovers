@@ -38,6 +38,13 @@
   window.ROVERS = data;
   const s = document.createElement("script");
   s.src = "assets/js/app.js";
+  /* Rovi (pemandu laman) selepas app.js: fakta HINEX dahulu, kemudian rovi.js walaupun fakta HINEX gagal dimuat */
+  s.onload = () => {
+    const h = document.createElement("script");
+    h.src = "hinex2027/assets/js/data.js";
+    h.onload = h.onerror = () => { const r = document.createElement("script"); r.src = "assets/js/rovi.js"; document.body.appendChild(r); };
+    document.body.appendChild(h);
+  };
   /* PWA: daftar service worker (hanya pada GitHub Pages / localhost) */
   if ("serviceWorker" in navigator && /(github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname)) {
     const reg = () => navigator.serviceWorker.register("sw.js").catch(() => {});
