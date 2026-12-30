@@ -107,7 +107,7 @@ def jahit(im, tek, b, asalan, lebar_, panjang, J, lengkok0, s0, melintang=True, 
     for x in (sh, np.dstack([warna, a1 * 255])): tampal(im, Image.fromarray(np.clip(x, 0, 255).astype(np.uint8)), b)
 
 # Lengan kanan pemakai. Tag bahu KELANASISWA: bentuk, warna dan kedudukan tag nama negeri/daerah (Gambar rajah 22 dan 193):
-# biru kehijauan, bingkai hijau gelap, huruf kuning, melengkung ke atas tepat di bawah epolet. Logo HINEX di bawahnya.
+# biru kehijauan, bingkai hijau gelap, huruf kuning, melengkung ke atas tepat di bawah epolet.
 HIJAU, BIRU_TAG, KUNING = (12, 61, 52, 255), (23, 103, 125, 255), (246, 236, 38, 255)
 LIB = FON.replace("DejaVuSans-Bold", "../liberation/LiberationSans-Bold")
 W_, H_ = 100 * U, 60 * U; T = Image.new("RGBA", (W_ * 2, H_ * 2), (0, 0, 0, 0)); d = ImageDraw.Draw(T); V = 2 * U
@@ -122,13 +122,14 @@ for h, w in zip(huruf, lebar):
     T.alpha_composite(g, (round(px + r * math.sin(s)) - 160, round(py - r * math.cos(s)) - 160)); q += w / r
 PAKSI = ((745, 925), (.807, .59), (-.59, .807), 73, -43)
 jahit(im, np.array(T.resize((W_, H_), Image.LANCZOS)), (690, 800, 880, 1040), *PAKSI[:4], -47.5, -72)
-R1 = 32 * U
+# Logo HINEX ialah lencana program: dijahit di atas tanda nama (perkara 2.3.4, muka surat 7)
+R1 = round(21.5 * U)
 logo = Image.open(AKAR / "rovi/logo-hinex.jpeg").convert("RGBA").resize((2 * R1, 2 * R1), Image.LANCZOS)
 l = np.array(logo).astype(np.float32); yy, xx = np.mgrid[:2 * R1, :2 * R1] - R1 + .5; jj = np.hypot(xx, yy); sd = np.arctan2(yy, xx)
 l[..., :3] *= np.where(jj > R1 * .95, 1 + .13 * np.sin(sd * 170), 1)[..., None]  # jahitan tepi
 l[..., 3] = np.clip(R1 - 3 - jj, 0, 1) * 255
 l = cv2.copyMakeBorder(np.clip(l, 0, 255).astype(np.uint8), 16, 16, 16, 16, cv2.BORDER_CONSTANT, value=(0, 0, 0, 0))
-jahit(im, l, (690, 800, 880, 1040), *PAKSI, -30)
+jahit(im, l, (905, 855, 970, 920), (936 - 200, 886.5), (.9998, -.02), (.02, .9998), 200, 0, 0, kain=False)
 
 def rujukan(nama, kotak, besar_):
     """Potong gambar rujukan kecil dan besarkan dengan licin."""
