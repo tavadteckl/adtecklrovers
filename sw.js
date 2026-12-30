@@ -2,7 +2,7 @@
    - Halaman, data, CSS & JS: rangkaian dahulu supaya kemas kini terus kelihatan
    - Gambar & fon: cache dahulu dan dikemas kini di latar
    Tukar VERSI apabila struktur cache berubah. */
-const VERSI = "rovers-v2";
+const VERSI = "rovers-v3";
 const TERAS = [
   "./", "./index.html", "./manifest.webmanifest", "./data/site.json",
   "./assets/css/style.css", "./assets/css/rovi.css", "./assets/js/i18n.js", "./assets/js/config.js", "./assets/js/boot.js", "./assets/js/app.js", "./assets/js/rovi.js",
