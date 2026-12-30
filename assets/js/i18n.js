@@ -5,6 +5,30 @@
 (() => {
   "use strict";
   const EN = {
+"Senarai Aktiviti": "Activity List",
+"Tiada aktiviti untuk dipaparkan.": "No activities to show.",
+"Tahun aktiviti": "Activity year",
+"Kategori aktiviti": "Activity category",
+"Semua kategori": "All categories",
+"Cari dalam senarai aktiviti": "Search the activity list",
+"Cari nama, tempat, penganjur…": "Search name, venue, organiser…",
+"Latihan": "Training",
+"Mesyuarat": "Meeting",
+"Daerah": "District",
+"Negeri": "State",
+"Kebangsaan": "National",
+"Antarabangsa": "International",
+"Akan datang": "Upcoming",
+"Sedang berlangsung": "Ongoing",
+"Anjuran": "Organised by",
+"Kerjasama": "In collaboration with",
+"Penglibatan": "Participation",
+"Kelana": "Rovers",
+"Pemimpin": "Leaders",
+"Jurulatih": "Trainers",
+"Luar": "External",
+"Tetamu": "Guests",
+"Tunjuk lagi": "Show more",
 "Langkau ke kandungan": "Skip to content",
 "Kelanasiswa Malaysia · Persekutuan Pengakap Malaysia · Reg. M-017": "Kelanasiswa Malaysia · Scouts Association of Malaysia · Reg. M-017",
 "HINEX CAMP 2027": "HINEX CAMP 2027",
@@ -363,6 +387,9 @@
   const BULAN = { Januari: "January", Februari: "February", Mac: "March", April: "April", Mei: "May", Jun: "June", Julai: "July", Ogos: "August", September: "September", Oktober: "October", November: "November", Disember: "December" };
   const t1 = (s) => EN[s] || s;
   const PAT = [
+    [/^Memaparkan (\d+) daripada (\d+) aktiviti$/, "Showing $1 of $2 activities"],
+    [/^(\d{1,2}–\d{1,2}) (Januari|Februari|Mac|April|Mei|Jun|Julai|Ogos|September|Oktober|November|Disember) (\d{4})$/, (_, d, m, y) => `${d} ${BULAN[m]} ${y}`],
+    [/^(\d{1,2}) (Januari|Februari|Mac|April|Mei|Jun|Julai|Ogos|September|Oktober|November|Disember)( \d{4})? – (\d{1,2}) (Januari|Februari|Mac|April|Mei|Jun|Julai|Ogos|September|Oktober|November|Disember) (\d{4})$/, (_, a, m, y, b, n, z) => `${a} ${BULAN[m]}${y || ""} – ${b} ${BULAN[n]} ${z}`],
     [/^Soalan (\d+) \/ (\d+)$/, "Question $1 / $2"],
     [/^Buka gambar (\d+): (.+)$/, (_, n, x) => `Open image ${n}: ${t1(x)}`],
     [/^Besarkan poster: (.+)$/, (_, x) => `Enlarge poster: ${t1(x)}`],
