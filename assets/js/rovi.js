@@ -10,7 +10,9 @@
    ========================================================= */
 (() => {
   "use strict";
-  const D = window.ROVERS, H = window.HINEX || null, kongsi = window.__rovers || {};
+  /* HX = laman HINEX (hinex2027/): fakta HINEX sahaja. SOLO = halaman tinjauan / muat turun berasingan (tiada tab). */
+  const HX = !window.ROVERS && !!window.HINEX, SOLO = HX && /\bsolo-/.test(document.documentElement.className);
+  const D = window.ROVERS || (HX ? {} : null), H = window.HINEX || null, kongsi = window.__rovers || {};
   if (!D || document.getElementById("rovi")) return;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -22,7 +24,9 @@
   const tj = (s) => (window.I18N ? window.I18N.t(s) : s);
 
   const EMEL = "adtecklrovers@gmail.com", BORANG = "https://bit.ly/ahliADTECKLROVERS";
-  const AVATAR = "assets/img/site/rovi-avatar.webp";
+  /* Laluan gambar ditulis penuh supaya build.js boleh menukarnya kepada URL GitHub Pages */
+  const gbr = (f) => (HX && !/^https?:/.test(f) ? "../" + f : f);
+  const AVATAR = gbr("assets/img/site/rovi-avatar.webp");
   const BULAN = ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos", "September", "Oktober", "November", "Disember"];
   const MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
@@ -45,13 +49,19 @@
   const bDaftar = () => url(BORANG, L("Buka borang ahli", "Open membership form"));
   const bHubungi = () => tab("sertai", "", L("Sertai & Hubungi", "Join & Contact"));
   const bEmel = () => url("mailto:" + EMEL, L("Hantar emel", "Send an email"));
-  const bHinex = (h, teks) => url("hinex2027/" + (h || ""), teks || L("Laman HINEX CAMP", "HINEX CAMP site"));
+  /* Di laman utama: pautan ke laman HINEX. Di laman HINEX: terus buka tab (dan sub-tab) berkenaan. */
+  const TAB_HX = { utama: ["Utama", "Home"], mengenai: ["Tentang HINEX CAMP", "About HINEX CAMP"], program: ["Lihat Program", "See the Programme"], pendaftaran: ["Maklumat Pendaftaran", "Registration info"], penaja: ["Penaja", "Sponsors"], muatturun: ["Muat Turun", "Downloads"], media: ["Media", "Media"], faq: ["Soalan Lazim", "FAQ"], hubungi: ["Hubungi Urus Setia", "Contact the secretariat"] };
+  function bHinex(h, teks, sub) {
+    const id = (h || "").slice(1) || "utama";
+    if (!HX || SOLO) return url((HX ? "../" : "") + "hinex2027/" + (h || ""), teks || L("Laman HINEX CAMP", "HINEX CAMP site"));
+    return id === "tinjauan" ? { jenis: "tinjauan", teks } : tab(id, sub, teks || L(...TAB_HX[id]));
+  }
   const bRekod = () => tab("acara", "lepas", L("Senarai Aktiviti", "Activity List"));
   const bTakwim = () => tab("acara", "takwim", L("Buka Takwim", "Open Calendar"));
   const tiada = (apa) => ({
     t: apa ? L(`Maaf, maklumat tentang ${apa[0]} belum ada dalam laman ini, jadi saya tidak mahu meneka.`, `Sorry, this site does not have information on ${apa[1]} yet, so I would rather not guess.`)
       : L("Maaf, saya tidak menemui jawapannya dalam laman ini, jadi saya tidak mahu meneka.", "Sorry, I could not find that on this site, so I would rather not guess."),
-    n: L(`Sila tanya unit melalui emel ${EMEL}.`, `Please ask the unit by email at ${EMEL}.`), a: [bEmel(), bHubungi()]
+    n: HX ? L(`Sila tanya urus setia melalui WhatsApp atau emel ${EMEL}.`, `Please ask the secretariat by WhatsApp or email at ${EMEL}.`) : L(`Sila tanya unit melalui emel ${EMEL}.`, `Please ask the unit by email at ${EMEL}.`), a: HX ? [url("https://wa.me/" + H.whatsapp, "WhatsApp"), bHinex("#hubungi")] : [bEmel(), bHubungi()]
   });
 
   /* ---------- Bahan carian: setiap fakta laman menjadi satu dokumen ---------- */
@@ -66,6 +76,7 @@
   if (H) {
     (H.jawatankuasa || []).forEach((p) => masuk("orangHinex", p.nama + " hinex " + p.jawatan, { o: p }));
     (H.jkKecil || []).forEach((k) => masuk("jk", k.join(" ") + " hinex", { k }));
+    if (HX) (H.modul || []).filter((m) => m.sah).forEach((m) => masuk("modul", m.nama + " hinex", { mo: m }));
   }
   (D.hebahan || []).filter((h) => h.papar !== false && !/coming soon/i.test(h.ringkasan || "")).forEach((h) => masuk("hebahan", [h.tajuk, h.kategori, window.I18N ? window.I18N.alt(h.tajuk) : ""].join(" "), { h }));
   const kapsyen = new Set();
@@ -81,7 +92,7 @@
   });
 
   /* Kata Inggeris / sebutan lain -> kata yang digunakan dalam data */
-  const SAMA = { blood: "darah", donation: "derma", donate: "derma", meeting: "mesyuarat", workshop: "bengkel", camping: "perkhemahan", khemah: "perkhemahan", course: "kursus", training: "latihan", badge: "lencana", badges: "lencana", logbook: "log", form: "borang", forms: "borang", leader: "pemimpin", jamboree: "jambori", jamborees: "jambori", visit: "lawatan", dron: "drone", porridge: "bubur", solar: "solar", hiking: "lasak", mendaki: "lasak", selam: "scuba", diving: "scuba", menyelam: "scuba", arung: "rafting", rescue: "menyelamat", manikayu: "manikayu", woodbadge: "manikayu", magazine: "majalah", entrepreneurship: "keusahawanan", skill: "kemahiran", skills: "kemahiran", service: "perkhidmatan", membership: "keahlian", adventure: "pengembaraan", sea: "laut", air: "udara", scout: "pengakap", scouts: "pengakap", documents: "dokumen", document: "dokumen", calendar: "takwim", facebook: "berita", fb: "berita", uniforms: "uniform", baju: "uniform", pakaian: "uniform", astronaut: "angkasawan", exhibition: "pameran", act: "akta", poster: "poster", ceremony: "istiadat", photo: "gambar", photos: "gambar", picture: "gambar", pictures: "gambar", slide: "slaid", slides: "slaid" };
+  const SAMA = { blood: "darah", donation: "derma", donate: "derma", meeting: "mesyuarat", workshop: "bengkel", camping: "perkhemahan", khemah: "perkhemahan", course: "kursus", training: "latihan", badge: "lencana", badges: "lencana", logbook: "log", form: "borang", forms: "borang", leader: "pemimpin", jamboree: "jambori", jamborees: "jambori", visit: "lawatan", dron: "drone", porridge: "bubur", solar: "solar", hiking: "lasak", mendaki: "lasak", selam: "scuba", diving: "scuba", menyelam: "scuba", arung: "rafting", rescue: "menyelamat", manikayu: "manikayu", woodbadge: "manikayu", magazine: "majalah", entrepreneurship: "keusahawanan", skill: "kemahiran", skills: "kemahiran", service: "perkhidmatan", membership: "keahlian", adventure: "pengembaraan", sea: "laut", air: "udara", scout: "pengakap", scouts: "pengakap", documents: "dokumen", document: "dokumen", calendar: "takwim", facebook: "berita", fb: "berita", uniforms: "uniform", baju: "uniform", pakaian: "uniform", astronaut: "angkasawan", exhibition: "pameran", act: "akta", poster: "poster", ceremony: "istiadat", photo: "gambar", photos: "gambar", picture: "gambar", pictures: "gambar", slide: "slaid", slides: "slaid", cultural: "budaya", culture: "budaya", food: "juadah", makanan: "juadah" };
   const HENTI = new Set(("yang dan di ke dari pada untuk dengan ini itu ada adakah apa apakah siapa siapakah bila bilakah mana manakah macam bagaimana bagaimanakah kenapa mengapa berapa berapakah boleh bolehkah saya aku kami kita anda awak nak mahu ingin hendak tahu tentang mengenai pasal berkaitan sila tolong beri beritahu cari carikan tunjuk tunjukkan lihat papar maklumat info lagi juga atau dalam oleh ialah adalah akan telah sudah dah pernah kah lah nya tak tidak ya je saja sahaja jika kalau satu semua buat dibuat diadakan berlangsung program acara aktiviti event events activity activities adtec kl kuala lumpur rovers rover ksm kelanasiswa malaysia unit laman web site website page " +
     "the a an of to in on at for from with is are was were be been do does did what who whom when where which why how can could may i me my we you your it its this that there and or about tell show find give please want would like know any some all have has had info information more latest last next take place held").split(" "));
 
@@ -90,7 +101,7 @@
   dok.forEach((d) => d.kata.forEach((k) => k.length > 3 && KOSA.add(k)));
   Object.keys(SAMA).forEach((k) => KOSA.add(k));
   HENTI.forEach((k) => KOSA.add(k));
-  ("daftar mendaftar pendaftaran ahli keahlian yuran bayaran harga kos hubungi emel telefon alamat lokasi tempat tarikh organisasi pengerusi penasihat bendahari setiausaha pesuruhjaya pengarah galeri gambar takwim jadual akan datang seterusnya bulan minggu tahun sejarah ditubuhkan penubuhan moto tema peserta kontinjen jawatankuasa muat turun kertas kerja tentatif modul penaja syarat kelayakan umur insurans pengangkutan bahasa suara lawatan pandu bantuan terima kasih selamat hinex register registration member membership price cost contact email phone address location date history founded motto theme participant committee download proposal sponsor requirement insurance transport language voice tour guide help thanks hello chairman secretary treasurer president commissioner upcoming schedule gallery photo activities pictures facebook volunteer sukarelawan borang aduan kuiz").split(" ").forEach((k) => KOSA.add(k));
+  ("daftar mendaftar pendaftaran ahli keahlian yuran bayaran harga kos hubungi emel telefon alamat lokasi tempat tarikh organisasi pengerusi penasihat bendahari setiausaha pesuruhjaya pengarah galeri gambar takwim jadual akan datang seterusnya bulan minggu tahun sejarah ditubuhkan penubuhan moto tema peserta kontinjen jawatankuasa muat turun kertas kerja tentatif modul penaja syarat kelayakan umur insurans pengangkutan bahasa suara lawatan pandu bantuan terima kasih selamat hinex register registration member membership price cost contact email phone address location date history founded motto theme participant committee download proposal sponsor requirement insurance transport language voice tour guide help thanks hello chairman secretary treasurer president commissioner upcoming schedule gallery photo activities pictures facebook volunteer sukarelawan borang aduan kuiz objektif matlamat objective kemudahan asrama facilities perasmian penutupan merasmikan bulletin buletin packing checklist countdown persediaan barang parking parkir makanan food opening closing schedule objectives").split(" ").forEach((k) => KOSA.add(k));
   const jarak = (a, b, had) => {
     if (Math.abs(a.length - b.length) > had) return 9;
     let p2 = [], p = Array.from({ length: b.length + 1 }, (_, j) => j);
@@ -197,34 +208,44 @@
   /* ---------- HINEX CAMP 2027 (sumber: window.HINEX) ---------- */
   const amaun = (y) => y.amaun.replace(/\s*\/\s*pax/i, L(" seorang", " per person"));
   const hinexTarikh = () => tarikh(H.tarikhMula, H.tarikhTamat);
+  const teksDom = (s) => $$(s).map((e) => e.textContent.trim().replace(/\s+/g, " "));
+  const hinexPeserta = () => ({ t: L(`Sasaran penyertaan ialah ${H.sasaranPeserta} peserta: 60 kontinjen dari daerah KSM dan kumpulan kelana, 6 orang setiap satu (1 pemimpin dan 5 kelana).`, `The target is ${H.sasaranPeserta} participants: 60 contingents from KSM districts and rover crews, 6 people each (1 leader and 5 rovers).`), a: [bHinex("#faq", L("Soalan Lazim HINEX", "HINEX FAQ"))] });
   const HINEX_Q = [
+    [/siapa.*(boleh|layak)|who (can|may)|layak|kelayakan|eligib\w*/, hinexPeserta],
+    [/(berapa|how many|how long).* (lagi|left|until|to go)\b|kiraan detik|countdown/, () => {
+      const n = Math.ceil((new Date(H.tarikhMula + "T00:00:00+08:00") - Date.now()) / 864e5);
+      return { t: n > 0 ? L(`${n} hari lagi sebelum HINEX CAMP 2027 bermula pada ${tarikh(H.tarikhMula)}.`, `${n} days to go until HINEX CAMP 2027 starts on ${tarikh(H.tarikhMula)}.`) : L(`HINEX CAMP 2027 dijadualkan pada ${hinexTarikh()}.`, `HINEX CAMP 2027 is scheduled for ${hinexTarikh()}.`), a: [bHinex()] };
+    }],
+    [/barang|\bbawa\b|\bbring\b|packing|persediaan|senarai semak|checklist/, () => ({ t: L("Senarai barang wajib HINEX CAMP 2027 belum diumumkan. Sementara itu, ada senarai semak umum perkhemahan yang boleh anda tanda.", "The required packing list for HINEX CAMP 2027 has not been announced. Meanwhile, there is a general camping checklist you can tick off."), a: [bHinex("#program", L("Buka senarai semak", "Open the checklist"), "persediaan")] })],
+    [/sukarela\w*|volunteer\w*/, () => H.pautan.sukarelawan ? { t: L("Permohonan sukarelawan HINEX CAMP 2027 sudah dibuka.", "HINEX CAMP 2027 volunteer applications are open."), a: [url(H.pautan.sukarelawan, L("Mohon sukarelawan", "Apply to volunteer"))] } : { t: L("Permohonan sukarelawan HINEX CAMP 2027 belum dibuka.", "HINEX CAMP 2027 volunteer applications are not open yet."), a: [bHinex("#hubungi", L("Hubungi urus setia", "Contact the secretariat"))] }],
+    [/aduan|maklum balas|complain\w*|feedback/, () => ({ t: L("Aduan dan maklum balas HINEX CAMP boleh dihantar melalui borang di bahagian Hubungi.", "You can send HINEX CAMP complaints and feedback through the form in the Contact section."), a: [HX && !SOLO ? { jenis: "skrol", id: "hubungi", ke: "#fbForm", teks: L("Buka borang", "Open the form") } : bHinex("#hubungi")] })],
     [/tutup|deadline|closing|tarikh akhir|last date/, () => H.tarikhTutupDaftar ? { t: L(`Pendaftaran HINEX CAMP ditutup pada ${tarikh(H.tarikhTutupDaftar)}.`, `HINEX CAMP registration closes on ${tarikh(H.tarikhTutupDaftar)}.`), a: [bHinex("#pendaftaran")] } : { t: L("Tarikh tutup pendaftaran HINEX CAMP 2027 belum diumumkan.", "The closing date for HINEX CAMP 2027 registration has not been announced."), a: [bHinex("#pendaftaran"), bHinex("#hubungi", L("Hubungi urus setia", "Contact the secretariat"))] }],
     [/yuran|bayar\w*|harga|\bkos\b|fees?\b|cost|price|how much|\brm\b/, () => ({ t: L("Yuran HINEX CAMP 2027:", "HINEX CAMP 2027 fees:"), li: H.yuran.map((y) => /dalam/.test(y.kategori) ? L(`${y.kategori}: ${amaun(y)}. ${y.nota}.`, `Local participants: ${amaun(y)}. Covers the participant kit, meals, certificate and so on.`) : L(`${y.kategori}: ${y.amaun}`, `International participants: ${/belum/i.test(y.amaun) ? "not finalised yet" : y.amaun}`)), a: [bHinex("#pendaftaran")] })],
-    [/insurans|insurance|pengangkutan|transport\w*|barang|bawa|bring|pelawat harian|day visitor/, () => Object.assign(tiada(["perkara itu untuk HINEX CAMP 2027", "that for HINEX CAMP 2027"]), { a: [bHinex("#faq", L("Soalan Lazim HINEX", "HINEX FAQ")), bHinex("#hubungi", L("Hubungi urus setia", "Contact the secretariat"))] })],
+    [/insurans|insurance|pengangkutan|transport\w*|pelawat harian|day visitor/, () => Object.assign(tiada(["perkara itu untuk HINEX CAMP 2027", "that for HINEX CAMP 2027"]), { a: [bHinex("#faq", L("Soalan Lazim HINEX", "HINEX FAQ")), bHinex("#hubungi", L("Hubungi urus setia", "Contact the secretariat"))] })],
     [/daftar|mendaftar|pendaftaran|regist\w*|sign up|sertai|menyertai|join|tinjauan|survey|borang|form\b/, () => {
       const rasmi = H.pautan.pendaftaranKontinjen || H.pautan.pendaftaranPeserta;
       return rasmi ? { t: L("Pendaftaran HINEX CAMP 2027 sudah dibuka.", "HINEX CAMP 2027 registration is open."), a: [url(rasmi, L("Borang pendaftaran", "Registration form")), bHinex("#pendaftaran")] }
-        : { t: L("Borang pendaftaran rasmi HINEX CAMP 2027 belum dibuka.", "Official HINEX CAMP 2027 registration is not open yet.") + (H.tinjauan ? " " + L("Buat masa ini, daerah KSM boleh mengisi Tinjauan Jangkaan Penyertaan. Tinjauan itu bukan pendaftaran rasmi.", "For now, KSM districts can fill in the Expected Participation Survey. It is not an official registration.") : ""), a: (H.tinjauan ? [url(H.tinjauan.pautanKongsi, L("Isi tinjauan", "Fill in the survey"))] : []).concat(bHinex("#pendaftaran")) };
+        : { t: L("Borang pendaftaran rasmi HINEX CAMP 2027 belum dibuka.", "Official HINEX CAMP 2027 registration is not open yet.") + (H.tinjauan ? " " + L("Buat masa ini, daerah KSM boleh mengisi Tinjauan Jangkaan Penyertaan. Tinjauan itu bukan pendaftaran rasmi.", "For now, KSM districts can fill in the Expected Participation Survey. It is not an official registration.") : ""), a: (H.tinjauan ? [HX ? bHinex("#tinjauan", L("Isi tinjauan", "Fill in the survey")) : url(H.tinjauan.pautanKongsi, L("Isi tinjauan", "Fill in the survey"))] : []).concat(bHinex("#pendaftaran")) };
     }],
     [/muat turun|download|kertas kerja|proposal|tentatif|dokumen|document|lampiran/, () => ({ t: L("Dokumen HINEX CAMP 2027 yang boleh dibuka:", "HINEX CAMP 2027 documents you can open:"), a: H.muatTurun.dokumen.map((d) => url(d.lihat, d.nama)) })],
     [/hubungi|telefon|phone|whatsapp|contact|emel|email|alamat|address|pegawai|urus setia|secretariat/, () => ({ t: L(`Pegawai perhubungan HINEX CAMP 2027 ialah ${H.pegawaiPerhubungan}, telefon ${H.telefon[0].no}, emel ${H.emel}.`, `The HINEX CAMP 2027 liaison officer is ${H.pegawaiPerhubungan}, phone ${H.telefon[0].no}, email ${H.emel}.`), n: L("Alamat: ", "Address: ") + H.alamat.join(", ") + ".", a: [url("https://wa.me/" + H.whatsapp, "WhatsApp"), url("mailto:" + H.emel, L("Hantar emel", "Send an email"))] })],
     [/jadual|atur cara|schedule|programme|jam berapa|what time/, () => ({ t: L("Jadual harian belum dipaparkan pada laman, tetapi tentatif program ada dalam Lampiran B.", "The daily schedule is not on the site yet, but the tentative programme is in Appendix B (in Malay)."), a: H.muatTurun.dokumen.filter((d) => /tentatif/i.test(d.nama)).map((d) => url(d.lihat, d.nama)).concat(bHinex("#program")) })],
-    [/modul|aktiviti|activit\w*|program\b|buat apa|what will|apa yang ada/, () => ({ t: L("Modul aktiviti HINEX CAMP 2027:", "HINEX CAMP 2027 activity modules (official Malay titles):"), li: H.modul.filter((m) => m.sah).map((m) => m.nama), a: [bHinex("#program")] })],
+    [/modul|aktiviti|activit\w*|program\b|buat apa|what will|apa yang ada/, () => ({ t: L("Modul aktiviti HINEX CAMP 2027:", "HINEX CAMP 2027 activity modules (official Malay titles):"), li: H.modul.filter((m) => m.sah).map((m) => m.nama), a: [bHinex("#program", "", "modul")] })],
     [/pengerusi|penasihat|setiausaha|bendahari|jawatankuasa|\bjk\b|\bajk\b|committee|chair\w*|secretary|treasurer/, (q) => {
       const t = [[/penasihat|advis/, /Penasihat/], [/timbalan|deputy/, /^Timbalan Pengerusi/], [/pengerusi|chair/, /^Pengerusi/], [/setiausaha|secretary/, /Setiausaha/], [/bendahari|treasurer/, /Bendahari/]].find((x) => x[0].test(q));
       const p = H.jawatankuasa.filter((o) => !t || t[1].test(o.jawatan));
-      return { t: L("Jawatankuasa induk HINEX CAMP 2027:", "HINEX CAMP 2027 main committee (titles in Malay):"), li: p.map((o) => `${o.jawatan}: ${o.nama}`), a: [bHinex("#mengenai", L("Senarai penuh jawatankuasa", "Full committee list"))] };
+      return { t: L("Jawatankuasa induk HINEX CAMP 2027:", "HINEX CAMP 2027 main committee (titles in Malay):"), li: p.map((o) => `${o.jawatan}: ${o.nama}`), a: [bHinex("#mengenai", L("Senarai penuh jawatankuasa", "Full committee list"), "jk")] };
     }],
-    [/penganjur|anjuran|organi[sz]e[rd]?\b|host/, () => ({ t: L("HINEX CAMP 2027 dianjurkan bersama oleh:", "HINEX CAMP 2027 is jointly organised by:"), li: H.penganjurBersama, a: [bHinex("#mengenai")] })],
+    [/penganjur|anjuran|organi[sz]e[rd]?\b|host/, () => ({ t: L("HINEX CAMP 2027 dianjurkan bersama oleh:", "HINEX CAMP 2027 is jointly organised by:"), li: H.penganjurBersama, a: [bHinex("#mengenai", "", "anjuran")] })],
     [/penaja\w*|taja|sponsor\w*/, () => ({ t: H.penaja.length ? L("Penaja HINEX CAMP 2027:", "HINEX CAMP 2027 sponsors:") : L("Senarai penaja HINEX CAMP 2027 belum diumumkan.", "HINEX CAMP 2027 sponsors have not been announced."), li: H.penaja.map((p) => p.nama), a: [bHinex("#penaja"), bHinex("#hubungi", L("Hubungi urus setia", "Contact the secretariat"))] })],
-    [/tema|theme|lagu|song/, () => ({ t: L(`Tema HINEX CAMP 2027 ialah “${H.tema}”.`, `The HINEX CAMP 2027 theme is “${H.tema}”.`), a: [bHinex("#mengenai")].concat((H.video || []).slice(0, 1).map((v) => url("https://www.youtube.com/watch?v=" + v.youtubeId, L("Dengar lagu tema", "Play the theme song")))) })],
-    [/peserta|kontinjen|layak|kelayakan|siapa boleh|participants?|contingents?|eligib\w*|who can|berapa ramai|how many/, () => ({ t: L(`Sasaran penyertaan ialah ${H.sasaranPeserta} peserta: 60 kontinjen dari daerah KSM dan kumpulan kelana, 6 orang setiap satu (1 pemimpin dan 5 kelana).`, `The target is ${H.sasaranPeserta} participants: 60 contingents from KSM districts and rover crews, 6 people each (1 leader and 5 rovers).`), a: [bHinex("#faq", L("Soalan Lazim HINEX", "HINEX FAQ"))] })],
-    [/di mana|dimana|kat mana|lokasi|tempat|where|location|venue|peta|map\b/, () => ({ t: L(`HINEX CAMP 2027 akan diadakan di ${H.lokasi}.`, "HINEX CAMP 2027 will be held at ADTEC JTM Kuala Lumpur Campus and the surrounding area."), a: [url("https://maps.google.com/maps?q=ADTEC%20JTM%20Kampus%20Kuala%20Lumpur", L("Buka peta", "Open map")), bHinex("#program")] })],
+    [/tema|theme|lagu|song/, () => ({ t: L(`Tema HINEX CAMP 2027 ialah “${H.tema}”.`, `The HINEX CAMP 2027 theme is “${H.tema}”.`), a: [bHinex("#mengenai", "", "tema")].concat((H.video || []).slice(0, 1).map((v) => url("https://www.youtube.com/watch?v=" + v.youtubeId, L("Dengar lagu tema", "Play the theme song")))) })],
+    [/peserta|kontinjen|participants?|contingents?|berapa ramai|how many/, hinexPeserta],
+    [/di mana|dimana|kat mana|lokasi|tempat|where|location|venue|peta|map\b/, () => ({ t: L(`HINEX CAMP 2027 akan diadakan di ${H.lokasi}.`, "HINEX CAMP 2027 will be held at ADTEC JTM Kuala Lumpur Campus and the surrounding area."), a: [url("https://maps.google.com/maps?q=ADTEC%20JTM%20Kampus%20Kuala%20Lumpur", L("Buka peta", "Open map")), bHinex("#program", HX ? L("Lihat tapak", "See the campsite") : "", "tapak")] })],
     [/bila|tarikh|when|date|berapa hari|how long/, () => ({ t: L(`HINEX CAMP 2027 berlangsung pada ${hinexTarikh()} (4 hari 3 malam).`, `HINEX CAMP 2027 runs on ${hinexTarikh()} (4 days, 3 nights).`), a: [bHinex()] })]
   ];
   const hinexUmum = () => ({
     t: L(`HINEX CAMP 2027 (${H.namaPenuh}) ialah perkhemahan ekspedisi Kelanasiswa Malaysia kali Ke-XV, pada ${hinexTarikh()} di ${H.lokasi}. Temanya “${H.tema}”.`, `HINEX CAMP 2027 (${H.namaPenuh}) is the 15th Kelanasiswa Malaysia expedition camp, on ${hinexTarikh()} at ADTEC JTM Kuala Lumpur Campus and the surrounding area. The theme is “${H.tema}”.`),
-    a: [bHinex(), tanya(L("Berapa yuran HINEX?", "How much is the HINEX fee?")), tanya(L("Bagaimana daftar HINEX?", "How do I register for HINEX?"))]
+    a: (HX ? [bHinex("#mengenai")] : [bHinex()]).concat(tanya(L("Berapa yuran HINEX?", "How much is the HINEX fee?")), tanya(L("Bagaimana daftar HINEX?", "How do I register for HINEX?")))
   });
 
   /* ---------- Soalan umum: [corak, jawapan] mengikut keutamaan ---------- */
@@ -252,8 +273,9 @@
     [/mod gelap|dark mode|mod cerah|light mode/, () => ({ t: L("Tekan ikon bulan di bar paling atas untuk bertukar antara mod cerah dan mod gelap.", "Press the moon icon in the top bar to switch between light and dark mode.") })]
   ];
   const tentangUnit = () => ({ t: L("ADTEC KL Rovers ialah unit Kelanasiswa Malaysia di ADTEC JTM Kampus Kuala Lumpur, di bawah Persekutuan Pengakap Malaysia. Unit ini ditubuhkan pada 24 Februari 2004 (No. Pendaftaran M-017).", "ADTEC KL Rovers is the Kelanasiswa Malaysia unit at ADTEC JTM Kuala Lumpur Campus, under the Scouts Association of Malaysia. It was founded on 24 February 2004 (Registration No. M-017)."), a: [tab("mengenai", "", L("Mengenai Kami", "About Us")), tanya(L("Apa aktiviti yang ditawarkan?", "What activities do you offer?"))] });
-  const bantuan = () => ({ t: L("Saya boleh menjawab soalan tentang keahlian, aktiviti, takwim, organisasi, PdP KSM dan HINEX CAMP 2027, dan membawa anda ke bahagian yang betul.", "I can answer questions about membership, activities, the calendar, the organisation, PdP KSM and HINEX CAMP 2027, and take you to the right section."), a: contoh().concat({ jenis: "lawatan", teks: L("Mula lawatan berpandu", "Start the guided tour") }) });
-  const contoh = () => [L("Macam mana nak jadi ahli?", "How do I become a member?"), L("Apa acara akan datang?", "What events are coming up?"), L("Apa itu HINEX CAMP 2027?", "What is HINEX CAMP 2027?"), L("Siapa pengerusi unit?", "Who is the unit chairman?")].map(tanya);
+  const bantuan = () => HX ? ({ t: L("Saya boleh menjawab soalan tentang tarikh, tempat, yuran, pendaftaran, aktiviti, jawatankuasa dan dokumen HINEX CAMP 2027.", "I can answer questions about the HINEX CAMP 2027 dates, venue, fees, registration, activities, committee and documents."), a: contoh().concat(bLawatan()) }) : ({ t: L("Saya boleh menjawab soalan tentang keahlian, aktiviti, takwim, organisasi, PdP KSM dan HINEX CAMP 2027, dan membawa anda ke bahagian yang betul.", "I can answer questions about membership, activities, the calendar, the organisation, PdP KSM and HINEX CAMP 2027, and take you to the right section."), a: contoh().concat(bLawatan()) });
+  const bLawatan = () => (SOLO ? [] : [{ jenis: "lawatan", teks: L("Mula lawatan berpandu", "Start the guided tour") }]);
+  const contoh = () => (HX ? [L("Bila dan di mana HINEX CAMP?", "When and where is HINEX CAMP?"), L("Bagaimana cara mendaftar?", "How do I register?"), L("Berapa yuran penyertaan?", "How much is the fee?"), L("Apa aktiviti yang ada?", "What activities are there?")] : [L("Macam mana nak jadi ahli?", "How do I become a member?"), L("Apa acara akan datang?", "What events are coming up?"), L("Apa itu HINEX CAMP 2027?", "What is HINEX CAMP 2027?"), L("Siapa pengerusi unit?", "Who is the unit chairman?")]).map(tanya);
 
   /* Dokumen terbaik -> jawapan */
   function jawabDok(hits) {
@@ -261,7 +283,7 @@
     const satu = (j) => atas.filter((x) => x.jenis === j);
     if (d.jenis === "orang" || d.jenis === "orangHinex" || d.jenis === "jk") {
       const li = satu("orang").map((x) => barisOrang(x.o)).concat(satu("orangHinex").map((x) => `HINEX CAMP 2027, ${x.o.jawatan}: ${x.o.nama}`), satu("jk").map((x) => `HINEX CAMP 2027, ${x.k[0]}: ${x.k[1]}${x.k[2] !== "-" ? L(" (pengerusi), ", " (chair), ") + x.k[2] + L(" (timbalan)", " (deputy)") : ""}`));
-      return { t: L("Ini yang saya temui:", "Here is what I found:"), li: li.slice(0, 5), a: d.jenis === "orang" ? [tab("organisasi", "", L("Lihat Organisasi", "See Organisation"))] : [bHinex("#mengenai")] };
+      return { t: L("Ini yang saya temui:", "Here is what I found:"), li: li.slice(0, 5), a: d.jenis === "orang" ? [tab("organisasi", "", L("Lihat Organisasi", "See Organisation"))] : [bHinex("#mengenai", "", "jk")] };
     }
     const rs = satu("rekod").map((x) => x.r);
     if (rs.length) return jawabRekod(rs, rs.length > 1 ? L(`Saya temui ${rs.length} aktiviti yang sepadan:`, `I found ${rs.length} matching activities:`) : L("Ini yang saya temui:", "Here is what I found:"), rs.length === 1 ? rs[0].nama : "");
@@ -270,6 +292,32 @@
     if (d.jenis === "hebahan") return { t: `${tj(d.h.tajuk)}. ${tj(d.h.ringkasan || "")}`, a: (/^https?:/.test(d.h.pautan || "") ? [url(d.h.pautan, L("Baca lanjut", "Read more"))] : []).concat(tab("acara", "akan", L("Lihat hebahan", "See announcements"))) };
     if (d.jenis === "galeri") return { t: L(`Ada gambar “${d.nama}” dalam Galeri.`, `There is a picture of “${d.nama}” in the Gallery.`), a: [{ jenis: "galeri", album: d.album, teks: L("Lihat dalam Galeri", "See it in the Gallery") }] };
     return { t: L("Bahan ini mungkin yang anda cari:", "This may be what you are looking for:"), a: atas.slice(0, 5).map((x) => x.jenis === "slaid" ? { jenis: "slaid", b: x.b, teks: x.nama } : url(x.href, tj(x.nama))) };
+  }
+
+  /* ---------- Laman HINEX: semua soalan ialah tentang HINEX CAMP ---------- */
+  const umumHx = /^(hinex|camp|hcxv|xv|20\d\d|higher|institution|expedition|jawatankuasa|jk|ajk|committee|pengerusi|chair\w*|timbalan|deputy|penasihat|advis\w*|setiausaha|secretary|bendahari|treasurer|ketua|head|induk|aktiviti|modul|module)$/;
+  function jawabHinex(q, kata, isi) {
+    if (/\b(unit|rovers)\b|(jadi|menjadi|become|be) (a )?(ahli|member)|keahlian|membership/.test(q)) return { t: L("Itu tentang unit ADTEC KL Rovers. Maklumat keahlian dan aktiviti unit ada di laman utama, dan saya ada di sana juga.", "That is about the ADTEC KL Rovers unit. Membership and unit activities are on the main site, and I'm there too."), a: [url("../", L("Laman ADTEC KL Rovers", "ADTEC KL Rovers site"))] };
+    /* Modul, orang atau jawatankuasa kecil yang disebut namanya */
+    const khusus = isi.filter((k) => !umumHx.test(k)), hits = khusus.length ? cariDok(khusus) : [];
+    const orangQ = /siapa|\bwho\b|jawatankuasa|\bjk\b|\bajk\b|committee|pengerusi|chair/.test(q);
+    const po = hits.filter((x) => x.d.jenis !== "modul"), mo = hits.filter((x) => x.d.jenis === "modul" && x.s >= 0.95);
+    if (orangQ && po.length) return jawabDok(po);
+    if (mo.length && mo.length < 3) return { t: mo.map((x) => `${x.d.mo.nama}: ${(x.d.mo.ket || []).join(". ")}.`).join(" "), n: L("Masa aktiviti ada dalam Lampiran B (tentatif program).", "Details are in Malay as published. Activity times are in Appendix B (tentative programme)."), a: [bHinex("#program", "", "modul"), bHinex("#muatturun")] };
+    if (/perasmian|merasmikan|penutupan|menutup|opening|closing ceremony|officiat\w*|peringkat|antarabangsa/.test(q)) {
+      const li = $$("#mengenai .facts dl > div").map((d) => [$("dt", d), $("dd", d)].map((e) => e.textContent.trim().replace(/\s+/g, " "))).filter((x) => /perasmian|penutupan|bakti siswa|peringkat|opening|closing|level/i.test(x[0])).map((x) => x.join(": "));
+      if (li.length) return { t: L("Fakta ringkas HINEX CAMP 2027:", "HINEX CAMP 2027 quick facts:"), li, a: [bHinex("#mengenai", "", "ringkasan")] };
+    }
+    if (/objektif|matlamat|tujuan|objectives?|\baims?\b|goals?|purpose/.test(q)) { const o = teksDom("#mengenai .objektif li"); if (o.length) return { t: L(`HINEX CAMP 2027 ada ${o.length} objektif, antaranya:`, `HINEX CAMP 2027 has ${o.length} objectives, including:`), li: o.slice(0, 2).map((x) => x.replace(/;?( dan| and)?$/, "")), a: [bHinex("#mengenai", L("Lihat semua objektif", "See all objectives"), "objektif")] }; }
+    if (/kemudahan|asrama|penginapan|surau|wifi|dewan|kafeteria|facilit\w*|hostel|accommodation|prayer/.test(q)) { const o = teksDom("#program .chips-list li"); if (o.length) return { t: L("Kemudahan di kampus ADTEC JTM Kuala Lumpur:", "Facilities at the ADTEC JTM Kuala Lumpur campus:"), li: o, n: L("Susun atur tapak dan penginapan peserta akan diumumkan.", "The site layout and participant accommodation will be announced."), a: [bHinex("#program", L("Lihat tapak", "See the campsite"), "tapak")] }; }
+    if (/galeri|gallery|gambar|foto|photos?|pictures?|video|buletin|bulletin|\bmedia\b/.test(q)) return { t: L(`Tab Media kini mempunyai ${H.video.length} video, ${H.buletin.length} buletin dan ${H.galeri.length} gambar.`, `The Media tab currently has ${H.video.length} video(s), ${H.buletin.length} bulletins and ${H.galeri.length} photos.`), a: [bHinex("#media", L("Buka Media", "Open Media"), H.video.length ? "video" : "")] };
+    if (/\b(bila|when|tarikh|date)\b/.test(q) && /\b(mana|where|tempat|lokasi|venue)\b/.test(q)) return { t: L(`HINEX CAMP 2027 berlangsung pada ${hinexTarikh()} (4 hari 3 malam) di ${H.lokasi}.`, `HINEX CAMP 2027 runs on ${hinexTarikh()} (4 days, 3 nights) at ADTEC JTM Kuala Lumpur Campus and the surrounding area.`), a: [url("https://maps.google.com/maps?q=ADTEC%20JTM%20Kampus%20Kuala%20Lumpur", L("Buka peta", "Open map")), bHinex("#program", L("Lihat tapak", "See the campsite"), "tapak")] };
+    /* Nama jawatan mendahului "program", supaya "siapa pengerusi program" tidak dijawab dengan senarai modul */
+    const jk = HINEX_Q.find((x) => x[0].test("jawatankuasa"));
+    const h = orangQ && jk[0].test(q) ? jk : HINEX_Q.find((x) => x[0].test(q));
+    if (h) return h[1](q);
+    if (po.length) return jawabDok(po);
+    return khusus.length ? tiada() : hinexUmum();
   }
 
   /* ---------- Otak: soalan -> jawapan ---------- */
@@ -283,10 +331,12 @@
     /* Sembang ringkas (seluruh ayat sahaja) */
     if (/^(hai|hi|hello|helo|hey|salam|assalamualaikum|selamat (pagi|petang|tengah hari|malam)|good (morning|afternoon|evening))( rovi)?$/.test(q)) return { t: L("Hai! Saya Rovi. Apa yang anda ingin tahu?", "Hi! I'm Rovi. What would you like to know?"), a: contoh() };
     if (/^(terima kasih|tq|thanks?|thank you|tima kasih)\b/.test(q) && kata.length < 6) return { t: L("Sama-sama! Tanya lagi jika perlu.", "You're welcome! Ask away if you need more.") };
-    if (/(siapa|apa|who|what).*(rovi|awak|anda|kamu|you)$|^rovi$|nama (awak|kamu|anda)|your name/.test(q)) return { t: L("Saya Rovi, robot pemandu laman ADTEC KL Rovers. Saya menjawab berdasarkan maklumat dalam laman ini sahaja.", "I'm Rovi, the robot guide for the ADTEC KL Rovers site. I answer only from information on this site."), a: contoh() };
-    if (/lawatan berpandu|pandu saya|bawa saya|\btour\b|guide me|show me around/.test(q)) return { t: L("Jom, saya tunjukkan bahagian utama laman ini.", "Let's go, I'll show you the main sections."), a: [{ jenis: "lawatan", teks: L("Mula lawatan berpandu", "Start the guided tour") }] };
+    if (/(siapa|apa|who|what).*(rovi|awak|anda|kamu|you)$|^rovi$|nama (awak|kamu|anda)|your name/.test(q)) return { t: HX ? L("Saya Rovi, robot pemandu laman HINEX CAMP 2027. Saya menjawab berdasarkan maklumat dalam laman ini sahaja.", "I'm Rovi, the robot guide for the HINEX CAMP 2027 site. I answer only from information on this site.") : L("Saya Rovi, robot pemandu laman ADTEC KL Rovers. Saya menjawab berdasarkan maklumat dalam laman ini sahaja.", "I'm Rovi, the robot guide for the ADTEC KL Rovers site. I answer only from information on this site."), a: contoh() };
+    if (/lawatan berpandu|pandu saya|bawa saya|\btour\b|guide me|show me around/.test(q)) return { t: L("Jom, saya tunjukkan bahagian utama laman ini.", "Let's go, I'll show you the main sections."), a: SOLO ? [bHinex()] : bLawatan() };
     if (/^(tolong|bantuan|help|menu)$|(apa|what) .*(boleh|can) .*(bantu|jawab|help|do|buat)/.test(q)) return bantuan();
     if (/(tukar|pilih|change|switch).*(bahasa|language|suara|voice)|\b(osman|yasmin)\b/.test(q) && !/binti|bin /.test(q)) return { t: L("Tekan ikon tetapan di atas untuk memilih bahasa dan suara saya.", "Press the settings icon above to choose the language and my voice."), a: [{ jenis: "tetapan", teks: L("Buka tetapan suara", "Open voice settings") }] };
+
+    if (HX) return jawabHinex(q, kata, isi);
 
     /* HINEX: disebut terus, atau susulan pendek selepas jawapan HINEX */
     const sebutHinex = /hinex|hcxv|higher institution/.test(q);
@@ -403,15 +453,16 @@
      Lapisan dijana oleh tools/imej-rovi.py; [x, y, lebar, tinggi] dalam koordinat imej asal 2048 px.
      ========================================================= */
   const LAPIS = {
+    beg: ["assets/img/site/rovi-beg.webp", 709, 772, 197, 502],
     tongkat: ["assets/img/site/rovi-tongkat.webp", 462, 586, 285, 1314], badan: ["assets/img/site/rovi-badan.webp", 683, 738, 795, 704],
     lengan: ["assets/img/site/rovi-lengan.webp", 1377, 771, 188, 229], tangan: ["assets/img/site/rovi-tangan.webp", 1399, 544, 275, 281],
     siku: ["assets/img/site/rovi-siku.webp", 1358, 955, 61, 61], kepala: ["assets/img/site/rovi-kepala.webp", 677, 134, 690, 657],
     mata: ["assets/img/site/rovi-mata.webp", 873, 456, 331, 168], mulut: ["assets/img/site/rovi-mulut.webp", 958, 596, 194, 97]
   };
-  const lp = (n) => { const [f, x, y, w, h] = LAPIS[n]; return `<image class="rv-${n}" href="${f}" x="${x}" y="${y}" width="${w}" height="${h}" />`; };
+  const lp = (n) => { const [f, x, y, w, h] = LAPIS[n]; return `<image class="rv-${n}" href="${gbr(f)}" x="${x}" y="${y}" width="${w}" height="${h}" />`; };
   const tokoh = document.createElement("div");
   tokoh.className = "rovi__tokoh";
-  tokoh.innerHTML = `<svg viewBox="430 110 1260 1190" aria-hidden="true" focusable="false"><g class="rv-semua">${lp("tongkat")}${lp("badan")}<g class="rv-gl">${lp("lengan")}${lp("tangan")}</g>${lp("siku")}<g class="rv-gk">${lp("kepala")}${lp("mata")}${lp("mulut")}</g></g></svg>`;
+  tokoh.innerHTML = `<svg viewBox="430 110 1260 1190" aria-hidden="true" focusable="false"><g class="rv-semua">${lp("beg")}${lp("tongkat")}${lp("badan")}<g class="rv-gl">${lp("lengan")}${lp("tangan")}</g>${lp("siku")}<g class="rv-gk">${lp("kepala")}${lp("mata")}${lp("mulut")}</g></g></svg>`;
   const kurang = matchMedia("(prefers-reduced-motion: reduce)");
   /* Pose: l = lengan bawah, t = tapak tangan, s = lengan bertongkat, k = kepala (darjah); kx/ky = anjakan kepala, b = badan, by = naik/turun, m = buka mata */
   const pose = (p) => { const d = Object.assign({ l: 0, t: 0, s: 0, k: 0, kx: 0, ky: 0, b: 0, by: 0, m: 1 }, p); Object.keys(d).forEach((k) => tokoh.style.setProperty("--" + k, d[k] + (/^k[xy]$|^by$/.test(k) ? "px" : k === "m" ? "" : "deg"))); };
@@ -537,7 +588,7 @@
     $(".sr", btn).textContent = L("Tanya Rovi, pemandu laman", "Ask Rovi, the site guide");
     panel.setAttribute("aria-label", L("Rovi, pemandu laman", "Rovi, site guide"));
     $(".rovi__nama small", root).textContent = L("Pemandu laman", "Site guide");
-    $(".rovi__sapatxt", root).textContent = L("Hai, saya Rovi! Ada soalan?", "Hi, I'm Rovi! Any questions?");
+    $(".rovi__sapatxt", root).textContent = HX ? L("Ada soalan tentang HINEX?", "Questions about HINEX?") : L("Hai, saya Rovi! Ada soalan?", "Hi, I'm Rovi! Any questions?");
     $(".rovi__sapax", root).setAttribute("aria-label", L("Tutup sapaan", "Dismiss greeting"));
     input.placeholder = L("Taip soalan anda…", "Type your question…");
     input.setAttribute("aria-label", L("Soalan anda", "Your question"));
@@ -579,11 +630,12 @@
   function sambut() {
     log.innerHTML = "";
     konteks = "";
-    const j = { t: L("Hai, saya Rovi! Tanya saya apa-apa tentang ADTEC KL Rovers, atau ikut lawatan berpandu.", "Hi, I'm Rovi! Ask me anything about ADTEC KL Rovers, or take the guided tour."), a: [{ jenis: "lawatan", teks: L("Mula lawatan berpandu", "Start the guided tour") }].concat(contoh()) };
+    const j = { t: HX ? L("Hai, saya Rovi! Selamat datang ke HINEX CAMP 2027. Tanya saya apa-apa tentang program ini.", "Hi, I'm Rovi! Welcome to HINEX CAMP 2027. Ask me anything about the programme.") : L("Hai, saya Rovi! Tanya saya apa-apa tentang ADTEC KL Rovers, atau ikut lawatan berpandu.", "Hi, I'm Rovi! Ask me anything about ADTEC KL Rovers, or take the guided tour."), a: bLawatan().concat(contoh()) };
     mesej(j, "rovi"); log.scrollTop = 0;
     return j;
   }
 
+  const K_SAPA = "adtecklrovers.rovi.sapa" + (HX ? ".hinex" : "");
   function buka() {
     tamatTur(); tutupSapa();
     panel.hidden = false; root.classList.add("is-buka"); btn.setAttribute("aria-expanded", "true");
@@ -592,7 +644,7 @@
     if (!telefon()) input.focus({ preventScroll: true }); else $('[data-r="tutup"]', root).focus({ preventScroll: true });
   }
   function tutup(fokus) { senyap(); panel.hidden = true; root.classList.remove("is-buka"); btn.setAttribute("aria-expanded", "false"); if (fokus) btn.focus({ preventScroll: true }); }
-  function tutupSapa() { if (sapa.hidden) return; sapa.hidden = true; simpan.set("adtecklrovers.rovi.sapa", "1"); }
+  function tutupSapa() { if (sapa.hidden) return; sapa.hidden = true; simpan.set(K_SAPA, "1"); }
 
   /* ---------- Bawa pengunjung ke bahagian laman ---------- */
   const tanda = (el) => { if (!el) return; el.classList.remove("rovi-tanda"); void el.offsetWidth; el.classList.add("rovi-tanda"); setTimeout(() => el.classList.remove("rovi-tanda"), 2600); };
@@ -611,6 +663,7 @@
     if (a.jenis === "tetapan") { set.hidden = false; $('[data-r="tetapan"]', root).setAttribute("aria-expanded", "true"); lukisSuara(); return; }
     if (telefon()) tutup(false);
     if (a.jenis === "tab") pergi(a.id, a.sub);
+    if (a.jenis === "tinjauan" && window.bukaTinjauan) window.bukaTinjauan();
     if (a.jenis === "galeri") { pergi("galeri", "", "#galeriFilter"); const c = $$("#galeriFilter .chip").find((x) => x.dataset.al === a.album); if (c) c.click(); }
     if (a.jenis === "skrol") pergi(a.id, "", a.ke);
     if (a.jenis === "rekod") { pergi("acara", "lepas"); const f = $("#cariRekod"); if (f) { f.value = a.cari; f.dispatchEvent(new CustomEvent("input", { detail: "semua" })); } }
@@ -619,7 +672,16 @@
   }
 
   /* ---------- Lawatan berpandu ---------- */
-  const LANGKAH = () => [
+  const LANGKAH = () => (HX ? [
+    ["utama", "", "#countdown", L("Selamat datang ke HINEX CAMP 2027! Di Utama, anda boleh lihat tarikh, tempat dan kiraan detik.", "Welcome to HINEX CAMP 2027! Home shows the dates, venue and countdown.")],
+    ["mengenai", "ringkasan", "", L("Mengenai menerangkan latar belakang, objektif, tema dan jawatankuasa program.", "About covers the background, objectives, theme and committee.")],
+    ["program", "modul", "", L(`Di Kehidupan Ekspedisi, lihat ${H.modul.filter((m) => m.sah).length} aktiviti utama, daripada Youth Forum hingga Malam Pengakap.`, `Expedition Life lists ${H.modul.filter((m) => m.sah).length} main activities, from the Youth Forum to the Scouts' Night.`)],
+    ["program", "persediaan", "", L("Senarai semak ini membantu anda bersedia untuk berkhemah. Tandakan item yang sudah siap.", "This checklist helps you prepare for camping. Tick the items you have ready.")],
+    ["pendaftaran", "", H.tinjauan ? "#tinjauan" : "", H.pautan.pendaftaranPeserta || H.pautan.pendaftaranKontinjen || !H.tinjauan ? L("Pendaftaran menerangkan langkah, kelayakan dan yuran penyertaan.", "Registration explains the steps, eligibility and fees.") : L("Pendaftaran rasmi belum dibuka. Buat masa ini, PIC Daerah KSM boleh mengisi tinjauan jangkaan penyertaan di sini.", "Official registration is not open yet. For now, KSM district PICs can fill in the expected participation survey here.")],
+    ["muatturun", "", "#dokumenList", L("Muat Turun menyimpan kertas kerja, senarai jawatankuasa dan tentatif program.", "Downloads holds the proposal, the committee list and the tentative programme.")],
+    ["faq", "", "#faqList", L("Soalan Lazim menghimpunkan soalan yang kerap ditanya. Anda juga boleh terus bertanya kepada saya.", "The FAQ gathers common questions. You can also just ask me.")],
+    ["hubungi", "", "#hubungi .join__main", L("Akhir sekali, hubungi urus setia melalui WhatsApp, telefon atau emel di sini. Jumpa di HINEX CAMP!", "Finally, contact the secretariat here by WhatsApp, phone or email. See you at HINEX CAMP!")]
+  ] : [
     ["utama", "", "", L("Ini halaman Utama. Di sini anda boleh lihat hebahan terkini, kiraan detik HINEX CAMP dan kuiz vibe Rovers.", "This is Home. You will find the latest announcements, the HINEX CAMP countdown and the Rovers vibe quiz.")],
     ["aktiviti", "", "#aktiviti .toolbar", L(`Tab Aktiviti memaparkan ${D.aktiviti.length} jenis aktiviti. Klik kad untuk menandakan aktiviti yang anda minati.`, `The Activities tab shows ${D.aktiviti.length} activity types. Click a card to mark the ones you like.`)],
     ["acara", "lepas", "", L(`Di Acara, Senarai Aktiviti merekodkan ${R.length} program yang boleh dicari mengikut nama, tahun atau tempat.`, `Under Events, the Activity List has ${R.length} entries you can search by name, year or venue.`)],
@@ -628,7 +690,7 @@
     ["pdp", "pdp-slaid", "", L("PdP KSM menyimpan slaid, borang portfolio dan bahan rujukan Pengakap Kelana.", "PdP KSM holds slides, portfolio forms and reference material for Rover Scouts.")],
     ["galeri", "", "#galeriFilter", L("Galeri menyimpan gambar aktiviti, poster program dan lencana.", "The Gallery holds activity photos, programme posters and badges.")],
     ["sertai", "", "#sertai .join__main", L("Akhir sekali, Sertai & Hubungi. Isi borang di sini untuk menjadi ahli. Jumpa di trek!", "Finally, Join & Contact. Fill in the form here to become a member. See you on the trail!")]
-  ];
+  ]);
   let langkah = -1;
   function lukisTur(gerak) {
     const S = LANGKAH(), s = S[langkah], akhir = langkah === S.length - 1;
@@ -677,6 +739,10 @@
   addEventListener("pagehide", senyap);
 
   label();
-  if (simpan.get("adtecklrovers.rovi.sapa") !== "1") setTimeout(() => { if (panel.hidden && langkah < 0) sapa.hidden = false; }, 2500);
+  if (!SOLO && simpan.get(K_SAPA) !== "1") setTimeout(() => { if (panel.hidden && langkah < 0) sapa.hidden = false; }, 2500);
+  /* Banner jemputan HINEX di laman utama: tokoh yang sama, digerakkan oleh CSS (rovi.css) */
+  const jemput = $("[data-rovi-jemput]");
+  if (jemput) { const k = tokoh.cloneNode(true); k.className = "rovi__tokoh"; jemput.appendChild(k); }
+  $$("[data-tanya-hinex]").forEach((b) => b.addEventListener("click", () => { if (panel.hidden) buka(); hantar(L("Apa itu HINEX CAMP 2027?", "What is HINEX CAMP 2027?")); }));
   window.__rovi = { jawab, buka };
 })();

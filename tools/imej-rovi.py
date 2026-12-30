@@ -4,7 +4,8 @@
   pip install pillow numpy opencv-python-headless
   python3 tools/imej-rovi.py [folder_keluaran]
 
-1. Tindih lencana yang herot dalam imej janaan AI: KELANASISWA, logo HINEX, bendera Malaysia, lencana ungu.
+1. Tindih lencana yang herot dalam imej janaan AI: KELANASISWA, logo HINEX, bendera Malaysia, lencana ungu,
+   tanda nama, warna skarf, epolet KELANA dan beg galas.
 2. Buang latar putih dan asingkan badan, kepala, mata, mulut, lengan bawah, tapak tangan, siku dan lengan bertongkat.
 3. Simpan assets/img/site/rovi-*.webp dan cetak kedudukan setiap lapisan untuk LAPIS dalam assets/js/rovi.js.
 
@@ -96,6 +97,92 @@ d.ellipse((14, 14, 146, 146), fill=(92, 45, 130)); d.ellipse((24, 24, 136, 136),
 d.text((80, 82), "\u269c", font=ImageFont.truetype(FON.replace("-Bold", ""), 92), fill="white", anchor="mm")
 tampal(im, k, b)
 
+# Tanda nama: biru kehijauan, bingkai hijau gelap, huruf putih (rujukan: tag nama sebenar)
+N = Image.new("RGB", (1088, 344), (12, 61, 52)); d = ImageDraw.Draw(N)
+d.rectangle((38, 38, 1049, 305), fill=(15, 118, 144))
+d.text((544, 174), "ROVI", font=ImageFont.truetype(FON.replace("DejaVuSans-Bold", "../liberation/LiberationSans-Bold"), 200), fill="white", anchor="mm")
+b = (890, 900, 1010, 950)
+sudut = np.float32([(902.5, 912.5), (993.8, 910.2), (994.6, 939.4), (904, 942.6)])
+P = cv2.getPerspectiveTransform(np.float32([(0, 0), (1088, 0), (1088, 344), (0, 344)]), (sudut - np.float32(b[:2])) * S)
+w = cv2.warpPerspective(np.array(N.convert("RGBA").filter(ImageFilter.GaussianBlur(1.5))), P, ((b[2] - b[0]) * S, (b[3] - b[1]) * S), flags=cv2.INTER_AREA)
+tampal(im, Image.fromarray(w), b)
+
+# Skarf: warna asas biru, dengan jalur kuning, biru muda dan merah (rujukan: skarf pengakap sebenar).
+# Jalur asal dibuang, bayang lipatan kain dikekalkan, kemudian jalur baharu dilukis. Titik dalam skala 3x dari (890, 760).
+def skala3(ts): return np.array([(890 + x / 3, 760 + y / 3) for x, y in ts])
+def isi(ts):
+    t = np.zeros((2048, 2048), np.uint8); cv2.fillPoly(t, [np.round(skala3(ts) * 16).astype(np.int32)], 255, cv2.LINE_AA, 4); return t
+KIRI = [(446, 425), (518, 415), (546, 640), (548, 800), (540, 1000), (536, 1100), (474, 1250), (452, 1200), (444, 1140), (416, 1040), (410, 830), (416, 600), (430, 480)]
+KANAN = [(512, 415), (574, 428), (606, 500), (634, 600), (664, 780), (680, 900), (678, 1060), (662, 1240), (628, 1205), (582, 1100), (570, 1010), (556, 830), (543, 640)]
+LEHER = [[(302, 278), (340, 190), (398, 186), (478, 265), (486, 292), (436, 304), (430, 322), (376, 330), (318, 306)], [(504, 292), (540, 240), (606, 176), (634, 200), (664, 265), (640, 308), (580, 330), (572, 298)]]
+a = np.array(im.convert("RGB")).astype(np.float32); r_, g_, b_ = a[..., 0], a[..., 1], a[..., 2]
+baju = ((b_ - r_ > 40) & (g_ > 84)).astype(np.uint8)
+_, lbl, st, _ = cv2.connectedComponentsWithStats(baju)
+baju = cv2.GaussianBlur((baju * (st[lbl, 4] > 3000)).astype(np.float32), (0, 0), .8)
+ekor = np.maximum(isi(KIRI), isi(KANAN)); leher = np.maximum(isi(LEHER[0]), isi(LEHER[1]))
+kain = np.maximum(ekor, leher).astype(np.float32) / 255 * (1 - baju)
+terang = a @ np.float32([.3, .59, .11])
+lama = ((a.max(axis=2) > 105) & (kain > .2)).astype(np.uint8)
+jingga = cv2.GaussianBlur(((r_ - b_ > 60) & (leher > 0)).astype(np.float32), (0, 0), .7)
+bayang = cv2.inpaint(np.clip(terang, 0, 255).astype(np.uint8), cv2.dilate(lama, np.ones((5, 5))), 7, cv2.INPAINT_TELEA).astype(np.float32)
+bayang = np.clip((bayang / np.median(bayang[(kain > .9) & (lama == 0)])) ** .8, .45, 1.16)[..., None]
+baru = np.tile(np.float32([36, 106, 144]), (2048, 2048, 1))
+def warnai(top, w):
+    global baru
+    baru = baru * (1 - top[..., None]) + np.float32(w) * top[..., None]
+for puncak, w in ((650, (206, 208, 92)), (830, (172, 206, 236)), (1010, (222, 78, 82))):
+    for bentuk, tepi, cerun in ((KIRI, 390, 1.3), (KANAN, 700, 1.75)):
+        x0 = 545; y1 = puncak - cerun * abs(tepi - x0)
+        warnai(isi([(x0, puncak - 44), (tepi, y1 - 44), (tepi, y1), (x0, puncak)]).astype(np.float32) / 255 * (isi(bentuk) > 127), w)
+warnai(jingga, (222, 78, 82))
+a = a * (1 - kain[..., None]) + np.clip(baru * bayang, 0, 255) * kain[..., None]
+im = Image.fromarray(a.astype(np.uint8)).convert("RGBA")
+
+asal_a = np.array(asal)
+# Beg galas: diambil daripada imej Rovi versi pertama (tools/rovi/rovi-beg.webp), yang badannya sejajar dengan imej ini.
+# Beg menjadi lapisan di belakang badan; talinya dilukis pada baju. Titik `p650` relatif kepada (650, 700).
+beg = np.array(Image.open(AKAR / "rovi/rovi-beg.webp").convert("RGB"))
+def p650(ts): t = np.zeros((2048, 2048), np.uint8); cv2.fillPoly(t, [np.int32(ts) + np.int32([650, 700])], 255); return t
+gelap = ((beg @ np.float32([.3, .59, .11]) < 112) & (beg.max(axis=2).astype(int) - beg.min(axis=2) < 45) & (beg[..., 2].astype(int) - beg[..., 0] < 31)).astype(np.uint8) * 255
+gelap = cv2.morphologyEx(gelap, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+def terbesar(t, n=1):
+    _, lbl, st, _ = cv2.connectedComponentsWithStats((t > 0).astype(np.uint8))
+    return np.isin(lbl, 1 + np.argsort(-st[1:, 4])[:n]).astype(np.uint8) * 255
+halus = lambda t: cv2.GaussianBlur(cv2.erode(t, np.ones((3, 3))), (0, 0), 1)
+T_BEG = p650([(252, 75), (177, 79), (134, 85), (110, 99), (101, 126), (100, 152), (108, 200), (92, 300), (91, 367), (74, 374), (68, 408), (62, 436), (66, 446), (73, 440), (75, 511), (94, 525), (102, 543), (134, 562), (182, 571), (182, 300), (182, 99), (252, 99)])
+bukan = (T_BEG > 0) & (cv2.erode(gelap, np.ones((5, 5))) == 0)  # lengan baju lama di hadapan beg
+beg_isi = beg.copy(); beg_isi[(bukan & (beg @ np.float32([.3, .59, .11]) > 80)) | (cv2.dilate((np.ptp(beg.astype(int), axis=2) > 34).astype(np.uint8), np.ones((5, 5))) > 0)] = (44, 55, 64)
+T_BEG = halus(T_BEG)
+TALI = halus(np.maximum(terbesar(np.minimum(gelap, p650([(178, 90), (250, 90), (252, 200), (236, 300), (212, 375), (170, 495), (130, 490), (165, 375), (172, 300), (182, 220)]))),
+                        terbesar(np.minimum(gelap, p650([(505, 85), (545, 90), (600, 160), (594, 300), (595, 345), (589, 368), (612, 485), (578, 485), (560, 380), (555, 210)])))))
+a = np.array(im.convert("RGB")).astype(np.float32)
+teduh = np.roll(cv2.GaussianBlur(TALI, (0, 0), 7), (5, 3), axis=(0, 1)).astype(np.float32)[..., None] / 255
+w = TALI.astype(np.float32)[..., None] / 255
+a = a * (1 - .32 * teduh) * (1 - w) + beg * w
+im = Image.fromarray(a.astype(np.uint8)).convert("RGBA"); 
+# Celah putih kecil antara lengan baju dengan siku: jelas kelihatan di hadapan beg gelap
+c = np.zeros((2048, 2048), bool); c[1040:1125, 765:865] = True
+siluet[cv2.dilate((c & (asal_a.min(axis=2) > 232)).astype(np.uint8), np.ones((5, 5))) > 0] = 0
+siluet = np.maximum(siluet, TALI)
+
+# Epolet merah KELANA pada kedua-dua bahu, di atas tali beg. Tulisan menghala ke hujung bahu, seperti dipakai.
+E = Image.open(AKAR / "rovi/epolet-kelana.png").convert("RGBA"); E = E.resize((E.width * 4, E.height * 4), Image.LANCZOS)
+hujung = np.float32([(72, 4), (158, 4), (172, 229), (65, 229)]) * 4  # leher kiri, leher kanan, bahu kanan, bahu kiri
+b = (780, 760, 1280, 890)
+for sudut in ([(888, 782), (904, 813), (823, 865), (803, 828)], [(1149, 813), (1163, 782), (1249, 828), (1230, 865)]):
+    P = cv2.getPerspectiveTransform(hujung, (np.float32(sudut) - np.float32(b[:2])) * S)
+    uk = ((b[2] - b[0]) * S, (b[3] - b[1]) * S)
+    w = cv2.warpPerspective(np.array(E), P, uk, flags=cv2.INTER_AREA)
+    tp = np.zeros(uk[::-1], np.uint8); cv2.fillPoly(tp, [np.int32((np.float32(sudut) - np.float32(b[:2])) * S)], 255)
+    tp = cv2.GaussianBlur(cv2.morphologyEx(tp, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31))), (0, 0), 2)
+    # cembung: tepi depan dan belakang lebih gelap; bayang nipis di bawah epolet
+    v = cv2.GaussianBlur(tp, (0, 0), 16).astype(np.float32) / 255; w = w.astype(np.float32); w[..., :3] *= np.clip(.42 + .66 * v, 0, 1)[..., None]
+    w[..., 3] = tp
+    sh = np.zeros_like(w); sh[..., 3] = np.roll(cv2.GaussianBlur(tp, (0, 0), 10), 14, axis=0) * .45
+    tampal(im, Image.fromarray(sh.astype(np.uint8)), b); tampal(im, Image.fromarray(w.astype(np.uint8)), b)
+    c = np.zeros((2048, 2048), np.uint8); c[b[1]:b[3], b[0]:b[2]] = cv2.resize(tp, (b[2] - b[0], b[3] - b[1]), interpolation=cv2.INTER_AREA)
+    siluet = np.maximum(siluet, c)
+
 # ---------- Lapisan ----------
 rgb = np.array(im.convert("RGB"))
 def topeng(titik):
@@ -108,6 +195,7 @@ T_TONGKAT = topeng([(440, 560), (640, 560), (640, 1000), (655, 1034), (690, 1042
 lap = {}
 def simpan(nama, warna, alfa): lap[nama] = np.dstack([warna, alfa])
 sil = lambda t: np.minimum(siluet, t)
+simpan("beg", beg_isi, T_BEG)
 
 badan = rgb.copy(); alfa = siluet.copy()
 for t in (T_KEPALA, T_LENGAN, T_TONGKAT): alfa[t > 0] = 0
@@ -162,7 +250,8 @@ for nama, a in lap.items():
     pos[nama] = [int(x0), int(y0), int(x1 - x0), int(y1 - y0)]
 
 # Avatar bulat
-penuh = im.copy(); penuh.putalpha(Image.fromarray(siluet)); av = penuh.crop((625, 85, 1405, 865))
+badan_penuh = im.copy(); badan_penuh.putalpha(Image.fromarray(siluet))
+penuh = Image.fromarray(np.dstack([beg_isi, T_BEG])); penuh.alpha_composite(badan_penuh); av = penuh.crop((625, 85, 1405, 865))
 bg = Image.new("RGBA", av.size, (214, 238, 248, 255)); bg.alpha_composite(av)
 bg.convert("RGB").resize((224, 224), Image.LANCZOS).save(KELUAR / "rovi-avatar.webp", quality=86)
 if "--semak" in sys.argv: penuh.save("/tmp/rovi-penuh.png")

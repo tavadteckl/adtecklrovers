@@ -40,6 +40,7 @@ const write = (name, content) => {
 
 /* Bahagian kongsi (dimuatkan melalui include() dalam Code.gs) */
 write("css_style", read("assets/css/style.css"));
+write("css_rovi", read("assets/css/rovi.css"));
 write("css_admin", read("assets/css/admin.css"));
 write("css_hinex", read("hinex2027/assets/css/style.css"));
 write("js_app", read("assets/js/app.js"));
@@ -71,6 +72,7 @@ function page(name, src, swaps) {
 
 page("index", "index.html", [
   ['<link rel="stylesheet" href="assets/css/style.css" />', '<?!= include("web/css_style") ?>'],
+  ['<link rel="stylesheet" href="assets/css/rovi.css" />', '<?!= include("web/css_rovi") ?>'],
   ['<script src="assets/js/i18n.js"></script>\n  <script src="assets/js/config.js"></script>\n  <script src="assets/js/boot.js"></script>',
     `<?!= include("web/js_i18n") ?>\n  <script>window.ROVERS = <?!= data ?>;</script>\n  ${env}\n  <?!= include("web/js_app") ?>\n  <?!= include("web/js_hinex_fakta") ?>\n  <?!= include("web/js_rovi") ?>`]
 ]);
@@ -83,8 +85,9 @@ page("admin", "admin.html", [
 
 page("hinex", "hinex2027/index.html", [
   ['<link rel="stylesheet" href="assets/css/style.css" />', '<?!= include("web/css_hinex") ?>'],
-  ['<script src="assets/js/data.js"></script>\n  <script src="assets/js/app.js"></script>\n  <script src="assets/js/i18n.js"></script>',
-    `${env}\n  <?!= include("web/js_hinex_data") ?>\n  <?!= include("web/js_hinex_app") ?>\n  <?!= include("web/js_hinex_i18n") ?>`]
+  ['<link rel="stylesheet" href="../assets/css/rovi.css" />', '<?!= include("web/css_rovi") ?>'],
+  ['<script src="assets/js/data.js"></script>\n  <script src="assets/js/app.js"></script>\n  <script src="assets/js/i18n.js"></script>\n  <script src="../assets/js/rovi.js"></script>',
+    `${env}\n  <?!= include("web/js_hinex_data") ?>\n  <?!= include("web/js_hinex_app") ?>\n  <?!= include("web/js_hinex_i18n") ?>\n  <?!= include("web/js_rovi") ?>`]
 ]);
 
 console.log("Siap: " + fs.readdirSync(OUT).length + " fail dalam apps-script/web/");
