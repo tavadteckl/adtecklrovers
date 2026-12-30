@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Hasilkan lapisan Rovi yang boleh digerakkan daripada tools/rovi/rovi-asal.webp.
+
+  pip install pillow numpy opencv-python-headless
+  python3 tools/imej-rovi.py [folder_keluaran]
+
+1. Tindih lencana yang herot dalam imej janaan AI: KELANASISWA, logo HINEX, bendera Malaysia, lencana ungu.
+2. Buang latar putih dan asingkan badan, kepala, mata, mulut, lengan bawah, tapak tangan, siku dan lengan bertongkat.
+3. Simpan assets/img/site/rovi-*.webp dan cetak kedudukan setiap lapisan untuk LAPIS dalam assets/js/rovi.js.
+
+Koordinat di bawah khusus untuk imej asal 2048 x 2048 ini; imej dengan postur lain perlukan koordinat baharu."""
+import json, math, sys
+from pathlib import Path
+import cv2
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+AKAR = Path(__file__).resolve().parent
+KELUAR = Path(sys.argv[1]) if len(sys.argv) > 1 else AKAR.parent / "assets/img/site"
+FON = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+SKALA = 0.42
+asal = Image.open(AKAR / "rovi/rovi-asal.webp").convert("RGB")
+assert asal.size == (2048, 2048), asal.size
+
+# ---------- Latar ----------
+UNGU = (255, 0, 255)
+m = asal.copy()
+for p in [(0, 0), (2047, 0), (0, 2047), (2047, 2047), (720, 1300), (1024, 1700)]:
+    ImageDraw.floodfill(m, p, UNGU, thresh=16)
+siluet = (np.any(np.array(m) != UNGU, axis=2) * 255).astype(np.uint8)
+siluet = cv2.GaussianBlur(cv2.erode(cv2.medianBlur(siluet, 5), np.ones((3, 3))), (0, 0), 1.1)
+
+# ---------- Lencana ----------
+S = 4  # lukis 4x kemudian kecilkan
+def kanvas(b): return Image.new("RGBA", ((b[2] - b[0]) * S, (b[3] - b[1]) * S), (0, 0, 0, 0))
+def tampal(im, lap, b):
+    lap = lap.resize((b[2] - b[0], b[3] - b[1]), Image.LANCZOS)
+    im.alpha_composite(lap, (b[0], b[1]))
+
+def buang(im, titik):
+    """Buang lencana lama: isi dengan warna kain di sekelilingnya."""
+    a = np.array(im.convert("RGB")); t = np.zeros(a.shape[:2], np.uint8)
+    cv2.fillPoly(t, [np.array(titik, np.int32)], 255)
+    t[siluet < 200] = 0
+    # latar putih dijadikan warna kain supaya tidak meresap ke dalam lengan baju
+    b = a.copy(); b[siluet < 200] = (112, 172, 180)
+    h = cv2.inpaint(b, t, 9, cv2.INPAINT_TELEA)
+    a[t > 0] = h[t > 0]
+    return Image.fromarray(a).convert("RGBA")
+
+im = asal.convert("RGBA")
+bulat = [(760 + 52 * math.cos(i / 20 * math.tau), 940 + 52 * math.sin(i / 20 * math.tau)) for i in range(20)]
+im = buang(im, bulat)
+im = buang(im, [(764, 875), (784, 860), (812, 868), (838, 896), (822, 916), (800, 898), (768, 888)])
+im = buang(im, [(1236, 868), (1264, 843), (1306, 868), (1280, 900)])
+
+# Logo HINEX: dipampatkan mengikut lengkung lengan baju
+b = (680, 860, 840, 1020)
+logo = Image.open(AKAR / "rovi/logo-hinex.jpeg").convert("RGBA").resize((470, 470), Image.LANCZOS)
+t = Image.new("L", logo.size, 0); ImageDraw.Draw(t).ellipse((5, 5, 464, 464), fill=255); logo.putalpha(t)
+logo = logo.resize((356, 410), Image.LANCZOS).rotate(-24, expand=True, resample=Image.BICUBIC)
+k = kanvas(b); cx, cy = (764 - b[0]) * S, (944 - b[1]) * S
+k.alpha_composite(logo, (cx - logo.width // 2, cy - logo.height // 2)); tampal(im, k, b)
+
+# Jalur KELANASISWA: lengkung sepusat dengan logo
+b = (740, 830, 860, 930); k = kanvas(b); d = ImageDraw.Draw(k)
+px, py = (755 - b[0]) * S, (941 - b[1]) * S
+def lengkung(r, a0, a1): return [(px + r * S * math.cos(math.radians(a)), py + r * S * math.sin(math.radians(a))) for a in np.linspace(a0, a1, 30)]
+def jalur(r0, r1, a0, a1, w): d.polygon(lengkung(r1, a0, a1) + lengkung(r0, a1, a0), fill=w)
+jalur(60, 83, -76, -17, (205, 224, 214, 255)); jalur(61.6, 81.4, -74.6, -18.4, (12, 74, 58, 255))
+f = ImageFont.truetype(FON, 29)
+huruf = "KELANASISWA"; lebar = [f.getlength(h) + 2 for h in huruf]; r = 71.5 * S
+a = -46.5 - math.degrees(sum(lebar) / r) / 2
+for h, w in zip(huruf, lebar):
+    g = Image.new("RGBA", (72, 72), (0, 0, 0, 0)); ImageDraw.Draw(g).text((36, 36), h, font=f, fill="white", anchor="mm")
+    s = a + math.degrees(w / r) / 2; g = g.rotate(-(s + 90), resample=Image.BICUBIC)
+    k.alpha_composite(g, (round(px + r * math.cos(math.radians(s))) - 36, round(py + r * math.sin(math.radians(s))) - 36))
+    a += math.degrees(w / r)
+tampal(im, k, b)
+
+# Bendera Malaysia (nisbah 2:1, 14 jalur, bulan sabit dan bintang 14 bucu)
+B = Image.new("RGBA", (1120, 560), "white"); d = ImageDraw.Draw(B)
+for i in range(0, 14, 2): d.rectangle((0, i * 40, 1120, i * 40 + 39), fill=(204, 0, 0))
+d.rectangle((0, 0, 559, 319), fill=(1, 0, 102))
+d.ellipse((90, 40, 330, 280), fill=(255, 204, 0)); d.ellipse((145, 55, 355, 265), fill=(1, 0, 102))
+d.polygon([(355 + (110 if i % 2 == 0 else 60) * math.sin(i * math.pi / 14), 160 - (110 if i % 2 == 0 else 60) * math.cos(i * math.pi / 14)) for i in range(28)], fill=(255, 204, 0))
+b = (1225, 830, 1325, 910)
+sudut = np.float32([(1265, 846), (1309, 871), (1284, 899), (1239, 871)])
+P = cv2.getPerspectiveTransform(np.float32([(0, 0), (1120, 0), (1120, 560), (0, 560)]), (sudut - np.float32(b[:2])) * S)
+w = cv2.warpPerspective(np.array(B.filter(ImageFilter.GaussianBlur(2))), P, ((b[2] - b[0]) * S, (b[3] - b[1]) * S), flags=cv2.INTER_AREA)
+tampal(im, Image.fromarray(w), b)
+
+# Lencana ungu bulat pada poket kanan pemakai
+b = (965, 962, 1005, 1002); k = kanvas(b); d = ImageDraw.Draw(k)
+d.ellipse((14, 14, 146, 146), fill=(92, 45, 130)); d.ellipse((24, 24, 136, 136), outline="white", width=5)
+d.text((80, 82), "\u269c", font=ImageFont.truetype(FON.replace("-Bold", ""), 92), fill="white", anchor="mm")
+tampal(im, k, b)
+
+# ---------- Lapisan ----------
+rgb = np.array(im.convert("RGB"))
+def topeng(titik):
+    t = np.zeros((2048, 2048), np.uint8); cv2.fillPoly(t, [np.array(titik, np.int32)], 255); return t
+DAGU = [(860, 755), (880, 766), (900, 774), (940, 781), (1000, 787), (1060, 788), (1100, 785), (1125, 780), (1150, 773), (1180, 764), (1220, 750)]
+T_KEPALA = topeng([(660, 100), (1375, 100), (1375, 765)] + DAGU[::-1] + [(660, 758)])
+T_TANGAN = topeng([(1380, 500), (1700, 500), (1700, 790), (1565, 815), (1553, 822), (1535, 822), (1519, 818), (1505, 806), (1492, 797), (1478, 790), (1465, 788), (1452, 782), (1443, 770), (1437, 758), (1380, 700)])
+T_LENGAN = topeng([(1379, 893), (1380, 925), (1388, 948), (1400, 961), (1412, 976), (1428, 987), (1445, 992), (1482, 998), (1700, 960), (1700, 500), (1379, 500)])
+T_TONGKAT = topeng([(440, 560), (640, 560), (640, 1000), (655, 1034), (690, 1042), (703, 1047), (720, 1058), (735, 1077), (742, 1095), (744, 1115), (743, 1135), (740, 1152), (742, 1178), (700, 1200), (700, 1960), (440, 1960)])
+lap = {}
+def simpan(nama, warna, alfa): lap[nama] = np.dstack([warna, alfa])
+sil = lambda t: np.minimum(siluet, t)
+
+badan = rgb.copy(); alfa = siluet.copy()
+for t in (T_KEPALA, T_LENGAN, T_TONGKAT): alfa[t > 0] = 0
+# Sambung leher dan kolar ke atas supaya tiada ruang kosong apabila kepala senget
+dy = np.interp(np.arange(2048), [p[0] for p in DAGU], [p[1] for p in DAGU]).astype(int)
+for x in range(908, 1130):
+    y = dy[x] + 5
+    badan[y - 40:y, x] = badan[y, x]; alfa[y - 40:y, x] = alfa[y, x]
+alfa[1440:] = 0
+alfa[:784, :905] = 0; alfa[:784, 1134:] = 0  # sisa garis dagu di kiri/kanan kolar
+# Buang serpihan tepi yang tertinggal: kekalkan komponen terbesar sahaja
+_, lbl, st, _ = cv2.connectedComponentsWithStats((alfa > 60).astype(np.uint8))
+utama = cv2.dilate((lbl == 1 + st[1:, 4].argmax()).astype(np.uint8), np.ones((5, 5)))
+alfa[utama == 0] = 0
+simpan("badan", badan, alfa)
+
+# Skrin muka dibersihkan, kemudian mata dan mulut menjadi lapisan cahaya
+muka = np.zeros((2048, 2048), np.uint8)
+for c, r in (((927, 527), (68, 90)), ((1149, 527), (68, 90)), ((1039, 650), (104, 60))): cv2.ellipse(muka, c, r, 0, 0, 360, 255, -1)
+bersih = rgb.copy(); y0, y1, x0, x1 = 400, 740, 800, 1290
+bersih[y0:y1, x0:x1] = cv2.inpaint(rgb[y0:y1, x0:x1], muka[y0:y1, x0:x1], 7, cv2.INPAINT_TELEA)
+lembut = cv2.GaussianBlur(bersih, (0, 0), 9); w = cv2.GaussianBlur(muka, (0, 0), 4)[..., None] / 255
+bersih = (bersih * (1 - w) + lembut * w).astype(np.uint8)
+simpan("kepala", bersih, sil(T_KEPALA))
+beza = np.clip(rgb.astype(float) - bersih, 0, 255); cahaya = np.clip(beza.max(axis=2) / 200, 0, 1) * np.clip((rgb[..., 2].astype(float) - rgb[..., 0] - 25) / 40, 0, 1)
+warna = np.clip(bersih + beza / np.maximum(cahaya, .02)[..., None], 0, 255).astype(np.uint8)
+for nama, x0, y0, x1, y1 in (("mata", 850, 430, 1225, 622), ("mulut", 930, 598, 1150, 712)):
+    t = np.zeros((2048, 2048)); t[y0:y1, x0:x1] = 1
+    simpan(nama, warna, (cahaya * t * 255 * (cahaya > .08)).astype(np.uint8))
+
+simpan("tangan", rgb, sil(T_TANGAN))
+lengan = rgb.copy(); alfa = sil(T_LENGAN); alfa[cv2.dilate(T_TANGAN, np.ones((7, 7))) > 0] = 0
+sendi = np.zeros((2048, 2048), np.uint8); cv2.ellipse(sendi, (1500, 803), (52, 20), 28, 0, 360, 255, -1); sendi[T_TANGAN == 0] = 0
+lengan[sendi > 0] = (30, 32, 40); alfa = np.maximum(alfa, sendi)
+simpan("lengan", lengan, alfa)
+# Cakera siku di atas lengan; bahagian yang dahulu terlindung diisi dengan pusingan 180 darjah
+siku = rgb.copy(); cx, cy, r = 1388, 985, 27
+for y in range(cy - r, cy + r + 1):
+    for x in range(cx - r, cx + r + 1):
+        if T_LENGAN[y, x]: siku[y, x] = rgb[2 * cy - y, 2 * cx - x]
+t = np.zeros((2048, 2048), np.uint8); cv2.circle(t, (cx, cy), r, 255, -1, cv2.LINE_AA)
+simpan("siku", siku, t)
+alfa = sil(T_TONGKAT); alfa[1600:][np.ptp(rgb[1600:].astype(int), axis=2) < 30] = 0  # bayang di lantai
+simpan("tongkat", rgb, alfa)
+
+pos = {}
+for nama, a in lap.items():
+    ys, xs = np.where(a[..., 3] > 6); x0, y0, x1, y1 = xs.min() - 2, ys.min() - 2, xs.max() + 3, ys.max() + 3
+    p = Image.fromarray(a[y0:y1, x0:x1].astype(np.uint8), "RGBA").convert("RGBa")
+    p = p.resize((round((x1 - x0) * SKALA), round((y1 - y0) * SKALA)), Image.LANCZOS).convert("RGBA")
+    p.save(KELUAR / f"rovi-{nama}.webp", quality=86, method=6)
+    pos[nama] = [int(x0), int(y0), int(x1 - x0), int(y1 - y0)]
+
+# Avatar bulat
+penuh = im.copy(); penuh.putalpha(Image.fromarray(siluet)); av = penuh.crop((625, 85, 1405, 865))
+bg = Image.new("RGBA", av.size, (214, 238, 248, 255)); bg.alpha_composite(av)
+bg.convert("RGB").resize((224, 224), Image.LANCZOS).save(KELUAR / "rovi-avatar.webp", quality=86)
+if "--semak" in sys.argv: penuh.save("/tmp/rovi-penuh.png")
+print(json.dumps(pos))
