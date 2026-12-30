@@ -458,7 +458,7 @@
      ========================================================= */
   const LAPIS = {
     beg: ["assets/img/site/rovi-beg.webp", 712, 774, 193, 497],
-    tongkat: ["assets/img/site/rovi-tongkat.webp", 462, 586, 285, 1314], badan: ["assets/img/site/rovi-badan.webp", 683, 738, 795, 704],
+    tiang: ["assets/img/site/rovi-tiang.webp", 412, 156, 335, 1744], badan: ["assets/img/site/rovi-badan.webp", 683, 738, 795, 704],
     lengan: ["assets/img/site/rovi-lengan.webp", 1377, 771, 188, 229], tangan: ["assets/img/site/rovi-tangan.webp", 1399, 544, 275, 281],
     siku: ["assets/img/site/rovi-siku.webp", 1358, 955, 61, 61], kepala: ["assets/img/site/rovi-kepala.webp", 677, 134, 690, 657],
     mata: ["assets/img/site/rovi-mata.webp", 873, 456, 331, 168], mulut: ["assets/img/site/rovi-mulut.webp", 958, 596, 194, 97]
@@ -466,7 +466,7 @@
   const lp = (n) => { const [f, x, y, w, h] = LAPIS[n]; return `<image class="rv-${n}" href="${gbr(f)}" x="${x}" y="${y}" width="${w}" height="${h}" />`; };
   const tokoh = document.createElement("div");
   tokoh.className = "rovi__tokoh";
-  tokoh.innerHTML = `<svg viewBox="430 110 1260 1190" aria-hidden="true" focusable="false"><g class="rv-semua">${lp("beg")}${lp("tongkat")}${lp("badan")}<g class="rv-gl">${lp("lengan")}${lp("tangan")}</g>${lp("siku")}<g class="rv-gk">${lp("kepala")}${lp("mata")}${lp("mulut")}</g></g></svg>`;
+  tokoh.innerHTML = `<canvas class="rv-bendera" aria-hidden="true"></canvas><svg viewBox="430 110 1260 1190" aria-hidden="true" focusable="false"><g class="rv-semua">${lp("beg")}<g class="rv-tongkat">${lp("tiang")}<path class="rv-ikat" d="M419 205l56-7M484 741l56-7" /><circle class="rv-a" cx="450" cy="190" r="1" /><circle class="rv-b" cx="515" cy="750" r="1" /></g>${lp("badan")}<g class="rv-gl">${lp("lengan")}${lp("tangan")}</g>${lp("siku")}<g class="rv-gk">${lp("kepala")}${lp("mata")}${lp("mulut")}</g></g></svg><button type="button" class="rovi__kibar"></button>`;
   const kurang = matchMedia("(prefers-reduced-motion: reduce)");
   /* Pose: l = lengan bawah, t = tapak tangan, s = lengan bertongkat, k = kepala (darjah); kx/ky = anjakan kepala, b = badan, by = naik/turun, m = buka mata */
   const pose = (p) => { const d = Object.assign({ l: 0, t: 0, s: 0, k: 0, kx: 0, ky: 0, b: 0, by: 0, m: 1 }, p); Object.keys(d).forEach((k) => tokoh.style.setProperty("--" + k, d[k] + (/^k[xy]$|^by$/.test(k) ? "px" : k === "m" ? "" : "deg"))); };
@@ -478,7 +478,7 @@
     maaf: [[380, { l: 52, t: 14, k: -6, ky: 8, m: .55 }], [260, { l: 52, t: 14, k: 3, ky: 8, m: .55 }], [260, { l: 52, t: 14, k: -6, ky: 8, m: .55 }], [420, { l: 44, t: 8, k: -2, ky: 6, m: .7 }]],
     angguk: [[190, { ky: 14, l: -6 }], [190, { ky: -4 }], [190, { ky: 12, l: -6 }], [220, { ky: 0 }]],
     fikir: [[1000, { l: -24, t: -12, k: -7, kx: -4 }], [400, { l: -18, t: -4, k: -4 }]],
-    semangat: [[260, { by: -26, s: 6, l: -8, t: -8, k: -3 }], [220, { by: 0, s: 0, l: 10 }], [260, { by: -26, s: 6, l: -8, t: -8, k: 3 }], [260, { by: 0 }]],
+    semangat: [[280, { by: -26, s: 9, l: -8, t: -8, k: -3 }], [260, { by: 0, s: -4, l: 10 }], [280, { by: -26, s: 9, l: -8, t: -8, k: 3 }], [280, { by: 0, s: -2 }]],
     diri: [[900, { l: -30, t: -26, k: -3, by: -4 }], [300, { l: -10 }]],
     cakapA: [[520, { l: 26, t: 10, k: 3, b: .8 }], [420, { l: 10, t: -6, k: 1 }]],
     cakapB: [[520, { l: -10, t: -10, k: -3, s: 3, b: -.8 }], [420, { l: 6, t: 4, k: -1 }]]
@@ -495,6 +495,7 @@
     GERAK[nama].forEach(([ms, p]) => { masaGerak.push(setTimeout(() => pose(p), t)); t += ms; });
     masaGerak.push(setTimeout(() => pose({}), t));
     tokoh.dataset.gerak = nama;
+    if (nama === "semangat") tiup(tokoh, .9);
   }
   const mulut = (on) => tokoh.classList.toggle("is-mulut", on);
   /* Cari isyarat dalam ayat; ruang tanpa kata kunci diisi dengan gerak bercakap yang silih berganti */
@@ -537,6 +538,63 @@
   pose({});
 
   /* =========================================================
+     BENDERA HINEX pada hujung tongkat: kain dilukis pada <canvas> sebagai jalur menegak dan ditambat pada dua ikatan
+     (.rv-a, .rv-b) di tongkat, jadi bendera mengikut setiap gerakan Kay-El. Angin bertambah apabila penunjuk melintas,
+     bendera ditekan, atau Kay-El bersorak. Tekstur dijana oleh tools/warna-logo.py.
+     ========================================================= */
+  const GBR_BENDERA = gbr("assets/img/site/rovi-bendera.webp");
+  const angin = new WeakMap();
+  function tiup(el, kuat) { const g = angin.get(el); if (g) g(kuat); }
+  function kibar(el) {
+    const c = $("canvas", el), x = c.getContext("2d"), a = $(".rv-a", el), b = $(".rv-b", el), N = 60;
+    const kain = new Image(); let tekstur = null, kuat = .4, fasa = 0, lalu = 0, id = 0, nampak = false, px = null;
+    angin.set(el, (k) => { kuat = Math.min(1.3, kuat + k); });
+    const tengah = (n, r, s) => { const q = n.getBoundingClientRect(); return [(q.left + q.width / 2 - r.left) * s, (q.top + q.height / 2 - r.top) * s]; };
+    function lukis(dt) {
+      const r = c.getBoundingClientRect(); if (!r.width || !kain.naturalWidth) return;
+      const W = Math.round(c.clientWidth * Math.min(devicePixelRatio || 1, 3)), H = Math.round(W * c.clientHeight / c.clientWidth);
+      if (c.width !== W || c.height !== H) { c.width = W; c.height = H; tekstur = null; }
+      const A = tengah(a, r, W / r.width), B = tengah(b, r, W / r.width), tx = B[0] - A[0], ty = B[1] - A[1], tinggi = Math.hypot(tx, ty), panjang = tinggi * 1.5;
+      if (!tekstur) { /* kecilkan sekali sahaja supaya logo kekal tajam */
+        tekstur = document.createElement("canvas"); tekstur.height = Math.max(1, Math.round(tinggi)); tekstur.width = Math.round(tekstur.height * 1.5);
+        const k = tekstur.getContext("2d"); k.imageSmoothingQuality = "high"; k.drawImage(kain, 0, 0, tekstur.width, tekstur.height);
+      }
+      const asas = .4 + .12 * Math.sin(fasa * .17) + (el.classList.contains("is-mulut") ? .12 : 0);
+      kuat += (asas - kuat) * Math.min(1, dt * .9); fasa += dt * (2.4 + 5 * kuat);
+      const P = [A], teduh = [0], ds = panjang / N;
+      for (let i = 1; i <= N; i++) {
+        const u = i / N, mula = Math.min(1, u * 2.4), g = u * 7.4 - fasa;
+        const naik = mula * (.05 + .2 * kuat) * Math.sin(g) + .13 * (1 - Math.min(1, kuat)) * u, dalam = mula * (.3 + .38 * Math.min(1, kuat)) * Math.sin(g + 1.1);
+        P.push([P[i - 1][0] - ds * Math.cos(dalam) * Math.cos(naik), P[i - 1][1] + ds * Math.sin(naik)]); teduh.push(dalam);
+      }
+      x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H);
+      const tw = tekstur.width, th = tekstur.height, sw = tw / N;
+      for (let i = N - 1; i >= 0; i--) {
+        const p = P[i + 1], q = P[i], sx = (N - 1 - i) * sw, lebih = i ? Math.min(1.2, tw - sx - sw) : 0;
+        x.setTransform((q[0] - p[0]) / sw, (q[1] - p[1]) / sw, tx / th, ty / th, p[0], p[1]);
+        x.drawImage(tekstur, sx, 0, sw + lebih, th, 0, 0, sw + lebih, th);
+      }
+      x.setTransform(1, 0, 0, 1, 0, 0);
+      const cahaya = x.createLinearGradient(A[0], 0, P[N][0], 0), jarak = A[0] - P[N][0];
+      for (let i = 0; i <= N; i += 3) { const s = teduh[i]; cahaya.addColorStop(Math.min(1, Math.max(0, (A[0] - P[i][0]) / jarak)), s > 0 ? `rgba(0,0,0,${(s * .38).toFixed(3)})` : `rgba(255,255,255,${(-s * .28).toFixed(3)})`); }
+      x.beginPath(); P.forEach((p, i) => (i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]))); for (let i = N; i >= 0; i--) x.lineTo(P[i][0] + tx, P[i][1] + ty); x.closePath();
+      x.fillStyle = cahaya; x.fill(); x.lineWidth = Math.max(1, W / 420); x.strokeStyle = "rgba(255,255,255,.45)"; x.stroke();
+    }
+    const bingkai = (t) => { id = 0; if (!nampak) return; lukis(Math.min(.05, (t - lalu) / 1000 || 0)); lalu = t; mula(); };
+    function mula() { if (!id && nampak && !kurang.matches) id = requestAnimationFrame(bingkai); }
+    const segar = () => { if (kurang.matches) lukis(0); mula(); };
+    kain.onload = segar; kain.src = GBR_BENDERA;
+    new IntersectionObserver((e) => { nampak = e[e.length - 1].isIntersecting; if (nampak) segar(); }).observe(c);
+    new ResizeObserver(segar).observe(c); kurang.addEventListener("change", segar);
+    addEventListener("pointermove", (e) => {
+      if (!nampak) return;
+      const r = c.getBoundingClientRect(), dekat = e.clientX > r.left - 40 && e.clientX < r.right + 40 && e.clientY > r.top - 40 && e.clientY < r.bottom + 40;
+      if (dekat && px) kuat = Math.min(1.15, kuat + Math.hypot(e.clientX - px[0], e.clientY - px[1]) * .0022);
+      px = dekat ? [e.clientX, e.clientY] : null;
+    }, { passive: true });
+  }
+
+  /* =========================================================
      ANTARA MUKA
      ========================================================= */
   const root = document.createElement("div");
@@ -565,6 +623,14 @@
   document.body.appendChild(root);
   const btn = $(".rovi__btn", root), panel = $(".rovi__panel", root), log = $(".rovi__log", root), form = $(".rovi__form", root), input = $("input", form), set = $(".rovi__set", root), sapa = $(".rovi__sapa", root), tur = $(".rovi__tur", root), edge = $(".rovi__edge", root), pentas = $(".rovi__pentas", root);
   pentas.appendChild(tokoh);
+  kibar(tokoh);
+  let kenalBendera = false;
+  $(".rovi__kibar", tokoh).addEventListener("click", () => {
+    tiup(tokoh, 1); if (!kurang.matches) jalan("semangat");
+    if (kenalBendera || panel.hidden) return;
+    kenalBendera = true;
+    mesej({ t: L("Ini bendera HINEX CAMP XV 2027. Sentuh atau lalukan penunjuk pada bendera untuk mengibarkannya!", "This is the HINEX CAMP XV 2027 flag. Tap it or sweep your pointer across it to make it fly!"), a: [tanya(L("Apa itu HINEX CAMP 2027?", "What is HINEX CAMP 2027?"))] }, "rovi");
+  });
   const telefon = () => matchMedia("(max-width: 560px)").matches;
   const halus = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
 
@@ -642,6 +708,7 @@
   function label() {
     $(".sr", btn).textContent = L("Tanya Kay-El, pemandu laman", "Ask Kay-El, the site guide");
     panel.setAttribute("aria-label", L("Kay-El, pemandu laman", "Kay-El, site guide"));
+    $$(".rovi__kibar").forEach((x) => x.setAttribute("aria-label", L("Kibarkan bendera HINEX CAMP", "Wave the HINEX CAMP flag")));
     $(".rovi__nama small", root).textContent = L("Pemandu laman", "Site guide");
     $(".rovi__sapatxt", root).textContent = HX ? L("Ada soalan tentang HINEX?", "Questions about HINEX?") : L("Hai, saya Kay-El! Ada soalan?", "Hi, I'm Kay-El! Any questions?");
     $(".rovi__sapax", root).setAttribute("aria-label", L("Tutup sapaan", "Dismiss greeting"));
@@ -797,7 +864,8 @@
   if (!SOLO && simpan.get(K_SAPA) !== "1") setTimeout(() => { if (panel.hidden && langkah < 0) sapa.hidden = false; }, 2500);
   /* Banner jemputan HINEX di laman utama: tokoh yang sama, digerakkan oleh CSS (rovi.css) */
   const jemput = $("[data-rovi-jemput]");
-  if (jemput) { const k = tokoh.cloneNode(true); k.className = "rovi__tokoh"; jemput.appendChild(k); }
+  if (jemput) { const k = tokoh.cloneNode(true); k.className = "rovi__tokoh"; jemput.appendChild(k); kibar(k);
+    $(".rovi__kibar", k).addEventListener("click", () => { tiup(k, 1); k.classList.remove("is-sorak"); void k.offsetWidth; k.classList.add("is-sorak"); }); }
   $$("[data-tanya-hinex]").forEach((b) => b.addEventListener("click", () => { if (panel.hidden) buka(); hantar(L("Apa itu HINEX CAMP 2027?", "What is HINEX CAMP 2027?")); }));
   window.__rovi = { jawab, buka };
 })();
