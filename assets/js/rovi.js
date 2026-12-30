@@ -7,7 +7,8 @@
      Tiada AI luar, tiada kunci API dan soalan pelawat tidak dihantar ke mana-mana pelayan.
    - Jika fakta tiada, Rovi menyatakannya dan memberi saluran hubungan. JANGAN tambah jawapan tekaan.
    - Suara guna Web Speech API pelayar. Osman, Yasmin, Ryan, Sonia, Wayne dan Luna ialah suara
-     "Online (Natural)" yang dibekalkan oleh Microsoft Edge; pelayar lain guna suara peranti.
+     "Online (Natural)" yang dibekalkan oleh Microsoft Edge pada KOMPUTER; pelayar lain guna suara peranti.
+     Edge pada telefon tidak membekalkannya (Android: senarai suara kosong; iPhone/iPad: enjin Safari).
    ========================================================= */
 (() => {
   "use strict";
@@ -555,22 +556,72 @@
         <button type="button" class="rovi__ic" data-r="tutup">${ikon('<path d="M6 6l12 12M18 6 6 18"/>')}</button>
       </header>
       <div class="rovi__set" id="roviSet" hidden></div>
+      <div class="rovi__edge" role="note" hidden></div>
       <div class="rovi__pentas"></div>
       <div class="rovi__log" role="log" aria-live="polite" tabindex="0"></div>
       <form class="rovi__form"><input type="text" maxlength="200" autocomplete="off" enterkeyhint="send" /><button type="submit">${ikon('<path d="M4 12h15M13 6l6 6-6 6"/>')}</button></form>
     </section>
     <section class="rovi__tur" role="dialog" hidden></section>`;
   document.body.appendChild(root);
-  const btn = $(".rovi__btn", root), panel = $(".rovi__panel", root), log = $(".rovi__log", root), form = $(".rovi__form", root), input = $("input", form), set = $(".rovi__set", root), sapa = $(".rovi__sapa", root), tur = $(".rovi__tur", root), pentas = $(".rovi__pentas", root);
+  const btn = $(".rovi__btn", root), panel = $(".rovi__panel", root), log = $(".rovi__log", root), form = $(".rovi__form", root), input = $("input", form), set = $(".rovi__set", root), sapa = $(".rovi__sapa", root), tur = $(".rovi__tur", root), edge = $(".rovi__edge", root), pentas = $(".rovi__pentas", root);
   pentas.appendChild(tokoh);
   const telefon = () => matchMedia("(max-width: 560px)").matches;
   const halus = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
 
+  /* ---------- Makluman "buka dalam Microsoft Edge" ----------
+     Alamat www ditulis penuh kerana laman dibenam dalam Google Sites (location = alamat Apps Script).
+     microsoft-edge: hanya untuk Windows; Mac/Linux dapat pautan muat turun dan telefon hanya salin pautan. */
+  const WWW = "https://www.adtecklrovers.my/";
+  const alamat = () => {
+    if (!HX) return WWW;
+    const jenis = document.documentElement.classList;
+    return WWW + "hinex2027" + (jenis.contains("solo-tj") ? "/tinjauan" : jenis.contains("solo-mt") ? "/muat-turun" : "");
+  };
+  const UA = navigator.userAgent, MUDAH = /Android|iPhone|iPad|iPod|Mobile/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+  const EDGE_PC = /\bEdg\//.test(UA) && !MUDAH, WINDOWS = /Windows NT/.test(UA) && !MUDAH;
+  const K_EDGE = "adtecklrovers.rovi.edge";
+  let tutupEdge = simpan.get(K_EDGE) === "1", edgeKini = "", notaEdge = "";
+  function lukisEdge() {
+    /* Tetapan suara sentiasa menunjukkannya; di luar tetapan boleh ditutup, dan di telefon hanya apabila suara dihidupkan */
+    const dlmSet = !set.hidden, papar = !EDGE_PC && !cariSuara().tepat && (dlmSet || (!tutupEdge && (!MUDAH || bunyi)));
+    edge.hidden = !papar;
+    if (!papar) { edgeKini = ""; return; }
+    const nama = L("Osman dan Yasmin", "Sonia and Ryan");
+    const teks = MUDAH ? L(`Untuk suara ${nama} yang lebih jelas, buka laman ini dalam Microsoft Edge pada komputer.`, `For the clearer ${nama} voices, open this site in Microsoft Edge on a computer.`)
+      : L(`Suara saya lebih jelas dalam Microsoft Edge, dengan suara ${nama}.`, `I sound clearer in Microsoft Edge, with the ${nama} voices.`);
+    const html = `<p>${esc(teks)}</p>${dlmSet ? "" : `<button type="button" class="rovi__edgex" data-e="tutup" aria-label="${L("Tutup makluman", "Dismiss notice")}">×</button>`}
+      <div class="rovi__acts">${WINDOWS ? `<a class="rovi__act" data-e="buka" target="_top" href="microsoft-edge:${alamat()}">${L("Buka dalam Edge", "Open in Edge")}</a>` : ""}<button type="button" class="rovi__act rovi__act--tanya" data-e="salin">${L("Salin pautan", "Copy link")}</button>${!WINDOWS && !MUDAH ? `<a class="rovi__act rovi__act--tanya" href="https://www.microsoft.com/edge/download" target="_blank" rel="noopener">${L("Muat turun Edge", "Get Edge")} ↗</a>` : ""}</div>
+      <p class="rovi__nota" role="status">${esc(notaEdge)}</p>`;
+    if (html === edgeKini) return;
+    const fokus = edge.contains(document.activeElement) ? document.activeElement.dataset.e : "";
+    edge.innerHTML = edgeKini = html;
+    const f = fokus && $(`[data-e="${fokus}"]`, edge); if (f) f.focus();
+  }
+  function salin(teks, siap) {
+    const lama = () => {
+      const t = document.createElement("textarea"); t.value = teks; t.readOnly = true; t.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(t); t.select();
+      let jaya = false; try { jaya = document.execCommand("copy"); } catch (e) { /* disekat */ }
+      t.remove(); siap(jaya);
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(teks).then(() => siap(true), lama); else lama();
+  }
+  edge.addEventListener("click", (e) => {
+    const x = e.target.closest("[data-e]"); if (!x) return;
+    if (x.dataset.e === "tutup") { tutupEdge = true; simpan.set(K_EDGE, "1"); lukisEdge(); if (!telefon()) input.focus({ preventScroll: true }); return; }
+    if (x.dataset.e === "buka") { senyap(); setTimeout(() => { notaEdge = L("Pilih \"Buka\" jika pelayar bertanya. Jika Edge tidak terbuka, salin pautan dan tampal dalam Edge.", "Choose \"Open\" if your browser asks. If Edge does not open, copy the link and paste it into Edge."); lukisEdge(); }, 300); return; }
+    salin(alamat(), (ok) => {
+      notaEdge = ok && MUDAH ? L("Pautan disalin. Buka pautan ini dalam Microsoft Edge pada komputer.", "Link copied. Open it in Microsoft Edge on a computer.") : ok ? L("Pautan disalin. Tampal dalam bar alamat Microsoft Edge.", "Link copied. Paste it into the Microsoft Edge address bar.") : L("Taip alamat ini dalam Microsoft Edge: ", "Type this address in Microsoft Edge: ") + alamat();
+      lukisEdge(); const b = $('[data-e="salin"]', edge); if (b) b.focus({ preventScroll: true });
+    });
+  });
+
   function lukisSuara() {
     if (!root.isConnected || !set) return;
+    lukisEdge();
     const b = bhs(), { v, tepat } = cariSuara(), id = pilihan[b];
     let nota;
-    if (!synth || (!v && senarai.length) || (!senarai.length && sudahTunggu)) nota = L("Pelayar ini tiada suara untuk bahasa ini. Buka laman dalam Microsoft Edge untuk mendengar Osman atau Yasmin.", "This browser has no English voice. Open the site in Microsoft Edge to hear these voices.");
+    if (!synth || (!v && senarai.length) || (!senarai.length && sudahTunggu)) nota = L("Pelayar ini tiada suara untuk bahasa ini.", "This browser has no English voice.");
     else if (v && !tepat) nota = L(`Suara ${id} dibekalkan oleh Microsoft Edge. Pelayar ini menggunakan suara peranti: ${v.name}.`, `${id}'s voice is supplied by Microsoft Edge. This browser is using a device voice: ${v.name}.`);
     else nota = v ? L(`Suara ${id} sedia digunakan.`, `${id}'s voice is ready.`) : L("Memuatkan suara…", "Loading voices…");
     const jan = { p: L("perempuan", "female"), l: L("lelaki", "male") };
@@ -600,7 +651,7 @@
     Object.keys(nama).forEach((k) => { const x = $(`[data-r="${k}"]`, root); x.setAttribute("aria-label", nama[k]); x.title = nama[k]; });
     const bb = $('[data-r="bunyi"]', root); bb.innerHTML = bunyi ? I_BUNYI : I_SENYAP; bb.setAttribute("aria-pressed", bunyi);
   }
-  const setBunyi = (on) => { bunyi = on; simpan.set("adtecklrovers.rovi.bunyi", on ? "1" : "0"); if (!on) senyap(); label(); };
+  const setBunyi = (on) => { bunyi = on; simpan.set("adtecklrovers.rovi.bunyi", on ? "1" : "0"); if (!on) senyap(); label(); lukisEdge(); };
 
   /* ---------- Mesej ---------- */
   const teksPenuh = (j) => [j.t].concat((j.li || []).map((x) => x.replace(/\.?$/, ".")), j.n || "").filter(Boolean).join(" ");
@@ -735,7 +786,7 @@
   });
   root.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; e.stopPropagation(); if (langkah >= 0) { tamatTur(); btn.focus(); } else if (!panel.hidden) tutup(true); });
   document.addEventListener("rovers:lang", () => {
-    senyap(); label(); lukisSuara();
+    senyap(); notaEdge = ""; label(); lukisSuara();
     if (langkah >= 0) return lukisTur(false);
     if (log.children.length) { const kosong = log.querySelectorAll(".rovi__m").length <= 1; if (kosong) sambut(); else mesej({ t: L("Baik, saya akan menjawab dalam Bahasa Melayu.", "Sure, I'll answer in English from now on.") }, "rovi"); }
   });
