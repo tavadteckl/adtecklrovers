@@ -1,6 +1,7 @@
 /* =========================================================
    ROVI: pemandu laman ADTEC KL Rovers (soal jawab, navigasi, lawatan berpandu, suara)
 
+   - Nama paparan maskot ialah "Kay-El" (dahulu Rovi). Nama fail, kelas CSS dan kunci storan kekal "rovi".
    - Jawapan dijana HANYA daripada data laman: window.ROVERS (data/site.json + Google Sheets),
      takwim (app.js), window.HINEX (hinex2027/assets/js/data.js) dan pautan dalam index.html.
      Tiada AI luar, tiada kunci API dan soalan pelawat tidak dihantar ke mana-mana pelayan.
@@ -323,15 +324,15 @@
   /* ---------- Otak: soalan -> jawapan ---------- */
   let konteks = "";
   function jawab(soalan) {
-    const asal = norm(soalan), kata = asal.split(" ").filter(Boolean).map(betul), q = kata.join(" ");
+    const asal = norm(soalan).replace(/\b(kay ?el+|kei ?el+)\b|^(hai|hi|hello|helo|hey) kl$/g, (m, n, s) => (s ? s + " " : "") + "rovi"), kata = asal.split(" ").filter(Boolean).map(betul), q = kata.join(" ");
     const isi = kata.filter((k) => !HENTI.has(k));
     if (!q) return bantuan();
     const lama = konteks; konteks = "";
 
     /* Sembang ringkas (seluruh ayat sahaja) */
-    if (/^(hai|hi|hello|helo|hey|salam|assalamualaikum|selamat (pagi|petang|tengah hari|malam)|good (morning|afternoon|evening))( rovi)?$/.test(q)) return { t: L("Hai! Saya Rovi. Apa yang anda ingin tahu?", "Hi! I'm Rovi. What would you like to know?"), a: contoh() };
+    if (/^(hai|hi|hello|helo|hey|salam|assalamualaikum|selamat (pagi|petang|tengah hari|malam)|good (morning|afternoon|evening))( rovi)?$/.test(q)) return { t: L("Hai! Saya Kay-El. Apa yang anda ingin tahu?", "Hi! I'm Kay-El. What would you like to know?"), a: contoh() };
     if (/^(terima kasih|tq|thanks?|thank you|tima kasih)\b/.test(q) && kata.length < 6) return { t: L("Sama-sama! Tanya lagi jika perlu.", "You're welcome! Ask away if you need more.") };
-    if (/(siapa|apa|who|what).*(rovi|awak|anda|kamu|you)$|^rovi$|nama (awak|kamu|anda)|your name/.test(q)) return { t: HX ? L("Saya Rovi, robot pemandu laman HINEX CAMP 2027. Saya menjawab berdasarkan maklumat dalam laman ini sahaja.", "I'm Rovi, the robot guide for the HINEX CAMP 2027 site. I answer only from information on this site.") : L("Saya Rovi, robot pemandu laman ADTEC KL Rovers. Saya menjawab berdasarkan maklumat dalam laman ini sahaja.", "I'm Rovi, the robot guide for the ADTEC KL Rovers site. I answer only from information on this site."), a: contoh() };
+    if (/(siapa|apa|who|what).*(rovi|awak|anda|kamu|you)( ini| itu)?$|^rovi$|nama (awak|kamu|anda)|your name/.test(q)) return { t: HX ? L("Saya Kay-El, robot pemandu laman HINEX CAMP 2027. Saya menjawab berdasarkan maklumat dalam laman ini sahaja.", "I'm Kay-El, the robot guide for the HINEX CAMP 2027 site. I answer only from information on this site.") : L("Saya Kay-El, robot pemandu laman ADTEC KL Rovers. Saya menjawab berdasarkan maklumat dalam laman ini sahaja.", "I'm Kay-El, the robot guide for the ADTEC KL Rovers site. I answer only from information on this site."), a: contoh() };
     if (/lawatan berpandu|pandu saya|bawa saya|\btour\b|guide me|show me around/.test(q)) return { t: L("Jom, saya tunjukkan bahagian utama laman ini.", "Let's go, I'll show you the main sections."), a: SOLO ? [bHinex()] : bLawatan() };
     if (/^(tolong|bantuan|help|menu)$|(apa|what) .*(boleh|can) .*(bantu|jawab|help|do|buat)/.test(q)) return bantuan();
     if (/(tukar|pilih|change|switch).*(bahasa|language|suara|voice)|\b(osman|yasmin)\b/.test(q) && !/binti|bin /.test(q)) return { t: L("Tekan ikon tetapan di atas untuk memilih bahasa dan suara saya.", "Press the settings icon above to choose the language and my voice."), a: [{ jenis: "tetapan", teks: L("Buka tetapan suara", "Open voice settings") }] };
@@ -425,6 +426,8 @@
   let giliran = 0;
   function senyap() { giliran++; if (synth) synth.cancel(); root.classList.remove("is-cakap"); rehat(); }
   function sebut(teks) {
+    /* Ejaan fonetik untuk sebutan sahaja: "Kay-El" berbunyi seperti "KL" */
+    teks = String(teks).replace(/Kay-El/g, bhs() === "en" ? "Kay Ell" : "Kei El");
     senyap();
     if (!synth) return false;
     if (!senarai.length) muatSuara();
@@ -453,7 +456,7 @@
      Lapisan dijana oleh tools/imej-rovi.py; [x, y, lebar, tinggi] dalam koordinat imej asal 2048 px.
      ========================================================= */
   const LAPIS = {
-    beg: ["assets/img/site/rovi-beg.webp", 709, 772, 197, 502],
+    beg: ["assets/img/site/rovi-beg.webp", 712, 774, 193, 497],
     tongkat: ["assets/img/site/rovi-tongkat.webp", 462, 586, 285, 1314], badan: ["assets/img/site/rovi-badan.webp", 683, 738, 795, 704],
     lengan: ["assets/img/site/rovi-lengan.webp", 1377, 771, 188, 229], tangan: ["assets/img/site/rovi-tangan.webp", 1399, 544, 275, 281],
     siku: ["assets/img/site/rovi-siku.webp", 1358, 955, 61, 61], kepala: ["assets/img/site/rovi-kepala.webp", 677, 134, 690, 657],
@@ -546,7 +549,7 @@
     <section class="rovi__panel" id="roviPanel" role="dialog" hidden>
       <header class="rovi__head">
         <img src="${AVATAR}" alt="" width="44" height="44" />
-        <span class="rovi__nama"><b>Rovi</b><small></small></span>
+        <span class="rovi__nama"><b>Kay-El</b><small></small></span>
         <button type="button" class="rovi__ic" data-r="bunyi"></button>
         <button type="button" class="rovi__ic" data-r="tetapan" aria-expanded="false" aria-controls="roviSet">${I_TETAPAN}</button>
         <button type="button" class="rovi__ic" data-r="tutup">${ikon('<path d="M6 6l12 12M18 6 6 18"/>')}</button>
@@ -585,10 +588,10 @@
   } else lukisSuara();
 
   function label() {
-    $(".sr", btn).textContent = L("Tanya Rovi, pemandu laman", "Ask Rovi, the site guide");
-    panel.setAttribute("aria-label", L("Rovi, pemandu laman", "Rovi, site guide"));
+    $(".sr", btn).textContent = L("Tanya Kay-El, pemandu laman", "Ask Kay-El, the site guide");
+    panel.setAttribute("aria-label", L("Kay-El, pemandu laman", "Kay-El, site guide"));
     $(".rovi__nama small", root).textContent = L("Pemandu laman", "Site guide");
-    $(".rovi__sapatxt", root).textContent = HX ? L("Ada soalan tentang HINEX?", "Questions about HINEX?") : L("Hai, saya Rovi! Ada soalan?", "Hi, I'm Rovi! Any questions?");
+    $(".rovi__sapatxt", root).textContent = HX ? L("Ada soalan tentang HINEX?", "Questions about HINEX?") : L("Hai, saya Kay-El! Ada soalan?", "Hi, I'm Kay-El! Any questions?");
     $(".rovi__sapax", root).setAttribute("aria-label", L("Tutup sapaan", "Dismiss greeting"));
     input.placeholder = L("Taip soalan anda…", "Type your question…");
     input.setAttribute("aria-label", L("Soalan anda", "Your question"));
@@ -630,7 +633,7 @@
   function sambut() {
     log.innerHTML = "";
     konteks = "";
-    const j = { t: HX ? L("Hai, saya Rovi! Selamat datang ke HINEX CAMP 2027. Tanya saya apa-apa tentang program ini.", "Hi, I'm Rovi! Welcome to HINEX CAMP 2027. Ask me anything about the programme.") : L("Hai, saya Rovi! Tanya saya apa-apa tentang ADTEC KL Rovers, atau ikut lawatan berpandu.", "Hi, I'm Rovi! Ask me anything about ADTEC KL Rovers, or take the guided tour."), a: bLawatan().concat(contoh()) };
+    const j = { t: HX ? L("Hai, saya Kay-El! Selamat datang ke HINEX CAMP 2027. Tanya saya apa-apa tentang program ini.", "Hi, I'm Kay-El! Welcome to HINEX CAMP 2027. Ask me anything about the programme.") : L("Hai, saya Kay-El! Tanya saya apa-apa tentang ADTEC KL Rovers, atau ikut lawatan berpandu.", "Hi, I'm Kay-El! Ask me anything about ADTEC KL Rovers, or take the guided tour."), a: bLawatan().concat(contoh()) };
     mesej(j, "rovi"); log.scrollTop = 0;
     return j;
   }
@@ -695,8 +698,8 @@
   function lukisTur(gerak) {
     const S = LANGKAH(), s = S[langkah], akhir = langkah === S.length - 1;
     if (gerak) pergi(s[0], s[1], s[2]);
-    tur.setAttribute("aria-label", L("Lawatan berpandu Rovi", "Rovi's guided tour"));
-    tur.innerHTML = `<div><p aria-live="polite">${esc(s[3])}</p><div class="rovi__turk"><small>${langkah + 1} / ${S.length}</small><button type="button" data-t="tamat">${L("Tamat", "End")}</button>${langkah ? `<button type="button" data-t="-1">${L("Kembali", "Back")}</button>` : ""}<button type="button" class="utama" data-t="${akhir ? "tanya" : "1"}">${akhir ? L("Tanya Rovi", "Ask Rovi") : L("Seterusnya", "Next")}</button></div></div>`;
+    tur.setAttribute("aria-label", L("Lawatan berpandu Kay-El", "Kay-El's guided tour"));
+    tur.innerHTML = `<div><p aria-live="polite">${esc(s[3])}</p><div class="rovi__turk"><small>${langkah + 1} / ${S.length}</small><button type="button" data-t="tamat">${L("Tamat", "End")}</button>${langkah ? `<button type="button" data-t="-1">${L("Kembali", "Back")}</button>` : ""}<button type="button" class="utama" data-t="${akhir ? "tanya" : "1"}">${akhir ? L("Tanya Kay-El", "Ask Kay-El") : L("Seterusnya", "Next")}</button></div></div>`;
     tur.prepend(tokoh);
     $(".utama", tur).focus({ preventScroll: true });
     ucap(s[3]);
@@ -722,7 +725,7 @@
     }
     if (s) {
       pilihan[bhs()] = s.dataset.suara; simpan.set("adtecklrovers.rovi.suara." + bhs(), s.dataset.suara);
-      setBunyi(true); lukisSuara(); ucap(L("Hai, saya Rovi. Beginilah suara saya.", "Hi, I'm Rovi. This is how I sound."));
+      setBunyi(true); lukisSuara(); ucap(L("Hai, saya Kay-El. Beginilah suara saya.", "Hi, I'm Kay-El. This is how I sound."));
     }
     if (t) {
       if (t.dataset.t === "tamat") { tamatTur(); btn.focus({ preventScroll: true }); }
