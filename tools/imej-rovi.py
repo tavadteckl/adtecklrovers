@@ -458,6 +458,17 @@ t = np.zeros((2048, 2048), np.uint8); cv2.circle(t, (cx, cy), r, 255, -1, cv2.LI
 simpan("siku", siku, t)
 alfa = sil(T_TONGKAT); alfa[1600:][np.ptp(rgb[1600:].astype(int), axis=2) < 30] = 0  # bayang di lantai
 simpan("tongkat", rgb, alfa)
+# "tiang" = tongkat yang dipanjangkan ke atas untuk bendera: tekstur kayu 586-870 disalin dua kali ke atas mengikut condong tongkat
+tiang = lap["tongkat"].astype(np.float32)
+for naik in (215, 430):
+    potong = lap["tongkat"][580:872, 440:600].astype(np.float32); geser = -round(naik * .117)
+    y0, x0 = 580 - naik, 440 + geser; w = np.ones(292, np.float32); w[-26:] = np.linspace(1, 0, 26)
+    if naik == 215: tiang[580:646, 440:600] *= np.linspace(0, 1, 66)[:, None, None] ** .5
+    else: tiang[365:431, 415:575] *= np.linspace(0, 1, 66)[:, None, None] ** .5
+    sasar = tiang[y0:y0 + 292, x0:x0 + 160]; al = potong[..., 3:] / 255 * w[:, None, None]
+    ab = sasar[..., 3:] / 255 * (1 - al); jum = np.maximum(al + ab, 1e-3)
+    tiang[y0:y0 + 292, x0:x0 + 160] = np.dstack([(potong[..., :3] * al + sasar[..., :3] * ab) / jum, jum * 255 * (jum > .01)])
+lap["tiang"] = np.clip(tiang, 0, 255).astype(np.uint8)
 
 pos = {}
 for nama, a in lap.items():
