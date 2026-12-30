@@ -4,7 +4,8 @@
   pip install pillow numpy opencv-python-headless
   python3 tools/imej-rovi.py [folder_keluaran]
 
-1. Tindih lencana yang herot dalam imej janaan AI: KELANASISWA, logo HINEX, bendera Malaysia, lencana ungu.
+1. Tindih lencana yang herot dalam imej janaan AI: KELANASISWA, logo HINEX, bendera Malaysia, lencana ungu,
+   tanda nama dan warna skarf.
 2. Buang latar putih dan asingkan badan, kepala, mata, mulut, lengan bawah, tapak tangan, siku dan lengan bertongkat.
 3. Simpan assets/img/site/rovi-*.webp dan cetak kedudukan setiap lapisan untuk LAPIS dalam assets/js/rovi.js.
 
@@ -95,6 +96,47 @@ b = (965, 962, 1005, 1002); k = kanvas(b); d = ImageDraw.Draw(k)
 d.ellipse((14, 14, 146, 146), fill=(92, 45, 130)); d.ellipse((24, 24, 136, 136), outline="white", width=5)
 d.text((80, 82), "\u269c", font=ImageFont.truetype(FON.replace("-Bold", ""), 92), fill="white", anchor="mm")
 tampal(im, k, b)
+
+# Tanda nama: biru kehijauan, bingkai hijau gelap, huruf putih (rujukan: tag nama sebenar)
+N = Image.new("RGB", (1088, 344), (12, 61, 52)); d = ImageDraw.Draw(N)
+d.rectangle((38, 38, 1049, 305), fill=(15, 118, 144))
+d.text((544, 174), "ROVI", font=ImageFont.truetype(FON.replace("DejaVuSans-Bold", "../liberation/LiberationSans-Bold"), 200), fill="white", anchor="mm")
+b = (890, 900, 1010, 950)
+sudut = np.float32([(902.5, 912.5), (993.8, 910.2), (994.6, 939.4), (904, 942.6)])
+P = cv2.getPerspectiveTransform(np.float32([(0, 0), (1088, 0), (1088, 344), (0, 344)]), (sudut - np.float32(b[:2])) * S)
+w = cv2.warpPerspective(np.array(N.convert("RGBA").filter(ImageFilter.GaussianBlur(1.5))), P, ((b[2] - b[0]) * S, (b[3] - b[1]) * S), flags=cv2.INTER_AREA)
+tampal(im, Image.fromarray(w), b)
+
+# Skarf: warna asas biru, dengan jalur kuning, biru muda dan merah (rujukan: skarf pengakap sebenar).
+# Jalur asal dibuang, bayang lipatan kain dikekalkan, kemudian jalur baharu dilukis. Titik dalam skala 3x dari (890, 760).
+def skala3(ts): return np.array([(890 + x / 3, 760 + y / 3) for x, y in ts])
+def isi(ts):
+    t = np.zeros((2048, 2048), np.uint8); cv2.fillPoly(t, [np.round(skala3(ts) * 16).astype(np.int32)], 255, cv2.LINE_AA, 4); return t
+KIRI = [(446, 425), (518, 415), (546, 640), (548, 800), (540, 1000), (536, 1100), (474, 1250), (452, 1200), (444, 1140), (416, 1040), (410, 830), (416, 600), (430, 480)]
+KANAN = [(512, 415), (574, 428), (606, 500), (634, 600), (664, 780), (680, 900), (678, 1060), (662, 1240), (628, 1205), (582, 1100), (570, 1010), (556, 830), (543, 640)]
+LEHER = [[(302, 278), (340, 190), (398, 186), (478, 265), (486, 292), (436, 304), (430, 322), (376, 330), (318, 306)], [(504, 292), (540, 240), (606, 176), (634, 200), (664, 265), (640, 308), (580, 330), (572, 298)]]
+a = np.array(im.convert("RGB")).astype(np.float32); r_, g_, b_ = a[..., 0], a[..., 1], a[..., 2]
+baju = ((b_ - r_ > 40) & (g_ > 84)).astype(np.uint8)
+_, lbl, st, _ = cv2.connectedComponentsWithStats(baju)
+baju = cv2.GaussianBlur((baju * (st[lbl, 4] > 3000)).astype(np.float32), (0, 0), .8)
+ekor = np.maximum(isi(KIRI), isi(KANAN)); leher = np.maximum(isi(LEHER[0]), isi(LEHER[1]))
+kain = np.maximum(ekor, leher).astype(np.float32) / 255 * (1 - baju)
+terang = a @ np.float32([.3, .59, .11])
+lama = ((a.max(axis=2) > 105) & (kain > .2)).astype(np.uint8)
+jingga = cv2.GaussianBlur(((r_ - b_ > 60) & (leher > 0)).astype(np.float32), (0, 0), .7)
+bayang = cv2.inpaint(np.clip(terang, 0, 255).astype(np.uint8), cv2.dilate(lama, np.ones((5, 5))), 7, cv2.INPAINT_TELEA).astype(np.float32)
+bayang = np.clip((bayang / np.median(bayang[(kain > .9) & (lama == 0)])) ** .8, .45, 1.16)[..., None]
+baru = np.tile(np.float32([36, 106, 144]), (2048, 2048, 1))
+def warnai(top, w):
+    global baru
+    baru = baru * (1 - top[..., None]) + np.float32(w) * top[..., None]
+for puncak, w in ((650, (206, 208, 92)), (830, (172, 206, 236)), (1010, (222, 78, 82))):
+    for bentuk, tepi, cerun in ((KIRI, 390, 1.3), (KANAN, 700, 1.75)):
+        x0 = 545; y1 = puncak - cerun * abs(tepi - x0)
+        warnai(isi([(x0, puncak - 44), (tepi, y1 - 44), (tepi, y1), (x0, puncak)]).astype(np.float32) / 255 * (isi(bentuk) > 127), w)
+warnai(jingga, (222, 78, 82))
+a = a * (1 - kain[..., None]) + np.clip(baru * bayang, 0, 255) * kain[..., None]
+im = Image.fromarray(a.astype(np.uint8)).convert("RGBA")
 
 # ---------- Lapisan ----------
 rgb = np.array(im.convert("RGB"))

@@ -27,6 +27,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <script>(function () { try { var t = localStorage.getItem("adtecklrovers.tema"); if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "gelap" : "cerah"; document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();</script>
   <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/rovi.css" />
 </head>
 <body>
   <a class="skip" href="#kandungan">Langkau ke kandungan</a>
@@ -143,24 +144,34 @@
         <a class="qtile qtile--gold reveal" href="https://bit.ly/ahliADTECKLROVERS" target="_blank" rel="noopener"><small>SERTAI</small><b>Daftar Ahli</b><span>Borang keahlian</span></a>
       </div>
 
+      <!-- Banner Rovi: jemputan ke laman HINEX CAMP 2027 (tokoh dimasukkan oleh rovi.js) -->
+      <div class="wrap">
+        <section class="promo promo--rovi reveal" aria-labelledby="jemputTajuk">
+          <div class="promo__rovi" data-rovi-jemput aria-hidden="true"></div>
+          <div class="promo__txt">
+            <p class="promo__kata">Hai, saya Rovi! Jom jelajah laman HINEX CAMP 2027 bersama saya.</p>
+            <div><span class="promo__tag">Acara Akan Datang</span></div>
+            <b id="jemputTajuk">HINEX CAMP 2027</b><small>Higher Institution Expedition Camp. Maklumat program, pendaftaran dan soalan lazim.</small>
+          </div>
+          <div class="promo__sisi">
+            <span class="cd" data-countdown="2027-04-22T00:00:00+08:00" data-end="2027-04-25T23:59:59+08:00" aria-live="off">
+              <span class="cd__when">22–25 April 2027</span>
+              <span class="cd__grid"><span><b data-u="d">–</b><small>Hari</small></span><span><b data-u="h">–</b><small>Jam</small></span><span><b data-u="m">–</b><small>Minit</small></span><span><b data-u="s">–</b><small>Saat</small></span></span>
+            </span>
+            <div class="promo__cta">
+              <a class="btn btn--gold" href="hinex2027/">Lawati laman HINEX <span aria-hidden="true">→</span></a>
+              <button type="button" class="btn btn--ghost" data-tanya-hinex>Tanya Rovi</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
       <!-- Statistik -->
       <div class="wrap stats reveal">
         <div class="stat"><b>2004</b><span>Ditubuhkan 24 Februari</span></div>
         <div class="stat"><b data-years-since="2004-02-24">–</b><span>Tahun berkhidmat</span></div>
         <div class="stat"><b data-count="18">18</b><span>Jenis aktiviti</span></div>
         <div class="stat"><b data-count-total>–</b><span>Barisan Majlis Pengakap Daerah</span></div>
-      </div>
-
-      <div class="wrap">
-        <a class="promo reveal" href="hinex2027/">
-          <span class="promo__tag">Acara Akan Datang</span>
-          <span class="promo__txt"><b>HINEX CAMP 2027</b><small>Higher Institution Expedition Camp. Maklumat program, pendaftaran dan soalan lazim.</small></span>
-          <span class="cd" data-countdown="2027-04-22T00:00:00+08:00" data-end="2027-04-25T23:59:59+08:00" aria-live="off">
-            <span class="cd__when">22–25 April 2027</span>
-            <span class="cd__grid"><span><b data-u="d">–</b><small>Hari</small></span><span><b data-u="h">–</b><small>Jam</small></span><span><b data-u="m">–</b><small>Minit</small></span><span><b data-u="s">–</b><small>Saat</small></span></span>
-          </span>
-          <span class="promo__go">Lawati laman <span aria-hidden="true">→</span></span>
-        </a>
       </div>
 
       <!-- Kuiz vibe -->
