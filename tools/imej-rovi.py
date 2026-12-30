@@ -82,11 +82,12 @@ siluet = np.where(cv2.dilate(buang_, np.ones((3, 3))) > 0, 255 - luar_halus, np.
 # tepi timbul dan bayang jatuh. `asalan` = titik pada tepi luar lengan, `lebar_` = arah merentas lengan (dari tepi luar),
 # `panjang` = arah sepanjang lengan, J = jejari lengan. Tekstur U piksel bagi setiap piksel imej; pusatnya di (lengkok0, s0).
 U = 8
-def jahit(im, tek, b, asalan, lebar_, panjang, J, lengkok0, s0, melintang=True, kain=True):
+def jahit(im, tek, b, asalan, lebar_, panjang, J, lengkok0, s0, melintang=True, kain=True, lentur=0):
     yy, xx = np.mgrid[b[1]:b[3]:1 / S, b[0]:b[2]:1 / S].astype(np.float32)
     dx, dy = xx - asalan[0], yy - asalan[1]
     u = dx * lebar_[0] + dy * lebar_[1]; s = dx * panjang[0] + dy * panjang[1]
-    sudut_ = np.arcsin(np.clip((u - J) / J, -.999, .999)); q = (J * sudut_ - lengkok0) * U; s = (s - s0) * U
+    sudut_ = np.arcsin(np.clip((u - J) / J, -.999, .999)); q = (J * sudut_ - lengkok0) * U
+    s = (s - s0 - lentur * J * (1 - np.cos(sudut_))) * U  # lentur: gelang lengan kelihatan melengkung apabila lengan menghala ke penonton
     h_, w_ = tek.shape[:2]
     mx, my = (q, s) if melintang else (s, q)
     k = tek.astype(np.float32).copy(); k[..., :3] *= k[..., 3:] / 255  # pra-darab alfa
@@ -110,18 +111,26 @@ def jahit(im, tek, b, asalan, lebar_, panjang, J, lengkok0, s0, melintang=True, 
 # biru kehijauan, bingkai hijau gelap, huruf kuning, melengkung ke atas tepat di bawah epolet.
 HIJAU, BIRU_TAG, KUNING = (12, 61, 52, 255), (23, 103, 125, 255), (246, 236, 38, 255)
 LIB = FON.replace("DejaVuSans-Bold", "../liberation/LiberationSans-Bold")
-W_, H_ = 100 * U, 60 * U; T = Image.new("RGBA", (W_ * 2, H_ * 2), (0, 0, 0, 0)); d = ImageDraw.Draw(T); V = 2 * U
-R_, TB, SD = 66, 15.5, 33.5; px, py = W_, 14 * V + R_ * V  # jejari luar, tebal dan separuh sudut tag
-def tag(r0, r1, sd, w): d.polygon([(px + r * V * math.sin(math.radians(q)), py - r * V * math.cos(math.radians(q))) for r, qs in ((r1, np.linspace(-sd, sd, 80)), (r0, np.linspace(sd, -sd, 80))) for q in qs], fill=w)
-tag(R_ - TB, R_, SD, HIJAU); tag(R_ - TB + 1.7, R_ - 1.7, SD - 1.7, BIRU_TAG)
-f = ImageFont.truetype(LIB, round(8.3 * V)); huruf = "KELANASISWA"; r = (R_ - TB / 2) * V
-lebar = [f.getlength(h) for h in huruf]; q = -sum(lebar) / r / 2
-for h, w in zip(huruf, lebar):
-    g = Image.new("RGBA", (320, 320), (0, 0, 0, 0)); ImageDraw.Draw(g).text((160, 160), h, font=f, fill=KUNING, anchor="mm")
-    s = q + w / r / 2; g = g.rotate(-math.degrees(s), resample=Image.BICUBIC)
-    T.alpha_composite(g, (round(px + r * math.sin(s)) - 160, round(py - r * math.cos(s)) - 160)); q += w / r
-PAKSI = ((745, 925), (.807, .59), (-.59, .807), 73, -43)
-jahit(im, np.array(T.resize((W_, H_), Image.LANCZOS)), (690, 800, 880, 1040), *PAKSI[:4], -47.5, -72)
+def tag_bahu(tulis, besar_):
+    W_, H_ = 100 * U, 60 * U; T = Image.new("RGBA", (W_ * 2, H_ * 2), (0, 0, 0, 0)); d = ImageDraw.Draw(T); V = 2 * U
+    R_, TB, SD = 66, 15.5, 33.5; px, py = W_, 14 * V + R_ * V  # jejari luar, tebal dan separuh sudut tag
+    def tag(r0, r1, sd, w): d.polygon([(px + r * V * math.sin(math.radians(q)), py - r * V * math.cos(math.radians(q))) for r, qs in ((r1, np.linspace(-sd, sd, 80)), (r0, np.linspace(sd, -sd, 80))) for q in qs], fill=w)
+    tag(R_ - TB, R_, SD, HIJAU); tag(R_ - TB + 1.7, R_ - 1.7, SD - 1.7, BIRU_TAG)
+    f = ImageFont.truetype(LIB, round(besar_ * V)); r = (R_ - TB / 2) * V
+    lebar = [f.getlength(h) for h in tulis]; q = -sum(lebar) / r / 2
+    for h, w in zip(tulis, lebar):
+        g = Image.new("RGBA", (400, 400), (0, 0, 0, 0)); ImageDraw.Draw(g).text((200, 200 + .36 * besar_ * V), h, font=f, fill=KUNING, anchor="ms")
+        s = q + w / r / 2; g = g.rotate(-math.degrees(s), resample=Image.BICUBIC)
+        T.alpha_composite(g, (round(px + r * math.sin(s)) - 200, round(py - r * math.cos(s)) - 200)); q += w / r
+    return np.array(T.resize((W_, H_), Image.LANCZOS))
+PAKSI = ((745, 925), (.807, .59), (-.59, .807), 73)
+# Susunan seperti Gambar rajah 193: dua tag melengkung, kemudian tag segi empat di tempat abjad pasukan
+jahit(im, tag_bahu("KELANASISWA", 8.3), (690, 800, 880, 1040), *PAKSI, -47.5, -72)
+jahit(im, tag_bahu("ADTEC KL", 9.6), (690, 800, 880, 1040), *PAKSI, -46.5, -53)
+T = Image.new("RGBA", (46 * U, 22 * U), (0, 0, 0, 0)); d = ImageDraw.Draw(T)
+d.rectangle((2 * U, 2 * U, 44 * U, 20 * U), fill=HIJAU); d.rectangle((3.7 * U, 3.7 * U, 42.3 * U, 18.3 * U), fill=BIRU_TAG)
+d.text((23 * U, 11.2 * U), "HINEX", font=ImageFont.truetype(LIB, round(11 * U)), fill=KUNING, anchor="mm")
+jahit(im, np.array(T), (690, 800, 880, 1040), *PAKSI, -44, -37)
 # Logo HINEX ialah lencana program: dijahit di atas tanda nama (perkara 2.3.4, muka surat 7)
 R1 = round(21.5 * U)
 logo = Image.open(AKAR / "rovi/logo-hinex.jpeg").convert("RGBA").resize((2 * R1, 2 * R1), Image.LANCZOS)
@@ -147,9 +156,10 @@ def wajib(nama, tinggi):
     g = cv2.resize(np.dstack([g, m]).astype(np.float32)[y:y + h_, x:x + w_], None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
     return np.clip(cv2.copyMakeBorder(g, 16, 16, 16, 16, cv2.BORDER_CONSTANT, value=(0, 0, 0, 0)), 0, 255)
 
-# Bendera Malaysia (Gambar rajah 21 dan 194): bahagian atas lengan kiri, terus di bawah epolet, bingkai hijau gelap
-T = Image.fromarray(wajib("pk-bendera.png", 33).astype(np.uint8)).rotate(-24, expand=True, resample=Image.BICUBIC)
-jahit(im, np.array(T)[:, ::-1], (1205, 815, 1355, 965), (1225, 830), (-.412, .911), (.911, .412), 75, -36, 65)
+# Bendera Malaysia (Gambar rajah 21 dan 194): bahagian atas lengan kiri, terus di bawah epolet, bingkai hijau gelap,
+# membalut ke belakang lengan seperti Gambar rajah 195; bulan dan bintang kekal di hadapan
+T = Image.fromarray(wajib("pk-bendera.png", 36).astype(np.uint8)).rotate(-13, expand=True, resample=Image.BICUBIC)
+jahit(im, np.array(T)[:, ::-1], (1205, 815, 1355, 965), (1225, 828.5), (-.412, .911), (.911, .412), 75, -75, 58, lentur=.32)
 
 # Tanda nama: biru kehijauan, bingkai hijau gelap, huruf putih (rujukan: tag nama sebenar)
 N = Image.new("RGB", (1088, 344), (12, 61, 52)); d = ImageDraw.Draw(N)
