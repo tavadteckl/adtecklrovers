@@ -117,22 +117,27 @@ for h, w in zip(huruf, lebar):
 T = T.resize((round(W_ * .9), round(H_ * .9)), Image.LANCZOS)  # rapat ke bahu seperti maskot TIJ, tetapi bebas daripada tali beg
 jahit(im, np.array(T), (690, 800, 870, 1040), (745, 925), (.807, .59), (-.59, .807), 73, -43.5, -23)
 
-# Bendera Malaysia (nisbah 2:1, 14 jalur, bulan sabit dan bintang 14 bucu) pada lengan kiri pemakai.
-# Rujukan maskot TIJ: kanton di kiri atas dekat bahu, jalur condong naik ke arah tepi luar lengan.
-B = Image.new("RGBA", (1120, 560), "white"); d = ImageDraw.Draw(B)
-for i in range(0, 14, 2): d.rectangle((0, i * 40, 1120, i * 40 + 39), fill=(204, 0, 0))
-d.rectangle((0, 0, 559, 319), fill=(1, 0, 102))
-d.ellipse((90, 40, 330, 280), fill=(255, 204, 0)); d.ellipse((145, 55, 355, 265), fill=(1, 0, 102))
-d.polygon([(355 + (110 if i % 2 == 0 else 60) * math.sin(i * math.pi / 14), 160 - (110 if i % 2 == 0 else 60) * math.cos(i * math.pi / 14)) for i in range(28)], fill=(255, 204, 0))
-T = Image.new("RGBA", (72 * U, 44 * U), (0, 0, 0, 0)); T.alpha_composite(B.resize((60 * U, 30 * U), Image.LANCZOS), (6 * U, 7 * U))
-T = T.rotate(-34, expand=True, resample=Image.BICUBIC)
-jahit(im, np.array(T)[:, ::-1], (1205, 815, 1355, 965), (1225, 830), (-.412, .911), (.911, .412), 75, -34, 77)
+# Tiga lencana wajib daripada imej sebenar (tools/rovi/lencana-wajib.png); kedudukan mengikut rajah uniform pengguna
+def rujukan(nama, kotak, besar_):
+    """Potong gambar rujukan kecil dan besarkan dengan licin."""
+    g = np.array(Image.open(AKAR / f"rovi/{nama}").convert("RGB").crop(kotak)).astype(np.float32)
+    g = cv2.resize(g, None, fx=besar_, fy=besar_, interpolation=cv2.INTER_CUBIC)
+    return np.clip(g + .8 * (g - cv2.GaussianBlur(g, (0, 0), besar_ * .9)), 0, 255)
+KIRA = np.float32([.3, .59, .11])
+def wajib(kotak, tinggi):
+    """Potong satu lencana daripada latar kelabu cerah; `tinggi` = tinggi lencana dalam piksel imej asal."""
+    g = rujukan("lencana-wajib.png", kotak, 10)
+    m = (np.abs(cv2.GaussianBlur(g, (0, 0), 3) - np.float32([240, 244, 243])).max(axis=2) > 75).astype(np.uint8)
+    garis = max(cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)
+    x, y, w_, h_ = cv2.boundingRect(garis); m = np.zeros_like(m); cv2.fillPoly(m, [garis], 255)
+    m = cv2.GaussianBlur(cv2.erode(m, np.ones((9, 9))), (0, 0), 2)
+    g = np.dstack([g, m]).astype(np.float32)[y:y + h_, x:x + w_]; k = tinggi * U / h_
+    g = cv2.resize(g, None, fx=k, fy=k, interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC)
+    return np.clip(cv2.copyMakeBorder(g, 16, 16, 16, 16, cv2.BORDER_CONSTANT, value=(0, 0, 0, 0)), 0, 255)
 
-# Lencana ungu bulat pada poket kanan pemakai
-b = (965, 962, 1005, 1002); k = kanvas(b); d = ImageDraw.Draw(k)
-d.ellipse((14, 14, 146, 146), fill=(92, 45, 130)); d.ellipse((24, 24, 136, 136), outline="white", width=5)
-d.text((80, 82), "\u269c", font=ImageFont.truetype(FON.replace("-Bold", ""), 92), fill="white", anchor="mm")
-tampal(im, k, b)
+# Bendera Malaysia: bahagian atas lengan kiri dekat bahu, bulan dan bintang di kiri atas, melengkung mengikut lengan
+T = Image.fromarray(wajib((263, 52, 380, 119), 33).astype(np.uint8)).rotate(-24, expand=True, resample=Image.BICUBIC)
+jahit(im, np.array(T)[:, ::-1], (1205, 815, 1355, 965), (1225, 830), (-.412, .911), (.911, .412), 75, -36, 65)
 
 # Tanda nama: biru kehijauan, bingkai hijau gelap, huruf putih (rujukan: tag nama sebenar)
 N = Image.new("RGB", (1088, 344), (12, 61, 52)); d = ImageDraw.Draw(N)
@@ -176,12 +181,6 @@ a = a * (1 - kain[..., None]) + np.clip(baru * bayang, 0, 255) * kain[..., None]
 im = Image.fromarray(a.astype(np.uint8)).convert("RGBA")
 
 # ---------- Lencana daripada gambar rujukan sebenar ----------
-def rujukan(nama, kotak, besar_):
-    """Potong gambar rujukan kecil dan besarkan dengan licin."""
-    g = np.array(Image.open(AKAR / f"rovi/{nama}").convert("RGB").crop(kotak)).astype(np.float32)
-    g = cv2.resize(g, None, fx=besar_, fy=besar_, interpolation=cv2.INTER_CUBIC)
-    return np.clip(g + .8 * (g - cv2.GaussianBlur(g, (0, 0), besar_ * .9)), 0, 255)
-KIRA = np.float32([.3, .59, .11])
 
 # Wogel: lambang daripada rujukan, tulisan PENGAKAP MALAYSIA, dibalut pada silinder menegak
 W_, H_ = 92 * U, 50 * U; T = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(T)
@@ -211,20 +210,9 @@ tp = np.clip((cv2.GaussianBlur(cv2.erode(tp, np.ones((9, 9))).astype(np.float32)
 jahit(im, np.dstack([g, tp]), (1100, 155, 1245, 325), (1171 - 400, 216), (.9986, .0523), (-.0523, .9986), 400, 0, 0, kain=False)
 LENCANA_TOPI = len(tindih) - 1
 
-# Lencana poket kiri mengikut maskot TIJ. Ruang di atas poket sengaja kosong.
-g = rujukan("lencana-poket.png", (0, 0, 38, 50), 12); W_, H_ = 38 * 12, 50 * 12
-# ratakan hingar JPEG kepada tiga warna sulaman: hitam, putih dan emas
-c = cv2.GaussianBlur(g, (0, 0), 14); emas_ = np.clip((c[..., 0] - c[..., 2] - 18) / 22, 0, 1)[..., None]
-k = np.clip((cv2.GaussianBlur(g @ KIRA, (0, 0), 3) - 62) / 95, 0, 1)[..., None]
-yy, xx = np.mgrid[:H_, :W_] / 12.; k[((xx - 19.2) / 11.8) ** 2 + ((yy - 25.2) / 17.6) ** 2 > 1] = 0  # tepi luar sulaman: buang warna baju
-g = np.float32([20, 22, 26]) * (1 - k) + (np.float32([240, 238, 240]) * (1 - emas_) + np.float32([222, 184, 74]) * emas_) * k
-tp = np.zeros((H_, W_), np.uint8); q = np.linspace(0, math.pi, 40)
-cx, y0, y1 = 19.2 * 12, 5.2 * 12, 45.2 * 12
-sisi = [(14.6 * 12 * math.sin(x) ** 1.12, y0 + (y1 - y0) * (1 - math.cos(x)) / 2) for x in q]
-cv2.fillPoly(tp, [np.int32([(cx + a_, y) for a_, y in sisi] + [(cx - a_, y) for a_, y in sisi[::-1]])], 255)
-tp = cv2.GaussianBlur(tp, (0, 0), 3)
-g = cv2.resize(np.dstack([g, tp]).astype(np.float32), None, fx=U * 1.62 / 12, fy=U * 1.62 / 12, interpolation=cv2.INTER_AREA)
-jahit(im, g, (1140, 1000, 1205, 1085), (1171.5 - 200, 1042), (.9995, .03), (-.03, .9995), 200, 0, 0, kain=False)
+# Lencana Keahlian di tengah poket kiri; ruang di atas poket sengaja kosong. Lencana WOSM pada penutup poket kanan, sebelah skaf.
+jahit(im, wajib((17, 15, 86, 124), 66), (1135, 990, 1210, 1090), (1171 - 200, 1041), (.9998, .02), (-.02, .9998), 200, 0, 0, kain=False)
+jahit(im, wajib((149, 43, 228, 121), 28), (955, 945, 1005, 997), (980 - 200, 971), (.9999, -.012), (.012, .9999), 200, 0, 0, kain=False)
 
 # Kepala tali pinggang: buang corak rekaan AI, kemudian timbulkan lambang yang sama seperti pada wogel
 # (gambar rujukan tali pinggang terlalu kecil untuk ditindih terus, tetapi menunjukkan lambang bunga lili dalam bulatan yang sama)
