@@ -4,7 +4,7 @@
   pip install pillow numpy opencv-python-headless
   python3 tools/imej-rovi.py [folder_keluaran]
 
-1. Tindih lencana yang herot dalam imej janaan AI: KELANASISWA, logo HINEX, bendera Malaysia, lencana ungu,
+1. Tindih lencana yang herot dalam imej janaan AI: KELANASISWA, tag HINEX di lengan, bendera Malaysia, lencana ungu,
    tanda nama, warna skarf, epolet KELANA dan beg galas.
 2. Buang latar putih dan asingkan badan, kepala, mata, mulut, lengan bawah, tapak tangan, siku dan lengan bertongkat.
 3. Simpan assets/img/site/rovi-*.webp dan cetak kedudukan setiap lapisan untuk LAPIS dalam assets/js/rovi.js.
@@ -131,14 +131,7 @@ T = Image.new("RGBA", (46 * U, 22 * U), (0, 0, 0, 0)); d = ImageDraw.Draw(T)
 d.rectangle((2 * U, 2 * U, 44 * U, 20 * U), fill=HIJAU); d.rectangle((3.7 * U, 3.7 * U, 42.3 * U, 18.3 * U), fill=BIRU_TAG)
 d.text((23 * U, 11.2 * U), "HINEX", font=ImageFont.truetype(LIB, round(11 * U)), fill=KUNING, anchor="mm")
 jahit(im, np.array(T), (690, 800, 880, 1040), *PAKSI, -44, -37)
-# Logo HINEX ialah lencana program: dijahit di atas tanda nama (perkara 2.3.4, muka surat 7)
-R1 = round(21.5 * U)
-logo = Image.open(AKAR / "rovi/logo-hinex.jpeg").convert("RGBA").resize((2 * R1, 2 * R1), Image.LANCZOS)
-l = np.array(logo).astype(np.float32); yy, xx = np.mgrid[:2 * R1, :2 * R1] - R1 + .5; jj = np.hypot(xx, yy); sd = np.arctan2(yy, xx)
-l[..., :3] *= np.where(jj > R1 * .95, 1 + .13 * np.sin(sd * 170), 1)[..., None]  # jahitan tepi
-l[..., 3] = np.clip(R1 - 3 - jj, 0, 1) * 255
-l = cv2.copyMakeBorder(np.clip(l, 0, 255).astype(np.uint8), 16, 16, 16, 16, cv2.BORDER_CONSTANT, value=(0, 0, 0, 0))
-jahit(im, l, (905, 855, 970, 920), (936 - 200, 886.5), (.9998, -.02), (.02, .9998), 200, 0, 0, kain=False)
+# Ruang di atas tanda nama sengaja dikosongkan (arahan pengguna); lencana HINEX hanya pada lengan kanan
 
 def rujukan(nama, kotak, besar_):
     """Potong gambar rujukan kecil dan besarkan dengan licin."""
