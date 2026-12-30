@@ -471,6 +471,77 @@
   render();
 })();
 
+/* ---------- Senarai aktiviti (data/site.json > rekod, daripada Google Sheet unit) ---------- */
+(function () {
+  var box = document.getElementById("rekodKad");
+  if (!box) return;
+  var R = ((window.ROVERS || {}).rekod || []).slice().sort(function (a, b) { return b.mula.localeCompare(a.mula) || b.bil - a.bil; });
+  if (!R.length) { box.innerHTML = '<p class="empty">Tiada aktiviti untuk dipaparkan.</p>'; return; }
+  var BULAN = ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos", "September", "Oktober", "November", "Disember"];
+  var KUMP = ["Kelana", "Pemimpin", "Jurulatih", "Luar", "Tetamu"], SAIZ = 12;
+  var e = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var norm = function (s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
+  var d = new Date(), kini = [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+  var tahun = "", kat = "", q = "", had = SAIZ;
+
+  function tarikh(a, b) {
+    var x = a.split("-").map(Number), y = b.split("-").map(Number), bx = BULAN[x[1] - 1], by = BULAN[y[1] - 1];
+    if (a === b) return x[2] + " " + bx + " " + x[0];
+    if (x[0] === y[0] && x[1] === y[1]) return x[2] + "–" + y[2] + " " + bx + " " + x[0];
+    return x[2] + " " + bx + (x[0] === y[0] ? "" : " " + x[0]) + " – " + y[2] + " " + by + " " + y[0];
+  }
+  R.forEach(function (r) { r.teks = tarikh(r.mula, r.tamat); r.cari = norm([r.nama, r.kategori, r.tempat, r.anjuran, r.kerjasama, r.peringkat, r.teks].join(" ")); });
+
+  var kira = function (f) { return R.filter(f).length; };
+  var unik = function (f) { return R.map(f).filter(function (v, i, a) { return a.indexOf(v) === i; }); };
+  var chip = function (jenis, v, teks, n) { return '<button type="button" class="chip" data-' + jenis + '="' + e(v) + '">' + e(teks) + "<span>" + n + "</span></button>"; };
+  box.innerHTML =
+    '<div class="tk__bar"><div class="chips rk__chips" role="group" aria-label="Tahun aktiviti">' + chip("rth", "", "Semua", R.length) +
+    unik(function (r) { return r.mula.slice(0, 4); }).map(function (y) { return chip("rth", y, y, kira(function (r) { return r.mula.slice(0, 4) === y; })); }).join("") + "</div>" +
+    '<label class="search search--sm tk__search"><span class="sr">Cari dalam senarai aktiviti</span><input id="cariRekod" type="search" placeholder="Cari nama, tempat, penganjur…" autocomplete="off" /></label></div>' +
+    '<div class="chips rk__chips" role="group" aria-label="Kategori aktiviti">' + chip("rkt", "", "Semua kategori", R.length) +
+    ["Program", "Latihan", "Mesyuarat"].map(function (k) { return chip("rkt", k, k, kira(function (r) { return r.kategori === k; })); }).join("") + "</div>" +
+    '<p class="muted rk__kira" role="status"></p><div class="tk__grid rk__grid"></div>' +
+    '<p class="empty" hidden>Tiada aktiviti sepadan dengan carian anda.</p>' +
+    '<p class="center"><button type="button" class="btn btn--line rk__lagi">Tunjuk lagi</button></p>';
+  var grid = box.querySelector(".rk__grid"), lagi = box.querySelector(".rk__lagi"), input = box.querySelector("input");
+
+  function baris(k, v) { return v ? "<div><dt>" + k + "</dt><dd>" + e(v) + "</dd></div>" : ""; }
+  function kad(r) {
+    var g = r.penglibatan || [], n = g.reduce(function (a, b) { return a + b; }, 0);
+    var status = r.mula > kini ? "Akan datang" : r.tamat >= kini ? "Sedang berlangsung" : "";
+    return '<article class="tk__card rk__card rk__card--' + r.kategori.toLowerCase() + '">' +
+      '<header class="rk__head"><span class="rk__kat">' + e(r.kategori) + '</span><span class="rk__per">' + e(r.peringkat) + "</span>" + (status ? '<span class="tk__now">' + status + "</span>" : "") + "</header>" +
+      '<p class="rk__tar"><time datetime="' + r.mula + '">' + r.teks + "</time></p><h3>" + e(r.nama) + "</h3>" +
+      '<p class="rk__loc"><span aria-hidden="true">📍 </span><span>' + e(r.tempat) + "</span></p>" +
+      '<details class="tk__more"><summary>Butiran</summary><dl class="rk__dl">' + baris("Anjuran", r.anjuran) + baris("Kerjasama", r.kerjasama) +
+      (n ? "<div><dt>Penglibatan</dt><dd>" + n + '</dd></div><div class="rk__pec">' + g.map(function (v, i) { return v ? "<span><span>" + KUMP[i] + "</span> <b>" + v + "</b></span>" : ""; }).join("") + "</div>" : "") + "</dl></details>" +
+      (r.pautan ? '<a class="tk__link" href="' + e(r.pautan) + '">Laman HINEX CAMP 2027 →</a>' : "") + "</article>";
+  }
+  function render() {
+    var kata = norm(q).split(/\s+/).filter(Boolean);
+    var hit = R.filter(function (r) { return (!tahun || r.mula.slice(0, 4) === tahun) && (!kat || r.kategori === kat) && kata.every(function (w) { return r.cari.indexOf(w) > -1; }); });
+    box.querySelectorAll("[data-rth]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.rth === tahun)); });
+    box.querySelectorAll("[data-rkt]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.rkt === kat)); });
+    grid.innerHTML = hit.slice(0, had).map(kad).join("");
+    box.querySelector(".rk__kira").textContent = "Memaparkan " + Math.min(had, hit.length) + " daripada " + hit.length + " aktiviti";
+    box.querySelector(".empty").hidden = hit.length > 0;
+    lagi.hidden = hit.length <= had;
+  }
+  box.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-rth],[data-rkt]");
+    if (b) { if ("rth" in b.dataset) tahun = b.dataset.rth; else kat = b.dataset.rkt; had = SAIZ; render(); }
+    if (ev.target.closest(".rk__lagi")) {
+      var dari = had; had += SAIZ; render();
+      var s = grid.children[dari] && grid.children[dari].querySelector("summary");
+      if (s) s.focus({ preventScroll: true });
+    }
+  });
+  /* Carian laman menghantar "semua" supaya penapis lama tidak menyembunyikan hasil */
+  input.addEventListener("input", function (ev) { if (ev.detail === "semua") tahun = kat = ""; q = input.value.trim(); had = SAIZ; render(); });
+  render();
+})();
+
 /* ---------- PdP KSM: pemapar slaid ---------- */
 (function () {
   var v = document.getElementById("pdpViewer");
@@ -696,7 +767,8 @@
   $$('[role="tab"][data-tab]').forEach((t) => add({ k: "Bahagian", t: t.textContent.trim(), d: "Buka tab " + t.textContent.trim(), tab: t.dataset.tab }));
   (D.aktiviti || []).forEach((a) => add({ k: "Aktiviti", t: `${a.ikon || ""} ${a.nama}`.trim(), d: "Senarai aktiviti Kelanasiswa", tab: "aktiviti", q: a.nama }));
   (D.hebahan || []).filter((h) => h.papar !== false).forEach((h) => add({ k: "Hebahan", t: h.tajuk, d: h.ringkasan || h.kategori || "", tab: "acara" }));
-  $$("main .panel").forEach((p) => $$("h2, h3", p).forEach((hd) => add({ k: tabName(p.id) || "Laman", t: hd.textContent.trim(), d: "Dalam " + (tabName(p.id) || "laman"), tab: p.id, el: hd })));
+  (D.rekod || []).forEach((r) => add({ k: "Acara", t: r.nama, d: `${r.kategori} · ${r.tempat}`, tab: "acara", rekod: r.nama }));
+  $$("main .panel").forEach((p) => $$("h2, h3", p).filter((hd) => !hd.closest("#rekodKad")).forEach((hd) => add({ k: tabName(p.id) || "Laman", t: hd.textContent.trim(), d: "Dalam " + (tabName(p.id) || "laman"), tab: p.id, el: hd })));
   $$("a[href]").forEach((a) => {
     const href = a.getAttribute("href");
     if (/^(https?:|mailto:|hinex2027|admin)/.test(href)) {
@@ -725,6 +797,11 @@
     if (o.href) { if (o.ext) window.open(o.href, "_blank", "noopener"); else location.href = o.href; return; }
     goTab(o.tab);
     if (o.q) { const f = $("#cariAktiviti"); if (f) { f.value = o.q; f.dispatchEvent(new Event("input", { bubbles: true })); } }
+    if (o.rekod) {
+      const sb = $('.subtab[data-sub="lepas"]'), f = $("#cariRekod");
+      if (sb) sb.click();
+      if (f) { f.value = o.rekod; f.dispatchEvent(new CustomEvent("input", { detail: "semua" })); }
+    }
     if (o.el) setTimeout(() => { const y = o.el.getBoundingClientRect().top + scrollY - 150; scrollTo({ top: y, behavior: "smooth" }); o.el.classList.add("flash"); setTimeout(() => o.el.classList.remove("flash"), 1600); }, 350);
   };
   const openS = () => { box.hidden = false; document.body.classList.add("noscroll"); input.value = ""; draw(); setTimeout(() => input.focus(), 30); };
