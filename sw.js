@@ -1,8 +1,9 @@
 /* Service worker ADTEC KL Rovers (PWA).
    - Halaman, data, CSS & JS: rangkaian dahulu supaya kemas kini terus kelihatan
-   - Gambar & fon: cache dahulu dan dikemas kini di latar
+   - Imej Kay-El (rovi-*.webp): sentiasa disahkan dengan pelayan
+   - Gambar & fon lain: cache dahulu dan dikemas kini di latar
    Tukar VERSI apabila struktur cache berubah. */
-const VERSI = "rovers-v10";
+const VERSI = "rovers-v11";
 const TERAS = [
   "./", "./index.html", "./manifest.webmanifest", "./data/site.json",
   "./assets/css/style.css", "./assets/css/rovi.css", "./assets/js/i18n.js", "./assets/js/config.js", "./assets/js/boot.js", "./assets/js/app.js", "./assets/js/rovi.js",
@@ -12,16 +13,16 @@ const TERAS = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(VERSI).then((c) => Promise.all(TERAS.map((u) => c.add(u).catch(() => null)))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSI).then((c) => Promise.all(TERAS.map((u) => c.add(new Request(u, { cache: "reload" })).catch(() => null)))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSI).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
-const rangkaianDahulu = async (req) => {
+const rangkaianDahulu = async (req, pilihan) => {
   const c = await caches.open(VERSI);
   try {
-    const res = await fetch(req);
+    const res = await fetch(req, pilihan);
     if (res.ok) c.put(req.url.split("?")[0], res.clone());
     return res;
   } catch (err) {
@@ -41,6 +42,8 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(req.url);
   const sama = url.origin === self.location.origin;
   if (req.mode === "navigate" || (sama && /\.(json|css|js|webmanifest)$/.test(url.pathname))) return e.respondWith(rangkaianDahulu(req));
+  // Imej Kay-El: nama fail kekal walaupun imej bertukar, jadi sentiasa sahkan dengan pelayan
+  if (sama && /\/rovi-[a-z]+\.webp$/.test(url.pathname)) return e.respondWith(rangkaianDahulu(req, { cache: "no-cache" }));
   if (sama && /\.(png|jpe?g|webp|svg)$/.test(url.pathname)) return e.respondWith(cacheDahulu(req));
   if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) return e.respondWith(cacheDahulu(req));
 });
