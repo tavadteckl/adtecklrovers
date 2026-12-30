@@ -992,7 +992,7 @@ button.btn--ghost:hover { background: rgba(255, 255, 255, .12); }
 .rovi__btn img { width: 100%; height: 100%; border-radius: 50%; }
 .rovi__btn:hover { transform: translateY(-3px) scale(1.04); }
 .rovi.is-buka .rovi__btn, .rovi.is-tur .rovi__btn { display: none; }
-.rovi.is-cakap .rovi__head img, .rovi.is-cakap .rovi__tur > img { animation: rovi-cakap 1s ease-in-out infinite; }
+.rovi.is-cakap .rovi__head img { animation: rovi-cakap 1s ease-in-out infinite; }
 @keyframes rovi-cakap { 50% { box-shadow: 0 0 0 6px rgba(108, 198, 232, .45); } }
 .totop { bottom: 5.9rem; right: 1.65rem; }
 .rovi__sapa { position: fixed; right: 5.9rem; bottom: 1.9rem; z-index: 74; display: flex; align-items: center; background: var(--white); color: var(--ink); border: 1px solid var(--line); border-radius: 16px 16px 4px 16px; box-shadow: var(--shadow-lg); animation: rise .3s; }
@@ -1002,7 +1002,7 @@ button.btn--ghost:hover { background: rgba(255, 255, 255, .12); }
 
 .rovi__panel { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 76; width: min(400px, calc(100vw - 2rem)); height: min(620px, calc(100dvh - 2.2rem)); display: flex; flex-direction: column; overflow: hidden; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow-lg); animation: rise .25s; }
 .rovi__head { display: flex; align-items: center; gap: .35rem; padding: .7rem .6rem .7rem .9rem; background: var(--rv); color: #fff; }
-.rovi__head img, .rovi__tur > img { border-radius: 50%; flex: none; }
+.rovi__head img { border-radius: 50%; flex: none; }
 .rovi__nama { flex: 1; min-width: 0; margin-left: .35rem; line-height: 1.2; }
 .rovi__nama b { display: block; font: 800 1.1rem var(--head); }
 .rovi__nama small { font-size: .76rem; color: #d3edf3; }
@@ -1016,10 +1016,27 @@ button.btn--ghost:hover { background: rgba(255, 255, 255, .12); }
 .rovi__chip[aria-pressed="true"] { background: var(--rv); border-color: var(--rv); color: #fff; }
 .rovi__nota { margin: 0; font-size: .8rem; line-height: 1.45; color: var(--muted); }
 
+.rovi__pentas { flex: none; position: relative; height: clamp(104px, 24vh, 168px); overflow: hidden; background: radial-gradient(60% 34% at 50% 100%, #a9d6c6, transparent), linear-gradient(#bfe3f2, #e8f5fa); }
+.rovi__tokoh { position: absolute; }
+.rovi__tokoh svg { display: block; width: 100%; height: auto; overflow: visible; }
+.rovi__pentas .rovi__tokoh { left: 50%; top: 8px; height: calc(100% + 6px); aspect-ratio: 1260 / 1190; transform: translateX(-52%); }
+/* Koordinat pangsi (px) mengikut viewBox imej asal: leher, siku, pergelangan tangan, siku bertongkat */
+.rv-semua, .rv-gl, .rv-gk, .rv-tangan, .rv-tongkat, .rv-mata, .rv-mulut { transform-box: view-box; transition: transform .32s cubic-bezier(.4, 0, .3, 1.25); }
+.rv-semua { transform-origin: 1066px 1300px; transform: translateY(var(--by)) rotate(var(--b)); }
+.rv-gl { transform-origin: 1388px 985px; transform: rotate(var(--l)); }
+.rv-tangan { transform-origin: 1500px 806px; transform: rotate(var(--t)); }
+.rv-tongkat { transform-origin: 760px 1118px; transform: rotate(var(--s)); }
+.rv-gk { transform-origin: 1045px 790px; transform: translate(var(--kx), var(--ky)) rotate(var(--k)); }
+.rv-mata { transform-origin: 1038px 527px; transform: scaleY(var(--m)); }
+.rv-mulut { transform-origin: 1039px 636px; }
+.is-kelip .rv-mata { transform: scaleY(.08); transition-duration: .07s; }
+.is-mulut .rv-mulut { animation: rv-mulut .62s linear infinite; }
+@keyframes rv-mulut { 0%, 100% { transform: scale(1, .85); } 18% { transform: scale(.8, 1.7); } 36% { transform: scale(.95, .5); } 55% { transform: scale(.66, 1.9); } 76% { transform: scale(.9, .7); } }
+.rovi__pentas .rovi__tokoh svg, .rovi__tur .rovi__tokoh svg { animation: rv-nafas 3.6s ease-in-out infinite; }
+@keyframes rv-nafas { 50% { transform: translateY(1.5px); } }
+
 .rovi__log { position: relative; flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: .9rem; display: flex; flex-direction: column; gap: .7rem; }
 .rovi__log:focus-visible { outline-offset: -3px; }
-.rovi__hai { flex: none; display: flex; justify-content: center; background: linear-gradient(#cfeaf5, #eaf6fb); border-radius: 18px; padding-top: .6rem; }
-.rovi__hai img { width: auto; height: 150px; }
 .rovi__m { max-width: 92%; font-size: .93rem; line-height: 1.5; overflow-wrap: anywhere; }
 .rovi__m p { margin: 0; }
 .rovi__m--rovi { align-self: flex-start; background: var(--white); border: 1px solid var(--line); border-radius: 4px 16px 16px 16px; padding: .7rem .85rem; }
@@ -1037,8 +1054,8 @@ button.btn--ghost:hover { background: rgba(255, 255, 255, .12); }
 .rovi__form input { flex: 1; min-width: 0; height: 46px; padding: 0 1rem; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: 500 1rem var(--body); }
 .rovi__form button { width: 46px; height: 46px; display: grid; place-items: center; border: 0; border-radius: 14px; background: var(--gold); color: #180579; }
 
-.rovi__tur { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 76; width: min(560px, calc(100vw - 1.6rem)); display: flex; gap: .9rem; align-items: flex-start; padding: 1rem; background: var(--white); color: var(--ink); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow-lg); }
-.rovi__tur > div { flex: 1; }
+.rovi__tur { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 76; width: min(560px, calc(100vw - 1.6rem)); padding: 1rem 1rem 1rem 11.2rem; min-height: 8rem; background: var(--white); color: var(--ink); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow-lg); }
+.rovi__tur .rovi__tokoh { left: -8px; bottom: 0; width: 166px; aspect-ratio: 1260 / 1190; clip-path: inset(-80px -60px 0 -20px); }
 .rovi__tur p { margin: 0 0 .7rem; font-size: .97rem; line-height: 1.5; }
 .rovi__turk { display: flex; align-items: center; gap: .4rem; }
 .rovi__turk small, .rovi__turk button { white-space: nowrap; }
@@ -1054,8 +1071,8 @@ button.btn--ghost:hover { background: rgba(255, 255, 255, .12); }
   .totop { right: 1.2rem; bottom: 5rem; }
   .rovi__sapa { right: 5rem; bottom: 1.3rem; }
   .rovi__panel { inset: auto 0 0 0; width: 100%; height: min(86dvh, 680px); border-radius: 22px 22px 0 0; }
-  .rovi__tur > img { width: 44px; height: 44px; }
-  .rovi__turk { margin-left: -3.4rem; }
+  .rovi__tur { padding: .9rem .9rem .9rem 7.4rem; }
+  .rovi__tur .rovi__tokoh { width: 118px; left: -8px; }
 }
 @media (prefers-reduced-motion: reduce) { .rovi *, .rovi { animation: none !important; transition: none !important; } }
 @media print { .rovi { display: none; } }

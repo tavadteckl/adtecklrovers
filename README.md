@@ -12,7 +12,7 @@ Laman web rasmi **Kelanasiswa Malaysia ADTEC KL** (ADTEC KL Rovers), dibina semu
 - `assets/js/config.js`: URL Web App Apps Script. Jika kosong, laman menggunakan `data/site.json` sahaja.
 - `assets/js/boot.js`: memuatkan data (Google Sheets dahulu, kemudian site.json) dan menjalankan `app.js`.
 - `assets/js/rovi.js`: Rovi, pemandu laman (soal jawab BM/EN, lawatan berpandu, suara). Jawapan dibina daripada data laman sahaja: `data/site.json`/Google Sheets, takwim dalam `app.js` dan `hinex2027/assets/js/data.js`. Suara Osman, Yasmin, Sonia, Ryan, Luna dan Wayne dibekalkan oleh Microsoft Edge; pelayar lain menggunakan suara peranti.
-- `tools/imej-rovi.py`: tukar imej Rovi (`python3 tools/imej-rovi.py IMEJ.png`), membuang latar dan menjana `rovi.webp` serta `rovi-avatar.webp`.
+- `tools/imej-rovi.py`: menjana lapisan Rovi yang bergerak (`assets/img/site/rovi-*.webp`) daripada `tools/rovi/rovi-asal.webp`, termasuk menindih lencana, logo HINEX dan bendera yang tepat.
 - `apps-script/`: backend Google Apps Script (projek clasp) yang terikat pada Google Sheet pangkalan data. Rujuk [apps-script/PANDUAN-ADMIN.md](apps-script/PANDUAN-ADMIN.md).
 - `hinex2027/`: laman HINEX CAMP 2027.
 - `assets/img/`: letakkan logo rasmi di sini (`logo-pengakap-laut.png`, `logo-pengakap-udara.png`).

@@ -22,7 +22,7 @@
   const tj = (s) => (window.I18N ? window.I18N.t(s) : s);
 
   const EMEL = "adtecklrovers@gmail.com", BORANG = "https://bit.ly/ahliADTECKLROVERS";
-  const AVATAR = "assets/img/site/rovi-avatar.webp", GAMBAR = "assets/img/site/rovi.webp";
+  const AVATAR = "assets/img/site/rovi-avatar.webp";
   const BULAN = ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos", "September", "Oktober", "November", "Disember"];
   const MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
@@ -373,7 +373,7 @@
   }
   const untukSebut = (s) => s.replace(/\b(Ts|Dr|Hj|Pn|En|Lt|Kol|No|Bil)\./g, "$1").replace(/[\p{Extended_Pictographic}\u200d\ufe0f]/gu, "").replace(/RM\s?(\d+)(\.00)?/g, "$1 ringgit").replace(/(\d)–(\d)/g, L("$1 hingga $2", "$1 to $2")).replace(/ – /g, L(" hingga ", " to ")).replace(/@/g, " at ").replace(/[<>&“”"·→]/g, " ").replace(/\s+/g, " ").trim();
   let giliran = 0;
-  function senyap() { giliran++; if (synth) synth.cancel(); root.classList.remove("is-cakap"); }
+  function senyap() { giliran++; if (synth) synth.cancel(); root.classList.remove("is-cakap"); rehat(); }
   function sebut(teks) {
     senyap();
     if (!synth) return false;
@@ -388,13 +388,98 @@
       const u = new SpeechSynthesisUtterance(a);
       if (v) u.voice = v;
       u.lang = v ? v.lang.replace("_", "-") : L("ms-MY", "en-GB");
-      if (i === 0) u.onstart = () => { if (no === giliran) root.classList.add("is-cakap"); };
-      if (i === potong.length - 1) u.onend = () => { if (no === giliran) root.classList.remove("is-cakap"); };
-      u.onerror = () => { if (no === giliran) root.classList.remove("is-cakap"); };
+      const tamat = () => { if (no === giliran) { root.classList.remove("is-cakap"); rehat(); } };
+      u.onstart = () => { if (no === giliran) { root.classList.add("is-cakap"); lakon(a, true); } };
+      u.onboundary = (e) => { if (no === giliran) sampai(e.charIndex); };
+      u.onend = () => { if (no !== giliran) return; if (i === potong.length - 1) tamat(); else mulut(false); };
+      u.onerror = tamat;
       synth.speak(u);
     });
     return true;
   }
+
+  /* =========================================================
+     GERAKAN: tangan, kepala, badan, mata dan mulut mengikut teks yang dibaca
+     Lapisan dijana oleh tools/imej-rovi.py; [x, y, lebar, tinggi] dalam koordinat imej asal 2048 px.
+     ========================================================= */
+  const LAPIS = {
+    tongkat: ["assets/img/site/rovi-tongkat.webp", 462, 586, 285, 1314], badan: ["assets/img/site/rovi-badan.webp", 683, 738, 795, 704],
+    lengan: ["assets/img/site/rovi-lengan.webp", 1377, 771, 188, 229], tangan: ["assets/img/site/rovi-tangan.webp", 1399, 544, 275, 281],
+    siku: ["assets/img/site/rovi-siku.webp", 1358, 955, 61, 61], kepala: ["assets/img/site/rovi-kepala.webp", 677, 134, 690, 657],
+    mata: ["assets/img/site/rovi-mata.webp", 873, 456, 331, 168], mulut: ["assets/img/site/rovi-mulut.webp", 958, 596, 194, 97]
+  };
+  const lp = (n) => { const [f, x, y, w, h] = LAPIS[n]; return `<image class="rv-${n}" href="${f}" x="${x}" y="${y}" width="${w}" height="${h}" />`; };
+  const tokoh = document.createElement("div");
+  tokoh.className = "rovi__tokoh";
+  tokoh.innerHTML = `<svg viewBox="430 110 1260 1190" aria-hidden="true" focusable="false"><g class="rv-semua">${lp("tongkat")}${lp("badan")}<g class="rv-gl">${lp("lengan")}${lp("tangan")}</g>${lp("siku")}<g class="rv-gk">${lp("kepala")}${lp("mata")}${lp("mulut")}</g></g></svg>`;
+  const kurang = matchMedia("(prefers-reduced-motion: reduce)");
+  /* Pose: l = lengan bawah, t = tapak tangan, s = lengan bertongkat, k = kepala (darjah); kx/ky = anjakan kepala, b = badan, by = naik/turun, m = buka mata */
+  const pose = (p) => { const d = Object.assign({ l: 0, t: 0, s: 0, k: 0, kx: 0, ky: 0, b: 0, by: 0, m: 1 }, p); Object.keys(d).forEach((k) => tokoh.style.setProperty("--" + k, d[k] + (/^k[xy]$|^by$/.test(k) ? "px" : k === "m" ? "" : "deg"))); };
+  /* Setiap gerak: senarai [tempoh ms, pose] */
+  const GERAK = {
+    lambai: [[260, { l: 20, t: 10, k: 4 }], [260, { l: -12, t: -10, k: 4 }], [260, { l: 20, t: 10, k: 4 }], [260, { l: -12, t: -10, k: 4 }], [240, { l: 8, k: 2 }]],
+    tunjuk: [[1300, { l: 84, t: 8, k: 5, kx: 8, b: 1.5 }], [500, { l: 74, t: 0, k: 4, kx: 6, b: 1 }]],
+    kira: [[300, { l: -14, t: -6, ky: 8 }], [260, { l: 8, t: 6 }], [300, { l: -14, t: -6, ky: 8 }], [260, { l: 4, t: 4 }]],
+    maaf: [[380, { l: 52, t: 14, k: -6, ky: 8, m: .55 }], [260, { l: 52, t: 14, k: 3, ky: 8, m: .55 }], [260, { l: 52, t: 14, k: -6, ky: 8, m: .55 }], [420, { l: 44, t: 8, k: -2, ky: 6, m: .7 }]],
+    angguk: [[190, { ky: 14, l: -6 }], [190, { ky: -4 }], [190, { ky: 12, l: -6 }], [220, { ky: 0 }]],
+    fikir: [[1000, { l: -24, t: -12, k: -7, kx: -4 }], [400, { l: -18, t: -4, k: -4 }]],
+    semangat: [[260, { by: -26, s: 6, l: -8, t: -8, k: -3 }], [220, { by: 0, s: 0, l: 10 }], [260, { by: -26, s: 6, l: -8, t: -8, k: 3 }], [260, { by: 0 }]],
+    diri: [[900, { l: -30, t: -26, k: -3, by: -4 }], [300, { l: -10 }]],
+    cakapA: [[520, { l: 26, t: 10, k: 3, b: .8 }], [420, { l: 10, t: -6, k: 1 }]],
+    cakapB: [[520, { l: -10, t: -10, k: -3, s: 3, b: -.8 }], [420, { l: 6, t: 4, k: -1 }]]
+  };
+  /* Kata dalam teks -> gerak (keutamaan mengikut susunan) */
+  const ISYARAT = [["lambai", /\b(hai|hi|hello|helo|jumpa|sama-sama|welcome|see you)\b/i], ["maaf", /\b(maaf|sorry|belum|tiada|tidak dinyatakan|not (stated|been|open|have)|no (specific|separate))\b/i],
+    ["semangat", /\b(jom|let's go|hinex camp|trek|trail|kembara|volunteering|perkhemahan|expedition)\b/i], ["diri", /\b(saya|suara saya|i'm|my voice|this is how)\b/i],
+    ["tunjuk", /\b(tekan|klik|butang|lihat|buka|isi|borang|di sini|tab|laman|emel|hubungi|press|click|open|see|fill|form|here|email|contact|gallery|galeri)\b/i],
+    ["angguk", /\b(ya|yes|baik|sure|boleh|can|sedia|ready|salah satu)\b/i], ["fikir", /\?|\b(tanya|soalan|ask|question|cuba|mungkin|may)\b/i], ["kira", /\d+|\b(jenis|types|senarai|list)\b/i]];
+  let masaGerak = [], isyarat = [], silih = 0;
+  function jalan(nama) {
+    masaGerak.forEach(clearTimeout); masaGerak = [];
+    let t = 0;
+    GERAK[nama].forEach(([ms, p]) => { masaGerak.push(setTimeout(() => pose(p), t)); t += ms; });
+    masaGerak.push(setTimeout(() => pose({}), t));
+    tokoh.dataset.gerak = nama;
+  }
+  const mulut = (on) => tokoh.classList.toggle("is-mulut", on);
+  /* Cari isyarat dalam ayat; ruang tanpa kata kunci diisi dengan gerak bercakap yang silih berganti */
+  function rancang(a) {
+    const c = [];
+    ISYARAT.forEach(([g, re], u) => { const x = new RegExp(re.source, "gi"); let m; while ((m = x.exec(a))) c.push({ i: m.index, g, u }); });
+    c.sort((x, y) => x.u - y.u);
+    const pilih = [];
+    c.forEach((x) => { if (!pilih.some((y) => Math.abs(y.i - x.i) < 24 || (y.g === x.g && Math.abs(y.i - x.i) < 60))) pilih.push(x); });
+    for (let i = 0; i < Math.max(1, a.length - 8); i += 20) if (!pilih.some((y) => Math.abs(y.i - i) < 24)) pilih.push({ i, g: silih++ % 2 ? "cakapB" : "cakapA" });
+    return pilih.sort((x, y) => x.i - y.i);
+  }
+  const HURUF_SESAAT = 14;
+  let adaSempadan = false;
+  function lakon(a, suara) {
+    if (kurang.matches) return;
+    isyarat.forEach((x) => clearTimeout(x.t)); adaSempadan = false; mulut(true);
+    isyarat = rancang(a);
+    isyarat.forEach((x) => (x.t = setTimeout(() => { if (!x.siap && !(suara && adaSempadan)) { x.siap = true; jalan(x.g); } }, (x.i / HURUF_SESAAT) * 1000)));
+  }
+  /* Pelayar yang melaporkan kedudukan perkataan: ikut kedudukan sebenar, bukan anggaran */
+  function sampai(i) {
+    if (!i || kurang.matches) return;
+    adaSempadan = true;
+    const x = isyarat.filter((y) => !y.siap && y.i <= i + 2).pop();
+    if (x) { isyarat.forEach((y) => { if (y.i <= x.i) y.siap = true; }); jalan(x.g); }
+  }
+  function rehat() { isyarat.forEach((x) => clearTimeout(x.t)); isyarat = []; clearTimeout(bisu); mulut(false); }
+  /* Suara dimatikan: gerakan mengikut anggaran masa membaca, paling lama 9 saat */
+  let bisu = 0;
+  function lakonSenyap(teks) {
+    rehat();
+    if (kurang.matches) return;
+    const a = untukSebut(teks).slice(0, 9 * HURUF_SESAAT);
+    lakon(a, false);
+    bisu = setTimeout(rehat, (a.length / HURUF_SESAAT) * 1000 + 300);
+  }
+  const ucap = (teks) => { if (!(bunyi && sebut(teks))) lakonSenyap(teks); };
+  (function kelip() { setTimeout(() => { if (!kurang.matches && tokoh.offsetParent) { tokoh.classList.add("is-kelip"); setTimeout(() => tokoh.classList.remove("is-kelip"), 150); } kelip(); }, 2400 + Math.random() * 3200); })();
+  pose({});
 
   /* =========================================================
      ANTARA MUKA
@@ -416,12 +501,14 @@
         <button type="button" class="rovi__ic" data-r="tutup">${ikon('<path d="M6 6l12 12M18 6 6 18"/>')}</button>
       </header>
       <div class="rovi__set" id="roviSet" hidden></div>
+      <div class="rovi__pentas"></div>
       <div class="rovi__log" role="log" aria-live="polite" tabindex="0"></div>
       <form class="rovi__form"><input type="text" maxlength="200" autocomplete="off" enterkeyhint="send" /><button type="submit">${ikon('<path d="M4 12h15M13 6l6 6-6 6"/>')}</button></form>
     </section>
     <section class="rovi__tur" role="dialog" hidden></section>`;
   document.body.appendChild(root);
-  const btn = $(".rovi__btn", root), panel = $(".rovi__panel", root), log = $(".rovi__log", root), form = $(".rovi__form", root), input = $("input", form), set = $(".rovi__set", root), sapa = $(".rovi__sapa", root), tur = $(".rovi__tur", root);
+  const btn = $(".rovi__btn", root), panel = $(".rovi__panel", root), log = $(".rovi__log", root), form = $(".rovi__form", root), input = $("input", form), set = $(".rovi__set", root), sapa = $(".rovi__sapa", root), tur = $(".rovi__tur", root), pentas = $(".rovi__pentas", root);
+  pentas.appendChild(tokoh);
   const telefon = () => matchMedia("(max-width: 560px)").matches;
   const halus = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
 
@@ -487,10 +574,10 @@
     log.scrollTo({ top: siapa === "saya" ? log.scrollHeight : Math.max(0, el.offsetTop - 60), behavior: halus() });
     return el;
   }
-  function balas(j) { mesej(j, "rovi"); if (bunyi) sebut(teksPenuh(j)); }
+  function balas(j) { mesej(j, "rovi"); ucap(teksPenuh(j)); }
   function hantar(q) { q = q.trim(); if (!q) return; mesej(q, "saya"); balas(jawab(q)); }
   function sambut() {
-    log.innerHTML = `<div class="rovi__hai"><img src="${GAMBAR}" alt="${L("Rovi, robot Pengakap Kelana, melambai", "Rovi, a Rover Scout robot, waving")}" width="420" height="396" /></div>`;
+    log.innerHTML = "";
     konteks = "";
     const j = { t: L("Hai, saya Rovi! Tanya saya apa-apa tentang ADTEC KL Rovers, atau ikut lawatan berpandu.", "Hi, I'm Rovi! Ask me anything about ADTEC KL Rovers, or take the guided tour."), a: [{ jenis: "lawatan", teks: L("Mula lawatan berpandu", "Start the guided tour") }].concat(contoh()) };
     mesej(j, "rovi"); log.scrollTop = 0;
@@ -500,7 +587,8 @@
   function buka() {
     tamatTur(); tutupSapa();
     panel.hidden = false; root.classList.add("is-buka"); btn.setAttribute("aria-expanded", "true");
-    if (!log.children.length) { const j = sambut(); if (bunyi) sebut(j.t); }
+    pentas.appendChild(tokoh);
+    if (!log.children.length) ucap(sambut().t);
     if (!telefon()) input.focus({ preventScroll: true }); else $('[data-r="tutup"]', root).focus({ preventScroll: true });
   }
   function tutup(fokus) { senyap(); panel.hidden = true; root.classList.remove("is-buka"); btn.setAttribute("aria-expanded", "false"); if (fokus) btn.focus({ preventScroll: true }); }
@@ -517,7 +605,7 @@
     setTimeout(() => { if (el) { scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - 160), behavior: halus() }); tanda(el); } }, 120);
   }
   function buat(a) {
-    if (a.jenis === "dengar") { if (root.classList.contains("is-cakap")) return senyap(); if (!sebut(a.teks)) { set.hidden = false; $('[data-r="tetapan"]', root).setAttribute("aria-expanded", "true"); lukisSuara(); } return; }
+    if (a.jenis === "dengar") { if (root.classList.contains("is-cakap")) return senyap(); if (!sebut(a.teks)) { lakonSenyap(a.teks); set.hidden = false; $('[data-r="tetapan"]', root).setAttribute("aria-expanded", "true"); lukisSuara(); } return; }
     if (a.jenis === "tanya") return hantar(a.teks);
     if (a.jenis === "lawatan") return mulaTur();
     if (a.jenis === "tetapan") { set.hidden = false; $('[data-r="tetapan"]', root).setAttribute("aria-expanded", "true"); lukisSuara(); return; }
@@ -546,9 +634,10 @@
     const S = LANGKAH(), s = S[langkah], akhir = langkah === S.length - 1;
     if (gerak) pergi(s[0], s[1], s[2]);
     tur.setAttribute("aria-label", L("Lawatan berpandu Rovi", "Rovi's guided tour"));
-    tur.innerHTML = `<img src="${AVATAR}" alt="" width="56" height="56" /><div><p aria-live="polite">${esc(s[3])}</p><div class="rovi__turk"><small>${langkah + 1} / ${S.length}</small><button type="button" data-t="tamat">${L("Tamat", "End")}</button>${langkah ? `<button type="button" data-t="-1">${L("Kembali", "Back")}</button>` : ""}<button type="button" class="utama" data-t="${akhir ? "tanya" : "1"}">${akhir ? L("Tanya Rovi", "Ask Rovi") : L("Seterusnya", "Next")}</button></div></div>`;
+    tur.innerHTML = `<div><p aria-live="polite">${esc(s[3])}</p><div class="rovi__turk"><small>${langkah + 1} / ${S.length}</small><button type="button" data-t="tamat">${L("Tamat", "End")}</button>${langkah ? `<button type="button" data-t="-1">${L("Kembali", "Back")}</button>` : ""}<button type="button" class="utama" data-t="${akhir ? "tanya" : "1"}">${akhir ? L("Tanya Rovi", "Ask Rovi") : L("Seterusnya", "Next")}</button></div></div>`;
+    tur.prepend(tokoh);
     $(".utama", tur).focus({ preventScroll: true });
-    if (bunyi) sebut(s[3]);
+    ucap(s[3]);
   }
   function mulaTur() { tutup(false); langkah = 0; tur.hidden = false; root.classList.add("is-tur"); lukisTur(true); }
   function tamatTur() { if (langkah < 0) return; langkah = -1; tur.hidden = true; root.classList.remove("is-tur"); senyap(); }
@@ -571,7 +660,7 @@
     }
     if (s) {
       pilihan[bhs()] = s.dataset.suara; simpan.set("adtecklrovers.rovi.suara." + bhs(), s.dataset.suara);
-      setBunyi(true); lukisSuara(); sebut(L("Hai, saya Rovi. Beginilah suara saya.", "Hi, I'm Rovi. This is how I sound."));
+      setBunyi(true); lukisSuara(); ucap(L("Hai, saya Rovi. Beginilah suara saya.", "Hi, I'm Rovi. This is how I sound."));
     }
     if (t) {
       if (t.dataset.t === "tamat") { tamatTur(); btn.focus({ preventScroll: true }); }
