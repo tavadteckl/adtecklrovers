@@ -570,6 +570,7 @@
 
   /* ---------- Makluman "buka dalam Microsoft Edge" ----------
      Alamat www ditulis penuh kerana laman dibenam dalam Google Sites (location = alamat Apps Script).
+     Pautan guna target _self: iframe Google Sites tiada allow-top-navigation, jadi _top disekat senyap.
      microsoft-edge: hanya untuk Windows; Mac/Linux dapat pautan muat turun dan telefon hanya salin pautan. */
   const WWW = "https://www.adtecklrovers.my/";
   const alamat = () => {
@@ -590,7 +591,7 @@
     const teks = MUDAH ? L(`Untuk suara ${nama} yang lebih jelas, buka laman ini dalam Microsoft Edge pada komputer.`, `For the clearer ${nama} voices, open this site in Microsoft Edge on a computer.`)
       : L(`Suara saya lebih jelas dalam Microsoft Edge, dengan suara ${nama}.`, `I sound clearer in Microsoft Edge, with the ${nama} voices.`);
     const html = `<p>${esc(teks)}</p>${dlmSet ? "" : `<button type="button" class="rovi__edgex" data-e="tutup" aria-label="${L("Tutup makluman", "Dismiss notice")}">×</button>`}
-      <div class="rovi__acts">${WINDOWS ? `<a class="rovi__act" data-e="buka" target="_top" href="microsoft-edge:${alamat()}">${L("Buka dalam Edge", "Open in Edge")}</a>` : ""}<button type="button" class="rovi__act rovi__act--tanya" data-e="salin">${L("Salin pautan", "Copy link")}</button>${!WINDOWS && !MUDAH ? `<a class="rovi__act rovi__act--tanya" href="https://www.microsoft.com/edge/download" target="_blank" rel="noopener">${L("Muat turun Edge", "Get Edge")} ↗</a>` : ""}</div>
+      <div class="rovi__acts">${WINDOWS ? `<a class="rovi__act" data-e="buka" target="_self" href="microsoft-edge:${alamat()}">${L("Buka dalam Edge", "Open in Edge")}</a>` : ""}<button type="button" class="rovi__act rovi__act--tanya" data-e="salin">${L("Salin pautan", "Copy link")}</button>${!WINDOWS && !MUDAH ? `<a class="rovi__act rovi__act--tanya" href="https://www.microsoft.com/edge/download" target="_blank" rel="noopener">${L("Muat turun Edge", "Get Edge")} ↗</a>` : ""}</div>
       <p class="rovi__nota" role="status">${esc(notaEdge)}</p>`;
     if (html === edgeKini) return;
     const fokus = edge.contains(document.activeElement) ? document.activeElement.dataset.e : "";
