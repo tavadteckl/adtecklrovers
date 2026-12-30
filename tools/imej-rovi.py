@@ -47,7 +47,8 @@ TEPI = [([(806, 842), (795, 852), (780, 866), (770, 880), (760, 895), (750, 910.
 LAMA = [[(760 + 53 * math.cos(i / 20 * math.tau), 940 + 53 * math.sin(i / 20 * math.tau)) for i in range(20)],
         [(764, 878), (780, 857), (812, 864), (840, 896), (822, 920), (800, 902), (768, 890)],
         [(1236, 868), (1264, 840), (1312, 866), (1284, 906), (1256, 892), (1230, 878)],
-        [(1117, 909), (1210, 907), (1210, 944), (1117, 946)]]  # reben hijau di atas poket kiri: tiada pada uniform
+        [(1117, 909), (1210, 907), (1210, 944), (1117, 946)],
+        [(1172 + 20.5 * math.cos(i / 20 * math.tau), 1042 + 35 * math.sin(i / 20 * math.tau)) for i in range(20)]]
 def poli(ts): t = np.zeros((2048, 2048), np.uint8); cv2.fillPoly(t, [np.round(np.float32(ts) * 16).astype(np.int32)], 255, cv2.LINE_AA, 4); return t
 a = np.array(asal).astype(np.float32); buang_, luar_ = np.zeros((2048, 2048), np.uint8), np.zeros((2048, 2048), np.uint8)
 for ts in LAMA: buang_ = np.maximum(buang_, poli(ts))
@@ -116,14 +117,15 @@ for h, w in zip(huruf, lebar):
 jahit(im, np.array(T), (690, 800, 870, 1040), (745, 925), (.807, .59), (-.59, .807), 73, -31, 23)
 
 # Bendera Malaysia (nisbah 2:1, 14 jalur, bulan sabit dan bintang 14 bucu) pada lengan kiri pemakai.
-# Tegak apabila tangan diturunkan (rujukan: maskot TIJ): jalur melintang lengan, kanton di sebelah bahu dan arah dada.
+# Rujukan maskot TIJ: kanton di kiri atas dekat bahu, jalur condong naik ke arah tepi luar lengan.
 B = Image.new("RGBA", (1120, 560), "white"); d = ImageDraw.Draw(B)
 for i in range(0, 14, 2): d.rectangle((0, i * 40, 1120, i * 40 + 39), fill=(204, 0, 0))
 d.rectangle((0, 0, 559, 319), fill=(1, 0, 102))
 d.ellipse((90, 40, 330, 280), fill=(255, 204, 0)); d.ellipse((145, 55, 355, 265), fill=(1, 0, 102))
 d.polygon([(355 + (110 if i % 2 == 0 else 60) * math.sin(i * math.pi / 14), 160 - (110 if i % 2 == 0 else 60) * math.cos(i * math.pi / 14)) for i in range(28)], fill=(255, 204, 0))
 T = Image.new("RGBA", (72 * U, 44 * U), (0, 0, 0, 0)); T.alpha_composite(B.resize((60 * U, 30 * U), Image.LANCZOS), (6 * U, 7 * U))
-jahit(im, np.array(T)[:, ::-1], (1205, 815, 1355, 965), (1225, 830), (-.412, .911), (.911, .412), 75, -29, 76)
+T = T.rotate(-34, expand=True, resample=Image.BICUBIC)
+jahit(im, np.array(T)[:, ::-1], (1205, 815, 1355, 965), (1225, 830), (-.412, .911), (.911, .412), 75, -34, 77)
 
 # Lencana ungu bulat pada poket kanan pemakai
 b = (965, 962, 1005, 1002); k = kanvas(b); d = ImageDraw.Draw(k)
@@ -207,6 +209,21 @@ tp = np.zeros(g.shape[:2], np.uint8); cv2.fillPoly(tp, [((garis + .5) * 11).asty
 tp = np.clip((cv2.GaussianBlur(cv2.erode(tp, np.ones((9, 9))).astype(np.float32), (0, 0), 14) - 127) * .12 + .5, 0, 1) * 255
 jahit(im, np.dstack([g, tp]), (1100, 155, 1245, 325), (1171 - 400, 216), (.9986, .0523), (-.0523, .9986), 400, 0, 0, kain=False)
 LENCANA_TOPI = len(tindih) - 1
+
+# Lencana poket kiri mengikut maskot TIJ. Ruang di atas poket sengaja kosong.
+g = rujukan("lencana-poket.png", (0, 0, 38, 50), 12); W_, H_ = 38 * 12, 50 * 12
+# ratakan hingar JPEG kepada tiga warna sulaman: hitam, putih dan emas
+c = cv2.GaussianBlur(g, (0, 0), 14); emas_ = np.clip((c[..., 0] - c[..., 2] - 18) / 22, 0, 1)[..., None]
+k = np.clip((cv2.GaussianBlur(g @ KIRA, (0, 0), 3) - 62) / 95, 0, 1)[..., None]
+yy, xx = np.mgrid[:H_, :W_] / 12.; k[((xx - 19.2) / 11.8) ** 2 + ((yy - 25.2) / 17.6) ** 2 > 1] = 0  # tepi luar sulaman: buang warna baju
+g = np.float32([20, 22, 26]) * (1 - k) + (np.float32([240, 238, 240]) * (1 - emas_) + np.float32([222, 184, 74]) * emas_) * k
+tp = np.zeros((H_, W_), np.uint8); q = np.linspace(0, math.pi, 40)
+cx, y0, y1 = 19.2 * 12, 5.2 * 12, 45.2 * 12
+sisi = [(14.6 * 12 * math.sin(x) ** 1.12, y0 + (y1 - y0) * (1 - math.cos(x)) / 2) for x in q]
+cv2.fillPoly(tp, [np.int32([(cx + a_, y) for a_, y in sisi] + [(cx - a_, y) for a_, y in sisi[::-1]])], 255)
+tp = cv2.GaussianBlur(tp, (0, 0), 3)
+g = cv2.resize(np.dstack([g, tp]).astype(np.float32), None, fx=U * 1.62 / 12, fy=U * 1.62 / 12, interpolation=cv2.INTER_AREA)
+jahit(im, g, (1140, 1000, 1205, 1085), (1171.5 - 200, 1042), (.9995, .03), (-.03, .9995), 200, 0, 0, kain=False)
 
 # Kepala tali pinggang: buang corak rekaan AI, kemudian timbulkan lambang yang sama seperti pada wogel
 # (gambar rujukan tali pinggang terlalu kecil untuk ditindih terus, tetapi menunjukkan lambang bunga lili dalam bulatan yang sama)
