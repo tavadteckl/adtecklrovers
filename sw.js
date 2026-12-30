@@ -7,7 +7,7 @@ const TERAS = [
   "./", "./index.html", "./manifest.webmanifest", "./data/site.json",
   "./assets/css/style.css", "./assets/css/rovi.css", "./assets/js/i18n.js", "./assets/js/config.js", "./assets/js/boot.js", "./assets/js/app.js", "./assets/js/rovi.js",
   "./assets/img/logo-pengakap-kelanasiswa-adteckl.jpg", "./assets/img/lencana-kelanasiswa.png", "./assets/img/icons/icon-192.png",
-  "./assets/img/site/hiking.webp", "./assets/img/site/rovi-avatar.webp", "./assets/img/site/rovi-badan.webp", "./assets/img/site/rovi-kepala.webp", "./assets/img/site/rovi-mata.webp", "./assets/img/site/rovi-mulut.webp", "./assets/img/site/rovi-lengan.webp", "./assets/img/site/rovi-tangan.webp", "./assets/img/site/rovi-siku.webp", "./assets/img/site/rovi-tongkat.webp",
+  "./assets/img/site/hiking.webp", "./assets/img/site/rovi-avatar.webp", "./assets/img/site/rovi-beg.webp", "./assets/img/site/rovi-badan.webp", "./assets/img/site/rovi-kepala.webp", "./assets/img/site/rovi-mata.webp", "./assets/img/site/rovi-mulut.webp", "./assets/img/site/rovi-lengan.webp", "./assets/img/site/rovi-tangan.webp", "./assets/img/site/rovi-siku.webp", "./assets/img/site/rovi-tongkat.webp",
   "./hinex2027/", "./hinex2027/index.html", "./hinex2027/assets/css/style.css", "./hinex2027/assets/js/data.js", "./hinex2027/assets/js/app.js", "./hinex2027/assets/js/i18n.js"
 ];
 

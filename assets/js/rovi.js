@@ -453,6 +453,7 @@
      Lapisan dijana oleh tools/imej-rovi.py; [x, y, lebar, tinggi] dalam koordinat imej asal 2048 px.
      ========================================================= */
   const LAPIS = {
+    beg: ["assets/img/site/rovi-beg.webp", 709, 772, 197, 502],
     tongkat: ["assets/img/site/rovi-tongkat.webp", 462, 586, 285, 1314], badan: ["assets/img/site/rovi-badan.webp", 683, 738, 795, 704],
     lengan: ["assets/img/site/rovi-lengan.webp", 1377, 771, 188, 229], tangan: ["assets/img/site/rovi-tangan.webp", 1399, 544, 275, 281],
     siku: ["assets/img/site/rovi-siku.webp", 1358, 955, 61, 61], kepala: ["assets/img/site/rovi-kepala.webp", 677, 134, 690, 657],
@@ -461,7 +462,7 @@
   const lp = (n) => { const [f, x, y, w, h] = LAPIS[n]; return `<image class="rv-${n}" href="${gbr(f)}" x="${x}" y="${y}" width="${w}" height="${h}" />`; };
   const tokoh = document.createElement("div");
   tokoh.className = "rovi__tokoh";
-  tokoh.innerHTML = `<svg viewBox="430 110 1260 1190" aria-hidden="true" focusable="false"><g class="rv-semua">${lp("tongkat")}${lp("badan")}<g class="rv-gl">${lp("lengan")}${lp("tangan")}</g>${lp("siku")}<g class="rv-gk">${lp("kepala")}${lp("mata")}${lp("mulut")}</g></g></svg>`;
+  tokoh.innerHTML = `<svg viewBox="430 110 1260 1190" aria-hidden="true" focusable="false"><g class="rv-semua">${lp("beg")}${lp("tongkat")}${lp("badan")}<g class="rv-gl">${lp("lengan")}${lp("tangan")}</g>${lp("siku")}<g class="rv-gk">${lp("kepala")}${lp("mata")}${lp("mulut")}</g></g></svg>`;
   const kurang = matchMedia("(prefers-reduced-motion: reduce)");
   /* Pose: l = lengan bawah, t = tapak tangan, s = lengan bertongkat, k = kepala (darjah); kx/ky = anjakan kepala, b = badan, by = naik/turun, m = buka mata */
   const pose = (p) => { const d = Object.assign({ l: 0, t: 0, s: 0, k: 0, kx: 0, ky: 0, b: 0, by: 0, m: 1 }, p); Object.keys(d).forEach((k) => tokoh.style.setProperty("--" + k, d[k] + (/^k[xy]$|^by$/.test(k) ? "px" : k === "m" ? "" : "deg"))); };
