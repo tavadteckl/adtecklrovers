@@ -114,7 +114,8 @@ for h, w in zip(huruf, lebar):
     s = a + math.degrees(w / r) / 2; g = g.rotate(-(s + 90), resample=Image.BICUBIC)
     T.alpha_composite(g, (round(px + r * math.cos(math.radians(s))) - 80, round(py + r * math.sin(math.radians(s))) - 80))
     a += math.degrees(w / r)
-jahit(im, np.array(T), (690, 800, 870, 1040), (745, 925), (.807, .59), (-.59, .807), 73, -31, 23)
+T = T.resize((round(W_ * .9), round(H_ * .9)), Image.LANCZOS)  # rapat ke bahu seperti maskot TIJ, tetapi bebas daripada tali beg
+jahit(im, np.array(T), (690, 800, 870, 1040), (745, 925), (.807, .59), (-.59, .807), 73, -43.5, -23)
 
 # Bendera Malaysia (nisbah 2:1, 14 jalur, bulan sabit dan bintang 14 bucu) pada lengan kiri pemakai.
 # Rujukan maskot TIJ: kanton di kiri atas dekat bahu, jalur condong naik ke arah tepi luar lengan.
