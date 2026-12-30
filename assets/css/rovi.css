@@ -31,8 +31,18 @@
 .rovi__chip small { font-weight: 500; }
 .rovi__chip[aria-pressed="true"] { background: var(--rv); border-color: var(--rv); color: #fff; }
 .rovi__nota { margin: 0; font-size: .8rem; line-height: 1.45; color: var(--muted); }
+/* Makluman: suara lebih baik dalam Microsoft Edge */
+.rovi__edge { position: relative; flex: none; padding: .65rem .9rem; background: var(--bg); border-bottom: 1px solid var(--line); color: var(--ink); font-size: .84rem; line-height: 1.45; }
+.rovi__edge > p { margin: 0; padding-right: 2.2rem; }
+.rovi__edge .rovi__acts { margin-top: .5rem; }
+.rovi__edge .rovi__nota { padding: .45rem 0 0; }
+.rovi__edge .rovi__nota:empty { display: none; }
+.rovi__edgex { position: absolute; top: .2rem; right: .3rem; width: 40px; height: 40px; border: 0; background: none; color: inherit; font-size: 1.25rem; line-height: 1; }
 
 .rovi__pentas { flex: none; position: relative; height: clamp(104px, 24vh, 168px); overflow: hidden; background: radial-gradient(60% 34% at 50% 100%, #a9d6c6, transparent), linear-gradient(#bfe3f2, #e8f5fa); }
+/* Tetapan suara terbuka: kecilkan pentas supaya kotak soalan tidak terpotong */
+.rovi__set:not([hidden]) ~ .rovi__pentas { flex: 0 1 84px; height: 84px; min-height: 0; }
+.rovi__set:not([hidden]) ~ .rovi__log { min-height: 0; }
 .rovi__tokoh { position: absolute; }
 .rovi__tokoh svg { display: block; width: 100%; height: auto; overflow: visible; }
 .rovi__pentas .rovi__tokoh { left: 50%; top: 8px; height: calc(100% + 6px); aspect-ratio: 1260 / 1190; transform: translateX(-52%); }
