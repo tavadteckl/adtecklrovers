@@ -605,3 +605,33 @@ ul.plain { list-style: none; padding: 0; line-height: 1.8; }
   .jktable td:first-child { grid-row: span 3; width: auto; }
   .jk__lbl { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-top: .35rem; }
 }
+
+/* =========================================================
+   Kebolehbacaan & susun atur telefon/komputer (Jan 2027)
+   ========================================================= */
+.person__role, .acts .badge, .jk__lbl, .annc__tag, .annc__url, .fb small { font-size: .78rem; }
+.langsw button { font-size: .78rem; padding: .25rem .7rem; }
+.btn { font-family: inherit; }
+.btn--off { color: #5d5880; }
+.annc__cta .btn { justify-content: center; }
+.annc__url { padding: .2rem 0; }
+/* Modul aktiviti: kad lebih lebar, tajuk sebaris di atas */
+.acts { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.acts .act { justify-content: flex-start; }
+.acts .act .badge { margin-top: auto; }
+
+@media (max-width: 600px) {
+  .tabs__list { padding-right: 1.6rem; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 1.8rem), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 1.8rem), transparent); }
+  .tabs [role="tab"] { padding-inline: .85rem; }
+  .subtabs { display: flex; flex-wrap: wrap; border-radius: 22px; }
+  .subtab { flex: 1 1 auto; padding: .65rem .75rem; }
+  .langsw button { padding: .38rem .75rem; }
+  /* Pengumuman padat: dua butang sebaris; huraian penuh pada tab Utama sahaja */
+  .annc__in { gap: .7rem .9rem; padding-block: .8rem; }
+  .annc__cta { display: grid; grid-template-columns: 1fr 1fr; }
+  .annc__cta .btn, .annc__salin { padding: .6rem .5rem; font-size: .88rem; }
+  .annc__url { display: none; }
+  body:has(#utama[hidden]) .annc__txt p:not(.annc__tag, .annc__nota) { display: none; }
+}
+.btn--line { background: #fff; color: var(--navy); border-color: var(--navy); font-size: .9rem; cursor: pointer; }
+.komp__no { color: #a79ddb; }
