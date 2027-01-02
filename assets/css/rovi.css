@@ -107,7 +107,10 @@
 @media (max-width: 560px) {
   .rovi__btn { width: 60px; height: 60px; right: .8rem; bottom: .8rem; }
   .totop { right: 1.2rem; bottom: 5rem; }
-  .rovi__sapa { right: 5rem; bottom: 1.3rem; }
+  /* Penjuru kiri bawah milik butang "i" Google Sites (www.adtecklrovers.my): gelembung berhenti sebelum 4.7rem dari kiri */
+  .rovi__sapa { right: 5rem; bottom: 1rem; max-width: calc(100vw - 9.7rem); }
+  .rovi__sapatxt { padding: .45rem 0 .45rem .9rem; font-size: .86rem; line-height: 1.3; text-align: left; text-wrap: balance; }
+  .rovi__sapax { flex: none; width: 36px; }
   .rovi__panel { inset: auto 0 0 0; width: 100%; height: min(86dvh, 680px); border-radius: 22px 22px 0 0; }
   .rovi__tur { padding: .9rem .9rem .9rem 7.4rem; }
   .rovi__tur .rovi__tokoh { width: 118px; left: -8px; }
