@@ -1035,7 +1035,7 @@ body:has(.header.scrolled) .quest:not(:hover, :focus-visible, [aria-expanded="tr
 .topbar__r a, .topbar__r .sfh { white-space: nowrap; }
 .themebtn { flex: none; }
 @media (max-width: 1000px) { .topbar__l { display: none; } .topbar__in { justify-content: flex-end; } .tabs [role="tab"] { padding-inline: .8rem; } }
-@media (max-width: 360px) { .topbar__r a.sfh { font-size: .72rem; padding-inline: .55rem; } }
+@media (max-width: 360px) { .topbar__r a.sfh { font-size: .75rem; padding-inline: .55rem; } }
 /* Kad "Apa yang anda akan ceburi": teks sentiasa di atas latar gelap */
 .xcard::before { background: linear-gradient(180deg, rgba(24, 5, 121, .05) 15%, rgba(24, 5, 121, .88) 62%, rgba(24, 5, 121, .97) 90%); }
 .xcard em { transform: none; opacity: 1; }
