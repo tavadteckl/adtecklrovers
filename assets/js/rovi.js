@@ -710,7 +710,7 @@
     panel.setAttribute("aria-label", L("Kay-El, pemandu laman", "Kay-El, site guide"));
     $$(".rovi__kibar").forEach((x) => x.setAttribute("aria-label", L("Kibarkan bendera HINEX CAMP", "Wave the HINEX CAMP flag")));
     $(".rovi__nama small", root).textContent = L("Pemandu laman", "Site guide");
-    $(".rovi__sapatxt", root).textContent = HX ? L("Ada soalan tentang HINEX?", "Questions about HINEX?") : L("Hai, saya Kay-El! Ada soalan?", "Hi, I'm Kay-El! Any questions?");
+    $(".rovi__sapatxt", root).textContent = HX ? L("Ada soalan tentang HINEX?", "Questions about HINEX?") : L("Hai, saya Kay\u2011El! Ada soalan?", "Hi, I'm Kay\u2011El! Any questions?");
     $(".rovi__sapax", root).setAttribute("aria-label", L("Tutup sapaan", "Dismiss greeting"));
     input.placeholder = L("Taip soalan anda…", "Type your question…");
     input.setAttribute("aria-label", L("Soalan anda", "Your question"));
