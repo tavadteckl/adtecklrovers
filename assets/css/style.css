@@ -1016,7 +1016,7 @@ body:not(:has(#utama:not([hidden]))) .quest:not(:hover, :focus-visible, [aria-ex
 body:has(.header.scrolled) .quest:not(:hover, :focus-visible, [aria-expanded="true"]) { padding: .35rem; }
 body:not(:has(#utama:not([hidden]))) .quest:not(:hover, :focus-visible, [aria-expanded="true"]) .quest__txt,
 body:has(.header.scrolled) .quest:not(:hover, :focus-visible, [aria-expanded="true"]) .quest__txt { display: none; }
-@media (max-width: 1260px) {
+@media (max-width: 1480px) {
   body:not(:has(#utama:not([hidden]))) .quest:not(:focus-visible, [aria-expanded="true"]),
   body:has(.header.scrolled) .quest:not(:focus-visible, [aria-expanded="true"]) { opacity: 0; pointer-events: none; }
 }
@@ -1046,3 +1046,13 @@ body:has(.header.scrolled) .quest:not(:hover, :focus-visible, [aria-expanded="tr
 /* Tanda + menu telefon dalam mod gelap */
 [data-theme="gelap"] .mega .mega__h::after { color: #ffd34d; }
 @media (max-width: 600px) { .tabs [role="tab"] { padding-inline: .72rem; } }
+/* Penjuru kiri bawah milik butang "i" Google Sites (www.adtecklrovers.my): cip bermula di sebelah kanannya */
+.quest { left: 4.9rem; }
+.quest__panel { bottom: 5rem; }
+/* Telefon: cip di atas Kay-El, di kanan, supaya butang hero tidak tertutup. Butang "ke atas" guna slot ini
+   hanya selepas menatal, ketika cip sudah tersembunyi. Pelekat berputar (hiasan) berada di ruang sama. */
+@media (max-width: 560px) {
+  .quest { left: auto; right: 1.1rem; bottom: 5rem; }
+  .quest__panel { left: auto; right: .8rem; bottom: 8.8rem; }
+  .sticker { display: none; }
+}

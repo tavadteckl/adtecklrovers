@@ -3,7 +3,7 @@
    - Imej Kay-El (rovi-*.webp): sentiasa disahkan dengan pelayan
    - Gambar & fon lain: cache dahulu dan dikemas kini di latar
    Tukar VERSI apabila struktur cache berubah. */
-const VERSI = "rovers-v15";
+const VERSI = "rovers-v16";
 const TERAS = [
   "./", "./index.html", "./manifest.webmanifest", "./data/site.json",
   "./assets/css/style.css", "./assets/css/rovi.css", "./assets/js/i18n.js", "./assets/js/config.js", "./assets/js/boot.js", "./assets/js/app.js", "./assets/js/rovi.js",
